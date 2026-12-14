@@ -1,2 +1,3 @@
-# Lernapp
-Lernapp für Modulendprüfungen
+# Lern-App
+
+Persönliche Lern-App (PWA). Inhalte sind verschlüsselt.
