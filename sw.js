@@ -1,5 +1,5 @@
 // Service Worker: App offline, Daten network-first, Medien mit Range-Unterstützung (iPad-Videos)
-const V="la-750481fd22",CORE=["./","index.html","data.enc.json","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","feed.xml"],PODS=[];
+const V="la-20352a09d9",CORE=["./","index.html","data.enc.json","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","feed.xml"],PODS=[];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("la-")&&k!==V&&k!=="la-media").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function ranged(req,resp){const range=req.headers.get("range");if(!range)return resp;const buf=await resp.arrayBuffer();const m=/bytes=(\d*)-(\d*)/.exec(range);let s=m[1]?+m[1]:0,e=m[2]?+m[2]:buf.byteLength-1;e=Math.min(e,buf.byteLength-1);
