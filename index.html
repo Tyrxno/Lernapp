@@ -180,6 +180,13 @@ const LVL_T=["Neuling","Einsteiger:in","Fleissig","Am Ball","Durchstarter:in","W
 const lvlOf=xp=>{let l=1,need=120,acc=0;while(xp>=acc+need){acc+=need;l++;need=Math.round(need*1.18)}return {l,cur:xp-acc,need,title:LVL_T[Math.min(LVL_T.length-1,Math.floor((l-1)/2))]}};
 const streak=()=>{let n=0;const d=TODAY();if(!(ST.days[dkey(d)]?.xp>=50))d.setDate(d.getDate()-1);while(ST.days[dkey(d)]?.xp>=50){n++;d.setDate(d.getDate()-1)}return n};
 function xp(n,why){if(!n)return;ST.xp+=n;dayRec(today()).xp+=n;save();const f=document.createElement("div");f.className="xpfly";f.textContent="+"+n+" XP";document.body.appendChild(f);setTimeout(()=>f.remove(),1200);checkBadges()}
+function xpOnce(key,n){ST.xpg=ST.xpg||{};if(ST.xpg[key])return;ST.xpg[key]=Date.now();xp(n)}
+function legitXP(){let x=200;for(const id in ST.q){const r=ST.q[id];x+=(r.ok||0)*15+Math.max(0,(r.n||0)-(r.ok||0))*2}
+ for(const v in ST.seen)x+=15+Math.round(((VI[v]||{}).sec||0)/60);x+=Object.keys(ST.pod).length*20+Object.keys(ST.exams).length*50*3;
+ for(const c in ST.read){x+=Object.keys(ST.read[c].s||{}).length*5+(ST.read[c].f?40:0)}x+=Object.keys(ST.chap).length*40;
+ for(const b in ST.blk){const r=ST.blk[b];x+=["v","r","q","b"].filter(k=>r[k]).length*10+(r.done?50:0)}
+ const T={};for(const t of allTasks())T[t.id]=t;for(const k in ST.task)x+=/^drp?:/.test(k)?40:10+Math.round(((T[k]||{}).min||0)/6);return x}
+function fixXP(){const L=legitXP();if(ST.xp>L){const cut=ST.xp-L;ST.xp=L;const dr=ST.days[today()];if(dr)dr.xp=Math.max(0,dr.xp-cut);LS.set(SKEY,ST);return cut}return 0}
 function toast(t,ms=2600){const e=document.createElement("div");e.className="toast";e.innerHTML=t;document.body.appendChild(e);setTimeout(()=>e.remove(),ms)}
 const BADGES=[
  ["first","🌱","Erster Schritt","Erste Frage beantwortet",()=>qStats().n>=1],
@@ -232,13 +239,13 @@ const bRec=id=>ST.blk[id]||(ST.blk[id]={});
 function bSteps(id){const b=BL(id),r=ST.blk[id]||{};if(!b)return [0,0,0];
  const s1=!!(r.v||(b.must.length?b.must.every(v=>ST.seen[v]):r.b)),s2=!!(r.r||ST.read[id]?.f),s3=!!r.q;return [s1,s2,s3]}
 const bDone=id=>bSteps(id).every(Boolean);
-function bCheck(id){const r=bRec(id);if(bDone(id)&&!r.done){r.done=Date.now();if(!ST.chap[id])ST.chap[id]=Date.now();save();xp(50);setTimeout(()=>toast("🧩 Themenblock geschafft: <b>"+esc(chap(id).t)+"</b>",3500),600)}save()}
+function bCheck(id){const r=bRec(id);if(bDone(id)&&!r.done){r.done=Date.now();if(!ST.chap[id])ST.chap[id]=Date.now();save();xpOnce("blk:"+id,50);setTimeout(()=>toast("🧩 Themenblock geschafft: <b>"+esc(chap(id).t)+"</b>",3500),600)}save()}
 const dots=id=>{const st=bSteps(id);return '<span class="bdots">'+["🎬","📖","❓"].map((e,k)=>'<i class="'+(st[k]?"on":"")+'">'+(st[k]?"✓":e)+'</i>').join("")+'</span>'};
 const taskDone=t=>t.blk?(bDone(t.ch)||!!ST.task[t.id]):!!ST.task[t.id];
 function taskHref(t){if(t.blk)return "#/block/"+t.ch;if(t.ch)return "#/kap/"+t.ch;if(t.v)return "#/videos/"+t.v;if(t.quiz)return "#/quiz/"+encodeURIComponent(JSON.stringify(t.quiz));if(t.exam)return "#/pruefung/"+t.exam;if(t.pod)return "#/medien/pod";if(t.url)return t.url;return ""}
 function taskRow(t,small){const s=t.s?subj(t.s):null;const h=taskHref(t);
  return '<div class="task'+(taskDone(t)?" done":"")+'" data-t="'+t.id+'"><button class="chk" data-tk="'+t.id+'">'+(taskDone(t)?"✓":"")+'</button><div><div class="tt">'+(t.blk?"🧩 ":(ICON[t.k]||"•")+" ")+esc(t.t)+'</div>'+(t.blk?'<div class="xs mut" style="margin:2px 0">Themenblock '+dots(t.ch)+'</div>':"")+'<div class="xs mut">'+(s?'<span class="pill '+s.id+'">'+s.short+'</span> ':"")+(t.min?"⏱ "+fmtMin(t.min):"")+(t.note?" · "+esc(t.note):"")+'</div></div>'+(h?'<a class="btn soft go" href="'+h+'"'+(/^http/.test(h)?' target="_blank" rel="noopener"':"")+'>Los</a>':"")+'</div>'}
-function bindTasks(root){$$("[data-tk]",root).forEach(b=>b.onclick=e=>{e.preventDefault();const id=b.dataset.tk;const was=ST.task[id];if(was)delete ST.task[id];else ST.task[id]=Date.now();save();if(!was){const t=allTasks().find(x=>x.id===id);xp(10+Math.round((t?.min||0)/6))}render()})}
+function bindTasks(root){$$("[data-tk]",root).forEach(b=>b.onclick=e=>{e.preventDefault();const id=b.dataset.tk;const was=ST.task[id];if(was)delete ST.task[id];else ST.task[id]=Date.now();save();if(!was){const t=allTasks().find(x=>x.id===id);xpOnce("t:"+id,10+Math.round((t?.min||0)/6))}render()})}
 let _at=null;const allTasks=()=>_at||(_at=Object.values(D.plan||{}).flat());
 views.heute=m=>{const k=today(),tasks=planFor(k),dr=dayRec(k),L=lvlOf(ST.xp),sk=streak();
  const pct=Math.min(1,dr.xp/ST.goal),C=2*Math.PI*46;
@@ -279,14 +286,14 @@ views.block=(m,id)=>{const c=chap(id),b=BL(id);if(!c||!b)return go(c?"#/kap/"+id
  o+=card(2,"❓","Üben",b.min.quiz+b.min.xm,'<p class="sm mut" style="margin:0 0 8px">Klick-Fragen zu genau diesem Block, ⭐ Originalfragen zuerst.</p><div class="row"><a class="btn" style="background:var(--'+c.s+')" href="#/quiz/'+qa({mode:"blk",ch:id,n:15})+'">❓ '+Math.min(15,b.nq)+' Klick-Fragen</a>'+(b.nx?'<a class="btn ghost" href="#/quiz/'+qa({mode:"xm",ch:id,n:3})+'">✏️ Prüfungsaufgabe mit Lösungsweg</a>':"")+'</div>'+(b.nx?'<p class="xs mut" style="margin:8px 0 0">Die Prüfungsaufgaben sind Rechenaufgaben aus alten MEPs. Lösungsweg anschauen und nachvollziehen reicht am Anfang.</p>':""),"q");
  o+='</div>';m.innerHTML=o;
  $$("[data-vid]",m).forEach(e=>e.onclick=()=>go("#/videos/"+e.dataset.vid));
- $$("[data-bk]",m).forEach(cb=>cb.onchange=()=>{const r=bRec(id),k=cb.dataset.bk;if(cb.checked){r[k]=Date.now();if(k==="v")r.b=1;xp(10)}else{delete r[k];if(k==="v")delete r.b;delete r.done}save();bCheck(id);render()})};
+ $$("[data-bk]",m).forEach(cb=>cb.onchange=()=>{const r=bRec(id),k=cb.dataset.bk;if(cb.checked){r[k]=Date.now();if(k==="v")r.b=1;xpOnce("bk:"+id+":"+k,10)}else{delete r[k];if(k==="v")delete r.b;delete r.done}save();bCheck(id);render()})};
 views.bild=(m,id)=>{const c=chap(id);if(!c)return go("#/faecher");const b=BL(id);
  const F=[];for(const x of (c.sec||[])){const t=document.createElement("div");t.innerHTML=x.b||"";$$("figure",t).forEach(f=>F.push({html:f.outerHTML,h:x.h}))}
  for(const f of (c.figs||[]))F.push({html:'<figure class="sfig"'+(f.i?' data-fi="'+f.i+'"':"")+'>'+f.h+(f.cap?'<figcaption>'+f.cap+'</figcaption>':"")+'</figure>',h:""});
  let o='<div style="--c:var(--'+c.s+')">'+top("🖼️ Bilder-Überblick",true)+'<div class="card sm"><b>'+esc(c.t)+'</b><br>Nur anschauen, nicht auswendig lernen. Lies die Überschriften und Begriffe in den Grafiken. Beim Lesen in Schritt ② erkennst du sie dann wieder.</div>';
  o+=F.length?F.map((f,k)=>'<div class="card"><div class="xs mut">Bild '+(k+1)+' von '+F.length+(f.h?' · '+esc(f.h):"")+'</div>'+f.html+'</div>').join(""):'<div class="card empty">Für dieses Kapitel gibt es noch keine Grafiken.</div>';
  o+='<div class="row" style="justify-content:center;margin:10px 0 20px"><button class="btn big" id="bf">✓ Fertig angeschaut</button></div></div>';
- m.innerHTML=o;runFigs(m);$("#bf",m).onclick=()=>{const r=bRec(id);if(!r.b){r.b=Date.now();if(b&&!b.must.length)r.v=r.v||Date.now();xp(10)}save();bCheck(id);go(b?"#/block/"+id:"#/kap/"+id)}};
+ m.innerHTML=o;runFigs(m);$("#bf",m).onclick=()=>{const r=bRec(id);if(!r.b){r.b=Date.now();if(b&&!b.must.length)r.v=r.v||Date.now();xpOnce("bild:"+id,10)}save();bCheck(id);go(b?"#/block/"+id:"#/kap/"+id)}};
 /* ---------- Fokus-Auswahl ---------- */
 views.fokus=m=>{const next=[];for(const k of Object.keys(D.plan||{}).sort()){if(k<today())continue;for(const t of D.plan[k])if(t.ch&&!ST.chap[t.ch]&&!next.includes(t.ch))next.push(t.ch);if(next.length>=6)break}
  let o=top("🎯 Konzentriert lesen",true)+'<div class="card"><p>Der Fokus-Modus zeigt dir immer nur <b>einen Abschnitt</b>. Ein <b>Lese-Lineal</b> markiert den Absatz, bei dem du gerade bist. Wenn du abgelenkt wirst, siehst du sofort, wo du warst, und musst nicht von vorne anfangen. Nach jedem Abschnitt kommt eine kurze Kontrollfrage.</p></div>';
@@ -316,7 +323,7 @@ views.kap=(m,id)=>{const c=chap(id);if(!c)return go("#/faecher");const s=subj(c.
  if(c.res?.length)o+='<div class="card"><h3>Material</h3>'+c.res.map(resRow).join("")+'</div>';
  o+='<div class="card txt">'+(c.sec||[]).map((x,i)=>'<div class="sec">'+(x.h?'<h3>'+esc(x.h)+' '+SRC(x.src)+'</h3>':"")+x.b+'</div>').join("")+(c.figs||[]).map(f=>'<figure class="sfig"'+(f.i?' data-fi="'+f.i+'"':"")+'>'+f.h+(f.cap?'<figcaption>'+f.cap+'</figcaption>':"")+'</figure>').join("")+(c.f?'<div class="focusbox"><b>Prüfungsfokus:</b> '+c.f+'</div>':"")+'</div>';
  o+='</div>';m.innerHTML=o;runFigs(m);
- $("#chdone",m).onchange=e=>{if(e.target.checked){ST.chap[c.id]=Date.now();xp(40)}else delete ST.chap[c.id];save()}};
+ $("#chdone",m).onchange=e=>{if(e.target.checked){ST.chap[c.id]=Date.now();xpOnce("chap:"+c.id,40)}else delete ST.chap[c.id];save()}};
 function runFigs(root){$$("figure[data-fi]",root).forEach(f=>{try{window.FIGI[f.dataset.fi](f)}catch(e){}})}
 /* ---------- Fokus-Lesen ---------- */
 views.lesen=(m,id,from)=>{const c=chap(id);if(!c)return go("#/faecher");const bk=!!(from&&BL(id));startFocus(c,bk);go((bk?"#/block/":"#/kap/")+id)};
@@ -405,7 +412,7 @@ const DRK=()=>D.druck||[];
 const drDone=id=>!!ST.task["dr:"+id];
 const drNote=(p,max)=>Math.max(1,Math.min(6,Math.round((1+5*p/max)*4)/4));
 function drSet(id,on){const x=DRK().find(d=>d.id===id);if(!x)return;
- if(on){if(!ST.task["dr:"+id]){ST.task["dr:"+id]=Date.now();save();xp(x.k==="p"?40:15+Math.min(25,(x.pages||2)*3))}
+ if(on){if(!ST.task["dr:"+id]){ST.task["dr:"+id]=Date.now();save();xpOnce("dr:"+id,x.k==="p"?40:15+Math.min(25,(x.pages||2)*3))}
   // gedruckte Zusammenfassung gelesen = Schritt «② Lesen» des Themenblocks
   if(x.k==="z"&&x.ch){if(BL(x.ch)){const r=bRec(x.ch);if(!r.r)r.r=Date.now();bCheck(x.ch)}else if(!ST.chap[x.ch])ST.chap[x.ch]=Date.now()}}
  else delete ST.task["dr:"+id];
@@ -514,8 +521,8 @@ views.erfolge=m=>{const L=lvlOf(ST.xp),qs=qStats();let o=top("Erfolge");
  const syn=$("#synow",m);if(syn)syn.onclick=async()=>{syn.disabled=true;syn.textContent="Synchronisiere …";await syncNow();render()};
  const syo=$("#syoff",m);if(syo)syo.onclick=()=>{LS.set("la-sync",null);toast("Sync auf diesem Gerät getrennt. Dein Fortschritt bleibt hier gespeichert.");render()};
  $("#upd",m).onclick=()=>{if(navigator.serviceWorker?.controller){navigator.serviceWorker.getRegistration().then(r=>r&&r.update());toast("Suche nach Updates … Neue Inhalte erscheinen nach einem Neustart der App.")}else toast("In der Offline-Datei gibt es keine automatischen Updates.")}};
-function mergeState(x){ST.xp=Math.max(ST.xp,x.xp||0);for(const k of ["days","task","chap","seen","pod","badges","exams","blk"])ST[k]=Object.assign({},x[k]||{},ST[k]);
- for(const id in x.q||{}){if(!ST.q[id]||ST.q[id].last<x.q[id].last)ST.q[id]=x.q[id]}for(const id in x.read||{}){ST.read[id]=ST.read[id]||x.read[id]}LS.set(SKEY,ST)}
+function mergeState(x){ST.xp=Math.max(ST.xp,x.xp||0);for(const k of ["days","task","chap","seen","pod","badges","exams","blk","xpg"])ST[k]=Object.assign({},x[k]||{},ST[k]);
+ for(const id in x.q||{}){if(!ST.q[id]||ST.q[id].last<x.q[id].last)ST.q[id]=x.q[id]}for(const id in x.read||{}){ST.read[id]=ST.read[id]||x.read[id]}fixXP();LS.set(SKEY,ST)}
 /* ---------- Start / Entschlüsselung ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 async function derive(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},true,["decrypt"])}
@@ -532,6 +539,7 @@ function start(){idx();if(D.figlib){try{(0,eval)(D.figlib)}catch(e){console.erro
  $$("button",nav).forEach(b=>b.onclick=()=>go("#/"+b.dataset.v));
  const fab=document.createElement("button");fab.className="aifab";fab.title="Frag Claude";fab.textContent="🤖";fab.addEventListener("pointerdown",e=>e.preventDefault());fab.onclick=aiOpen;document.body.appendChild(fab);
  const lv=LS.get("la-lastver","");if(lv&&lv!==D.meta?.v)setTimeout(()=>toast("✨ Neue Inhalte: "+esc(D.meta?.news||"Update geladen")),800);LS.set("la-lastver",D.meta?.v);
+ if(!ST.xpfix1){ST.xpfix1=1;const cut=fixXP();if(cut)setTimeout(()=>toast("XP korrigiert: "+cut+" XP vom An- und Abhaken entfernt. Ab jetzt gibt es XP pro Aufgabe nur einmal.",5000),1200);LS.set(SKEY,ST)}
  render();checkBadges();
  if(LS.get("la-sync",null)?.id){syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(syncT);syncNow()}else syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()})})}
