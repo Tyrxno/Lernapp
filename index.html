@@ -144,7 +144,21 @@ let D=null; // Inhalte
 let ST=null; // Fortschritt
 const SKEY="la-state-v1";
 const defST=()=>({xp:0,days:{},q:{},task:{},read:{},chap:{},blk:{},seen:{},pod:{},badges:{},goal:150,exams:{},created:Date.now()});
-const save=()=>LS.set(SKEY,ST);
+const save=()=>{LS.set(SKEY,ST);schedSync()};
+/* ---------- Geräte-Sync über ein privates GitHub-Gist (Token nur auf Fabios Geräten) ---------- */
+const GDESC="Lernapp-Sync (Fortschritt)",GFILE="lernapp-state.json";
+async function gh(path,opt){const s=LS.get("la-sync",null);const r=await fetch("https://api.github.com"+path,Object.assign({cache:"no-store"},opt||{},{headers:{Authorization:"Bearer "+s.tok,Accept:"application/vnd.github+json","Content-Type":"application/json"}}));if(!r.ok)throw new Error("GitHub "+r.status);return r.json()}
+let syncT=null,syncing=false,syncAgain=false;
+function schedSync(){const s=LS.get("la-sync",null);if(!s?.id)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),12000)}
+async function syncNow(){const s=LS.get("la-sync",null);if(!s?.id)return false;if(syncing){syncAgain=true;return false}syncing=true;let changed=false;
+ try{const g=await gh("/gists/"+s.id);const f=g.files&&g.files[GFILE];if(f){let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url,{cache:"no-store"})).text();const before=JSON.stringify(ST);mergeState(JSON.parse(txt));changed=JSON.stringify(ST)!==before}
+  await gh("/gists/"+s.id,{method:"PATCH",body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(ST)}}})});const s2=LS.get("la-sync",{});s2.last=Date.now();s2.err="";LS.set("la-sync",s2)}
+ catch(e){const s2=LS.get("la-sync",{});s2.err=String(e.message||e);LS.set("la-sync",s2)}
+ finally{syncing=false;if(syncAgain){syncAgain=false;schedSync()}}return changed}
+async function syncSetup(tok){LS.set("la-sync",{tok});let id=null;
+ for(let p=1;p<=5&&!id;p++){const L=await gh("/gists?per_page=100&page="+p);const g=L.find(g=>g.description===GDESC);if(g)id=g.id;if(L.length<100)break}
+ if(!id){const g=await gh("/gists",{method:"POST",body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(ST)}}})});id=g.id}
+ LS.set("la-sync",{tok,id});await syncNow()}
 const today=()=>dkey(new Date());
 const dayRec=k=>ST.days[k]||(ST.days[k]={xp:0,q:0,ok:0,min:0});
 /* ---------- Gamification ---------- */
@@ -421,7 +435,9 @@ views.videos=(m,id)=>{const v=VI[id];if(!v)return go("#/medien");const c=v.ch?ch
  else o+='<div class="card">Dieses Video läuft nur direkt in Moodle (Anmeldung nötig).<div class="row" style="margin-top:10px"><a class="btn" href="'+esc(v.u)+'" target="_blank" rel="noopener">In Moodle öffnen</a><button class="btn ghost" id="seen">'+(ST.seen[v.id]?"✓ Geschaut":"Als geschaut markieren")+'</button></div></div>';
  if(v.note)o+='<div class="card sm">'+v.note+'</div>';
  m.innerHTML=o;const mark=()=>{if(!ST.seen[v.id]){ST.seen[v.id]=Date.now();save();xp(15+Math.round((v.sec||0)/60))}$("#seen",m).textContent="✓ Geschaut"};$("#seen",m).onclick=mark;
- const vid=$("video",m);if(vid)vid.onended=mark;
+ const vid=$("video",m);if(vid){vid.onended=mark;
+  if(!v.fl){const mp4=PM(v.e),hls="https://api.cast.switch.ch/p/111/sp/11100/playManifest/entryId/"+v.e+"/format/applehttp/protocol/https/a.m3u8";
+   (window.caches?caches.open("la-media").then(cc=>cc.match(mp4)).catch(()=>null):Promise.resolve(null)).then(hit=>{if(hit||!vid.canPlayType("application/vnd.apple.mpegurl"))return;let fb=false;vid.onerror=()=>{if(fb)return;fb=true;vid.src=mp4};vid.src=hls;const q=$("#offs",m);if(q)q.textContent="Streaming in bester verfügbarer Qualität (passt sich deinem Internet an). Die Offline-Version ist kleiner und kann unschärfer sein."})}}
  const off=$("#off",m);if(off){const url=PM(v.e,v.fl);caches.open("la-media").then(cc=>cc.match(url)).then(r=>{if(r){off.textContent="✓ Offline verfügbar";off.disabled=true}}).catch(()=>{});
   off.onclick=async()=>{off.disabled=true;off.textContent="Lädt …";try{const r=await fetch(url,{mode:"cors"});if(!r.ok)throw 0;const cc=await caches.open("la-media");await cc.put(url,r);off.textContent="✓ Offline verfügbar";toast("Video gespeichert, läuft jetzt auch ohne Internet.")}catch(e){off.disabled=false;off.textContent="⬇️ Offline speichern";toast("Download hat nicht geklappt. Bitte mit WLAN nochmals versuchen.")}}}};
 /* ---------- Plan ---------- */
@@ -437,15 +453,21 @@ views.erfolge=m=>{const L=lvlOf(ST.xp),qs=qStats();let o=top("Erfolge");
  const d=TODAY();d.setDate(d.getDate()-34);while(d.getDay()!==1)d.setDate(d.getDate()+1);let hm="";for(let k=0;k<35;k++){const r=ST.days[dkey(d)];const a=r?Math.min(1,r.xp/ST.goal):0;hm+='<i title="'+dkey(d)+'" style="background:'+(a?"color-mix(in srgb,var(--acc) "+Math.round(20+80*a)+"%,var(--line))":"var(--line)")+'"></i>';d.setDate(d.getDate()+1)}
  o+='<div class="card"><h3>Letzte 5 Wochen</h3><div class="heat">'+["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>'<span class="xs mut" style="text-align:center">'+x+'</span>').join("")+hm+'</div></div>';
  o+='<h2>Abzeichen</h2><div class="badges">'+BADGES.map(b=>'<div class="bdg'+(ST.badges[b[0]]?" on":"")+'"><div class="e">'+b[1]+'</div><b>'+esc(typeof b[2]==="function"?b[2]():b[2])+'</b><span>'+esc(b[3])+'</span></div>').join("")+'</div>';
+ const sy=LS.get("la-sync",null);
+ o+='<h2>🔄 Geräte synchronisieren</h2><div class="card">'+(sy?.id?'<p style="margin:0">✅ <b>Sync ist aktiv.</b> Dein Fortschritt wird automatisch gesichert und mit deinen anderen Geräten abgeglichen (beim Öffnen der App und ein paar Sekunden nach jeder Antwort).</p><p class="xs mut">'+(sy.last?"Zuletzt synchronisiert: "+new Date(sy.last).toLocaleString("de-CH",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}):"Noch nicht synchronisiert")+(sy.err?' · <span style="color:var(--bad)">Letzter Versuch fehlgeschlagen ('+esc(sy.err)+'), wird automatisch wiederholt.</span>':"")+'</p><div class="row"><button class="btn soft" id="synow">Jetzt synchronisieren</button><button class="btn ghost" id="syoff">Auf diesem Gerät trennen</button></div>'
+  :'<p style="margin:0 0 8px">Einmal pro Gerät einrichten, danach läuft alles automatisch: Fortschritt, Häkchen und Fragen-Statistik sind auf iPad, iPhone und PC gleich und zusätzlich bei GitHub gesichert (privat, nur für dich sichtbar).</p><ol class="sm" style="margin:0 0 10px;padding-left:1.2em"><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Lernapp-Sync" target="_blank" rel="noopener">Diesen Link öffnen</a> und bei GitHub anmelden.</li><li>Bei «Expiration» <b>No expiration</b> wählen. Das Häkchen bei <b>gist</b> ist schon gesetzt. Ganz unten «Generate token».</li><li>Den Token (beginnt mit ghp_) kopieren und unten einfügen. Auf dem zweiten Gerät denselben Token einfügen.</li></ol><input id="sytok" type="password" placeholder="ghp_…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px"><button class="btn" id="syset">Sync einschalten</button><p class="xs mut">Den Token bitte nirgends sonst eingeben oder weitergeben.</p>')+'</div>';
  o+='<h2>Einstellungen</h2><div class="card"><div class="row"><span>Tagesziel</span><span class="sp"></span><div class="seg">'+[100,150,250,400].map(g=>'<button data-g="'+g+'" class="'+(ST.goal===g?"on":"")+'">'+g+' XP</button>').join("")+'</div></div>'
   +'<p class="sm mut">Fortschritt zwischen iPad und Geschäfts-PC übertragen: auf einem Gerät exportieren, Text kopieren (z. B. per Mail an dich), auf dem anderen importieren.</p><div class="row"><button class="btn soft" id="exp">Fortschritt exportieren</button><button class="btn ghost" id="imp">Importieren</button><button class="btn ghost" id="upd">Nach Updates suchen</button></div><textarea id="io" style="width:100%;min-height:80px;margin-top:10px;display:none;font:12px monospace;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea>'
   +'<p class="xs mut">Inhaltsstand: '+esc(D.meta?.built||"")+' · Version '+esc(D.meta?.v||"")+'</p></div>';
  m.innerHTML=o;$$("[data-g]",m).forEach(b=>b.onclick=()=>{ST.goal=+b.dataset.g;save();render()});
  const io=$("#io",m);$("#exp",m).onclick=()=>{io.style.display="block";io.value=btoa(unescape(encodeURIComponent(JSON.stringify(ST))));io.select();try{navigator.clipboard.writeText(io.value);toast("Kopiert!")}catch(e){}};
  $("#imp",m).onclick=()=>{if(io.style.display!=="block"){io.style.display="block";io.value="";io.placeholder="Exportierten Text hier einfügen und nochmals auf Importieren tippen";return}try{const x=JSON.parse(decodeURIComponent(escape(atob(io.value.trim()))));mergeState(x);toast("Fortschritt übernommen.");render()}catch(e){toast("Das hat nicht geklappt. Bitte den ganzen Text einfügen.")}};
+ const syb=$("#syset",m);if(syb)syb.onclick=async()=>{const t=$("#sytok",m).value.trim();if(!t){toast("Bitte zuerst den Token einfügen.");return}syb.disabled=true;syb.textContent="Verbinde …";try{await syncSetup(t);toast("🔄 Sync ist eingeschaltet.");render()}catch(e){LS.set("la-sync",null);syb.disabled=false;syb.textContent="Sync einschalten";toast("Das hat nicht geklappt ("+esc(e.message||e)+"). Stimmt der Token und ist «gist» angehakt?",5000)}};
+ const syn=$("#synow",m);if(syn)syn.onclick=async()=>{syn.disabled=true;syn.textContent="Synchronisiere …";await syncNow();render()};
+ const syo=$("#syoff",m);if(syo)syo.onclick=()=>{LS.set("la-sync",null);toast("Sync auf diesem Gerät getrennt. Dein Fortschritt bleibt hier gespeichert.");render()};
  $("#upd",m).onclick=()=>{if(navigator.serviceWorker?.controller){navigator.serviceWorker.getRegistration().then(r=>r&&r.update());toast("Suche nach Updates … Neue Inhalte erscheinen nach einem Neustart der App.")}else toast("In der Offline-Datei gibt es keine automatischen Updates.")}};
 function mergeState(x){ST.xp=Math.max(ST.xp,x.xp||0);for(const k of ["days","task","chap","seen","pod","badges","exams","blk"])ST[k]=Object.assign({},x[k]||{},ST[k]);
- for(const id in x.q||{}){if(!ST.q[id]||ST.q[id].last<x.q[id].last)ST.q[id]=x.q[id]}for(const id in x.read||{}){ST.read[id]=ST.read[id]||x.read[id]}save()}
+ for(const id in x.q||{}){if(!ST.q[id]||ST.q[id].last<x.q[id].last)ST.q[id]=x.q[id]}for(const id in x.read||{}){ST.read[id]=ST.read[id]||x.read[id]}LS.set(SKEY,ST)}
 /* ---------- Start / Entschlüsselung ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 async function derive(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},true,["decrypt"])}
@@ -462,6 +484,8 @@ function start(){idx();if(D.figlib){try{(0,eval)(D.figlib)}catch(e){console.erro
  $$("button",nav).forEach(b=>b.onclick=()=>go("#/"+b.dataset.v));
  const lv=LS.get("la-lastver","");if(lv&&lv!==D.meta?.v)setTimeout(()=>toast("✨ Neue Inhalte: "+esc(D.meta?.news||"Update geladen")),800);LS.set("la-lastver",D.meta?.v);
  render();checkBadges();
+ if(LS.get("la-sync",null)?.id){syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(syncT);syncNow()}else syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()})})}
  if("serviceWorker" in navigator&&!window.EMBED&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{})}
 boot();
