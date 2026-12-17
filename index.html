@@ -367,6 +367,43 @@ views.pruefung=(m,sid,eid)=>{const s=subj(sid);if(!s?.exams?.length)return go("#
   const p=q.p||(q.t==="kp"?2:q.t==="op"?10:2);max+=p;qCard($("#qb",m),q,ok=>{if(ok)pts+=p;const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent="Weiter →";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)})};
  const end=()=>{clearInterval(iv);const pc=Math.round(100*pts/Math.max(1,max));ST.exams[sid+"/"+eid]={p:pc,at:Date.now()};save();xp(50);const note=Math.max(1,Math.min(6,Math.round((1+5*pts/max)*4)/4));
   m.innerHTML=top("🏁 Auswertung",true)+'<div class="card" style="text-align:center"><h2>'+pts+' von '+max+' Punkten ('+pc+' %)</h2><p>Grobe Notenschätzung (linear): <b>'+note.toFixed(2)+'</b></p><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong",s:sid}))+'">Fehler nochmals üben</a></div>'};step()};
+/* ---------- Druckunterlagen (gedruckte Zusammenfassungen + Probe-MEPs abhaken, Stand 17.12.) ----------
+   Wird von build.js vor «Medien» in app.js eingesetzt (läuft in derselben Closure).
+   Daten: D.druck aus content/druck.json (von /mnt/project-files/druck/v2/quellen/merge.py erzeugt).
+   Status: ST.task["dr:<ID>"] = Zeitpunkt erledigt, ST.task["drp:<ID>"] = erreichte Punkte (Probe-MEP); beides synct über mergeState. */
+const DRK=()=>D.druck||[];
+const drDone=id=>!!ST.task["dr:"+id];
+const drNote=(p,max)=>Math.max(1,Math.min(6,Math.round((1+5*p/max)*4)/4));
+function drSet(id,on){const x=DRK().find(d=>d.id===id);if(!x)return;
+ if(on){if(!ST.task["dr:"+id]){ST.task["dr:"+id]=Date.now();save();xp(x.k==="p"?40:15+Math.min(25,(x.pages||2)*3))}
+  // gedruckte Zusammenfassung gelesen = Schritt «② Lesen» des Themenblocks
+  if(x.k==="z"&&x.ch){if(BL(x.ch)){const r=bRec(x.ch);if(!r.r)r.r=Date.now();bCheck(x.ch)}else if(!ST.chap[x.ch])ST.chap[x.ch]=Date.now()}}
+ else delete ST.task["dr:"+id];
+ save()}
+function drPts(id,v){const x=DRK().find(d=>d.id===id);if(!x)return;v=parseFloat(String(v).replace(",","."));
+ if(isNaN(v)){delete ST.task["drp:"+id];save();return}v=Math.max(0,Math.min(x.max||v,v));ST.task["drp:"+id]=v;
+ ST.exams["druck/"+id]={p:Math.round(100*v/Math.max(1,x.max||1)),at:Date.now()};if(!drDone(id))drSet(id,true);save()}
+function drRow(x,big){const done=drDone(x.id),p=ST.task["drp:"+x.id];
+ return '<div class="res'+(done?" seen":"")+'" style="'+(big?"border-top:0;padding-top:0":"")+'"><label style="display:flex;gap:10px;align-items:center;flex:1;cursor:pointer"><input type="checkbox" data-dr="'+x.id+'" '+(done?"checked":"")+' style="width:22px;height:22px;flex:none">'
+  +'<span><b style="color:var(--'+x.s+')">'+esc(x.id)+'</b> '+esc(x.t)+'<br><span class="xs mut">'+(x.k==="p"?"🏁 Probe-MEP · "+x.min+" Min · "+x.max+" P.":"📄 Zusammenfassung")+" · "+x.pages+" Seiten"+(done?" · ✓ erledigt "+new Date(ST.task["dr:"+x.id]).toLocaleDateString("de-CH"):"")+'</span></span></label>'
+  +(x.k==="p"?'<span class="row" style="gap:4px;flex:none"><input type="number" inputmode="decimal" data-drp="'+x.id+'" value="'+(p??"")+'" placeholder="Punkte" min="0" max="'+x.max+'" style="width:76px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><span class="xs mut">/ '+x.max+(p!=null?'<br>≈ Note '+drNote(p,x.max).toFixed(2):"")+'</span></span>':"")
+  +(x.ch&&chap(x.ch)?'<a class="xs" style="flex:none" href="#/'+(BL(x.ch)?"block":"kap")+'/'+x.ch+'">App ›</a>':"")+'</div>'}
+function drBind(root){$$("[data-dr]",root).forEach(b=>b.onchange=()=>{drSet(b.dataset.dr,b.checked);if(b.checked)toast("🖨️ <b>"+esc(b.dataset.dr)+"</b> abgehakt");render()});
+ $$("[data-drp]",root).forEach(b=>b.onchange=()=>{drPts(b.dataset.drp,b.value);render()})}
+views.druck=(m,id)=>{const L=DRK();if(!L.length){m.innerHTML=top("🖨️ Druckunterlagen",true)+'<div class="card">Noch keine Druckunterlagen in dieser Version.</div>';return}
+ const n=L.filter(x=>drDone(x.id)).length;let o=top("🖨️ Druckunterlagen",true);
+ const x=id&&L.find(d=>d.id.toLowerCase()===String(id).toLowerCase());
+ if(x)o+='<div class="card" style="border:2px solid var(--'+x.s+')"><div class="xs mut">Vom Papier gescannt</div>'+drRow(x,true)+(drDone(x.id)?"":'<button class="btn big" id="drgo" style="margin-top:10px">✓ '+esc(x.id)+' als erledigt abhaken</button>')+'</div>';
+ o+='<div class="card"><div class="row"><b>'+n+' von '+L.length+' erledigt</b><span class="sp"></span><span class="xs mut">gleiche ID wie oben rechts auf dem Blatt</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(100*n/L.length)+'%"></i></div></div>';
+ for(const s of D.subjects){const ds=L.filter(d=>d.s===s.id);if(!ds.length)continue;const k=ds.filter(d=>drDone(d.id)).length;
+  o+='<div class="card" style="--c:var(--'+s.id+')"><div class="row"><b style="color:var(--'+s.id+')">'+s.name+'</b><span class="sp"></span><span class="xs mut">'+k+' / '+ds.length+'</span></div>'
+   +[["p","Probe-MEPs"],["z","Zusammenfassungen"]].map(([kk,lab])=>{const g=ds.filter(d=>d.k===kk);return g.length?'<div class="xs mut" style="margin:10px 0 2px;text-transform:uppercase;letter-spacing:.05em">'+lab+'</div>'+g.map(d=>drRow(d)).join(""):""}).join("")+'</div>'}
+ m.innerHTML=o;drBind(m);const g=$("#drgo",m);if(g)g.onclick=()=>{drSet(x.id,true);toast("🖨️ <b>"+esc(x.id)+"</b> abgehakt");render()}};
+const drCard=s=>{const L=DRK().filter(d=>!s||d.s===s);if(!L.length)return "";const n=L.filter(d=>drDone(d.id)).length;
+ return '<a class="card row" style="text-decoration:none;color:inherit" href="#/druck"><span style="font-size:1.5rem">🖨️</span><div><b>Druckunterlagen'+(s?" "+esc(subj(s).name):"")+'</b><div class="xs mut">'+n+' von '+L.length+' auf Papier erledigt · hier abhaken</div></div><span class="sp"></span><span>›</span></a>'};
+{const _tr=views.training;views.training=(m,...a)=>{_tr(m,...a);const t=$(".top",m);if(t&&DRK().length)t.insertAdjacentHTML("afterend",drCard())};
+ const _fa=views.fach;views.fach=(m,id,...a)=>{_fa(m,id,...a);if(DRK().some(d=>d.s===id))m.insertAdjacentHTML("beforeend",drCard(id))}}
+
 /* ---------- Medien ---------- */
 const PM=(e,f)=>"https://api.cast.switch.ch/p/111/sp/11100/playManifest/entryId/"+e+"/format/url/protocol/https"+(f!=null?"/flavorParamId/"+f:"")+"/video.mp4";
 views.medien=(m,tab)=>{tab=tab||"video";let o=top("Videos & Podcasts")+'<div class="seg" style="margin-bottom:14px"><button data-t="video" class="'+(tab==="video"?"on":"")+'">▶️ Videos</button><button data-t="pod" class="'+(tab==="pod"?"on":"")+'">🎧 Podcasts</button></div>';
