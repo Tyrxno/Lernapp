@@ -167,6 +167,13 @@ html.term .lz,html.term .exbox{border-radius:2px;background:#0b0700}
 html.term .aifab{border-radius:2px;background:var(--acc)}
 html.term .focus{background:#000}
 html.term .sfig .g-w{fill:#000}
+/* «Weiss ich nicht»-Schalter und Schwachstellen */
+.unsure{display:block;width:100%;margin:10px 0 2px;padding:9px 12px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--mut);font-size:.92rem;text-align:left}
+.unsure.on{border-style:solid;border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--ink);font-weight:600}
+.unsure:disabled{opacity:.75}
+.weakb{border-left:5px solid var(--warn)}
+.wkpill{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--warn) 18%,var(--card));color:var(--ink)}
+html.term .unsure{border-radius:2px}
 </style></head><body><main></main><script>/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -247,14 +254,17 @@ const chapMin=c=>Math.round((c.min?.read||0)+(c.min?.video||0)+(c.min?.quiz||0))
 function idx(){QI={};for(const q of D.questions)QI[q.id]=q;VI={};for(const v of D.videos)VI[v.id]=v;CI=D.chapters}
 /* ---------- Leitner / Wiederholung ---------- */
 const BOXD=[0,1,2,4,8,16];
-function grade(q,ok){const r=ST.q[q.id]||(ST.q[q.id]={b:0,n:0,ok:0,due:0,last:0});r.n++;if(ok){r.ok++;r.b=Math.min(5,r.b+1)}else r.b=1;r.last=Date.now();r.due=Date.now()+BOXD[r.b]*864e5-36e5;r.w=!ok;const dr=dayRec(today());dr.q++;if(ok)dr.ok++;save()}
+function grade(q,ok,u){const r=ST.q[q.id]||(ST.q[q.id]={b:0,n:0,ok:0,due:0,last:0});const real=ok;if(u)ok=false;r.n++;if(ok){r.ok++;r.b=Math.min(5,r.b+1)}else r.b=1;r.last=Date.now();r.due=Date.now()+BOXD[r.b]*864e5-36e5;r.w=!ok;r.g=u?(real?2:1):0;if(u)r.u=(r.u||0)+1;const dr=dayRec(today());dr.q++;if(ok)dr.ok++;save()}
+/* Schwachstellen: Fragen zuletzt falsch oder «weiss ich nicht» (r.w), pro Kapitel */
+function weakBy(){const M={};for(const q of D.questions){const r=ST.q[q.id];if(!r?.w||!q.ch)continue;const x=M[q.ch]||(M[q.ch]={ch:q.ch,n:0,g:0,qs:[]});x.n++;if(r.g)x.g++;x.qs.push(q)}return M}
+function weakBanner(id){const x=weakBy()[id];if(!x)return "";return '<div class="card weakb"><div class="row"><div>🩹 <b>Intensiv anschauen:</b> '+x.n+' Frage'+(x.n>1?"n":"")+' aus diesem Thema '+(x.g?(x.g===x.n?"nicht gewusst":"falsch oder nicht gewusst"):"falsch beantwortet")+'.</div><span class="sp"></span><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong",ch:id}))+'">Nur diese üben</a></div></div>'}
 const isDue=q=>{const r=ST.q[q.id];return r&&r.due<=Date.now()};
 /* ---------- Router ---------- */
 const views={};let cur="";
 function go(h){if(location.hash!==h)location.hash=h;else render()}
 window.addEventListener("hashchange",()=>render());
 function render(){if(!D)return;const h=location.hash.replace(/^#\/?/,"")||"heute";const [v,...a]=h.split("/");cur=v;
- $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training"}[v]||v)));
+ $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training",schwach:"training"}[v]||v)));
  const m=$("main");m.innerHTML="";window.scrollTo(0,0);(views[v]||views.heute)(m,...a.map(decodeURIComponent))}
 const top=(t,back)=>'<div class="top">'+(back?'<button class="back" onclick="history.back()">‹ Zurück</button>':"")+'<h1>'+t+'</h1></div>';
 /* ---------- Heute ---------- */
@@ -291,7 +301,8 @@ views.heute=m=>{const k=today(),tasks=planFor(k),dr=dayRec(k),L=lvlOf(ST.xp),sk=
   +'<button class="mode" data-go="#/medien"><div class="e">😴</div><b>Müde nach der Arbeit</b><span class="sm mut">Videos und Podcasts aus dem Plan, einfach zurücklehnen.</span></button>'
   +'<button class="mode" data-go="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"work"}))+'"><div class="e">💼</div><b>Im Geschäft</b><span class="sm mut">Nur Klick-Fragen, Originalfragen zuerst, jederzeit unterbrechbar.</span></button>'
   +'<button class="mode" data-go="#/fokus"><div class="e">🎯</div><b>Konzentriert lesen</b><span class="sm mut">Fokus-Modus: Abschnitt für Abschnitt mit Lese-Lineal.</span></button></div><div style="height:14px"></div>';
- const due=D.questions.filter(isDue).length;
+ const due=D.questions.filter(isDue).length;const wk=Object.values(weakBy());
+ if(wk.length)o+='<div class="card row weakb"><div>🩹 <b>'+((n=>n+(n>1?" Fragen":" Frage"))(wk.reduce((a,x)=>a+x.n,0)))+'</b> zum Wiederholen in '+wk.length+' Thema'+(wk.length>1?"en":"")+'. Intensiv anschauen!</div><span class="sp"></span><a class="btn" href="#/schwach">Anschauen</a></div>';
  if(due)o+='<div class="card row"><div>🔁 <b>'+due+' Fragen</b> sind heute zur Wiederholung fällig.</div><span class="sp"></span><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"due"}))+'">Wiederholen</a></div>';
  m.innerHTML=o;bindTasks(m);$$("[data-go]",m).forEach(b=>b.onclick=()=>go(b.dataset.go))};
 function nextBlock(){for(const k of Object.keys(D.plan||{}).sort()){if(k<today())continue;for(const t of D.plan[k])if(t.blk&&!bDone(t.ch))return t.ch}
@@ -301,7 +312,7 @@ views.block=(m,id)=>{const c=chap(id),b=BL(id);if(!c||!b)return go(c?"#/kap/"+id
  const dk=blockDay(id),dd=dk?new Date(dk+"T00:00"):null;
  let o='<div style="--c:var(--'+c.s+')">'+top('<span class="pill '+c.s+'">'+s.short+'</span> 🧩 '+esc(c.t),true);
  o+='<div class="row sm mut" style="margin:-6px 0 12px"><span>⏱ ca. '+fmtMin(b.min.tot)+'</span>'+(dd?'<span>· im Plan am '+WD[dd.getDay()]+' '+dd.getDate()+'.'+(dd.getMonth()+1)+'.</span>':"")+srcs(c.src)+'</div>';
- o+='<div class="stepper">'+["Einstieg","Lesen","Üben"].map((t,k)=>'<div class="'+(st[k]?"on":k===curS?"cur":"")+'"><i>'+(st[k]?"✓":k+1)+'</i><span>'+t+'</span></div>').join('<b></b>')+'</div>';
+ o+=weakBanner(id)+'<div class="stepper">'+["Einstieg","Lesen","Üben"].map((t,k)=>'<div class="'+(st[k]?"on":k===curS?"cur":"")+'"><i>'+(st[k]?"✓":k+1)+'</i><span>'+t+'</span></div>').join('<b></b>')+'</div>';
  if(curS<0)o+='<div class="card" style="text-align:center"><div style="font-size:2.6rem">🎉</div><h2 style="margin:4px 0">Block geschafft!</h2><p class="sm mut">In 2–3 Tagen kommen die Fragen dazu in der 🔁 Wiederholung nochmals, damit es hängen bleibt.</p>'+(nextBlock()?'<a class="btn" href="#/block/'+nextBlock()+'">Nächster Block: '+esc(chap(nextBlock()).t)+'</a>':"")+'</div>';
  if(b.ex)o+='<div class="card exbox"><h3>🎯 Was an der Prüfung kommt</h3><p class="sm"><b>'+esc(b.ex.a)+':</b> '+esc(b.ex.typ)+'.</p><p class="sm"><b>So holst du die sicheren Punkte:</b> '+esc(b.ex.sicher)+'</p><p class="xs mut">Du musst nicht alles können. Ziel ist eine 4: pro Block die einfachen Teilaufgaben sicher lösen.</p></div>';
  if(c.lz?.length)o+='<details class="lz"><summary><b>🎯 Lernziele</b> <span class="xs mut">('+c.lz.length+', antippen)</span></summary><ul>'+c.lz.map(x=>'<li>'+x+'</li>').join("")+'</ul></details>';
@@ -328,13 +339,13 @@ views.fokus=m=>{const next=[];for(const k of Object.keys(D.plan||{}).sort()){if(
  m.innerHTML=o;bindChaps(m,true)};
 /* ---------- Fächer ---------- */
 const chapProg=c=>{const r=ST.read[c.id];const n=(c.sec||[]).length;return n?Math.min(1,(r?Object.keys(r.s||{}).length:0)/n):0};
-function chapRow(c,ii){const s=subj(c.s);const done=ST.chap[c.id];const p=chapProg(c);
- return '<div class="chap'+(done?" done":"")+'" style="--c:var(--'+c.s+')" data-ch="'+c.id+'"><div class="no">'+(done?"✓":esc(c.no||ii||""))+'</div><div style="flex:1"><b>'+esc(c.t)+'</b>'+(c.opt?' <span class="pill" style="background:var(--soft);color:var(--mut)">optional</span>':"")+'<div class="meta">'+(BL(c.id)?dots(c.id)+' ':"")+'⏱ '+fmtMin(BL(c.id)?BL(c.id).min.tot:chapMin(c))+' · '+(c.nq||0)+' Fragen'+(c.norig?' · <span class="orig">'+c.norig+' Original</span>':"")+(p&&!done?' · '+Math.round(p*100)+' % gelesen':"")+'</div><div>'+srcs(c.src)+'</div></div><span class="mut">›</span></div>'}
+let WK=null;function chapRow(c,ii){const s=subj(c.s);const done=ST.chap[c.id];const p=chapProg(c);
+ return '<div class="chap'+(done?" done":"")+'" style="--c:var(--'+c.s+')" data-ch="'+c.id+'"><div class="no">'+(done?"✓":esc(c.no||ii||""))+'</div><div style="flex:1"><b>'+esc(c.t)+'</b>'+(c.opt?' <span class="pill" style="background:var(--soft);color:var(--mut)">optional</span>':"")+(WK&&WK[c.id]?' <span class="wkpill">🩹 '+WK[c.id].n+'</span>':"")+'<div class="meta">'+(BL(c.id)?dots(c.id)+' ':"")+'⏱ '+fmtMin(BL(c.id)?BL(c.id).min.tot:chapMin(c))+' · '+(c.nq||0)+' Fragen'+(c.norig?' · <span class="orig">'+c.norig+' Original</span>':"")+(p&&!done?' · '+Math.round(p*100)+' % gelesen':"")+'</div><div>'+srcs(c.src)+'</div></div><span class="mut">›</span></div>'}
 function bindChaps(root,focus){$$("[data-ch]",root).forEach(e=>e.onclick=()=>go(focus?"#/lesen/"+e.dataset.ch:(BL(e.dataset.ch)?"#/block/":"#/kap/")+e.dataset.ch))}
 views.faecher=m=>{let o=top("Fächer");o+='<div class="g2">'+D.subjects.map(s=>{const n=s.chapters.length,d=s.chapters.filter(c=>ST.chap[c]).length;const tot=s.chapters.reduce((a,c)=>a+chapMin(chap(c)),0);const dd=Math.ceil((new Date(s.exam)-TODAY())/864e5);
  return '<div class="card subj" style="--c:var(--'+s.id+')" data-s="'+s.id+'"><div class="row"><span class="pill '+s.id+'">'+s.short+'</span><span class="sp"></span><span class="xs mut">Prüfung in '+dd+' Tagen</span></div><h2>'+s.name+'</h2><div class="sm mut">'+esc(s.full)+'</div><div class="bar" style="margin:10px 0 6px"><i style="width:'+(100*d/n)+'%;background:var(--'+s.id+')"></i></div><div class="xs mut">'+d+' von '+n+' Kapiteln · gesamt ca. '+fmtMin(tot)+'</div></div>'}).join("")+'</div>';
  m.innerHTML=o;$$("[data-s]",m).forEach(e=>e.onclick=()=>go("#/fach/"+e.dataset.s))};
-views.fach=(m,id)=>{const s=subj(id);if(!s)return go("#/faecher");
+views.fach=(m,id)=>{const s=subj(id);if(!s)return go("#/faecher");WK=weakBy();
  let o=top(s.name,true);
  o+='<div class="card" style="border-top:5px solid var(--'+s.id+')"><div class="sm">'+s.info+'</div><div class="row" style="margin-top:10px"><a class="btn" style="background:var(--'+s.id+')" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"orig",s:s.id}))+'">❓ Fragen trainieren</a>'+(s.exams?.length?'<a class="btn ghost" href="#/pruefung/'+s.id+'">🏁 Probeprüfung</a>':"")+(s.sheet?'<a class="btn ghost" href="#/spick/'+s.id+'">🗒️ Spickzettel</a>':"")+'</div></div>';
  o+='<div class="card">'+s.chapters.map((c,i)=>chapRow(chap(c),i+1)).join("")+'</div>';
@@ -345,7 +356,7 @@ function resRow(r){const seen=r.v&&ST.seen[r.v];const v=r.v?VI[r.v]:null;const h
 views.kap=(m,id)=>{const c=chap(id);if(!c)return go("#/faecher");const s=subj(c.s);
  let o='<div style="--c:var(--'+c.s+')">'+top('<span class="pill '+c.s+'">'+s.short+'</span> '+esc(c.t),true);
  o+='<div class="row sm mut" style="margin:-6px 0 12px">'+srcs(c.src)+'<span>⏱ gesamt ca. '+fmtMin(chapMin(c))+' (Lesen '+fmtMin(c.min?.read||0)+(c.min?.video?', Videos '+fmtMin(c.min.video):"")+(c.min?.quiz?', Fragen '+fmtMin(c.min.quiz):"")+')</span></div>';
- if(c.opt)o+='<div class="card sm" style="border-left:5px solid var(--warn)">ℹ️ '+esc(c.opt)+'</div>';
+ if(c.opt)o+='<div class="card sm" style="border-left:5px solid var(--warn)">ℹ️ '+esc(c.opt)+'</div>';o+=weakBanner(c.id);
  if(c.lz?.length)o+='<div class="lz"><h3>🎯 Lernziele</h3><div class="xs mut" style="margin:-4px 0 6px">'+esc(c.lzsrc||"")+'</div><ul>'+c.lz.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>';
  o+='<div class="row" style="margin-bottom:14px"><a class="btn" style="background:var(--'+c.s+')" href="#/lesen/'+c.id+'">🎯 Im Fokus-Modus lesen</a><a class="btn ghost" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"orig",ch:c.id}))+'">❓ '+(c.nq||0)+' Fragen</a><label class="btn ghost"><input type="checkbox" id="chdone" '+(ST.chap[c.id]?"checked":"")+'> gelernt</label></div>';
  if(c.res?.length)o+='<div class="card"><h3>Material</h3>'+c.res.map(resRow).join("")+'</div>';
@@ -387,13 +398,14 @@ function startFocus(c,bk){const secs=(c.sec||[]).filter(x=>x.b);if(!secs.length)
 /* ---------- Fragen ---------- */
 function qCard(box,q,cb){window._curQ=q;const s=subj(q.s);const c=q.ch?chap(q.ch):null;let answered=false;
  let h='<div class="row xs" style="margin-bottom:6px">'+(s?'<span class="pill '+s.id+'">'+s.short+'</span>':"")+(q.orig?'<span class="orig">⭐ Original</span>':"")+SRC(q.src)+(c?'<span class="mut">'+esc(c.t)+'</span>':"")+'</div>';
- h+='<div class="q">'+q.q+'</div>';
+ h+='<div class="q">'+q.q+'</div>';let unsure=false;if(q.t==="sc"||q.t==="mc"||q.t==="kp")h+='<button class="unsure" id="qu" aria-pressed="false">🤷 Weiss ich nicht, ich rate nur</button>';
  if(q.t==="sc"||q.t==="mc"){q._o=shuf(q.o.map((t,k)=>({t,ok:q.t==="sc"?k===0:q.a.includes(k)})));h+=q._o.map((o,k)=>'<button class="opt" data-k="'+k+'">'+o.t+'</button>').join("");if(q.t==="mc")h+='<div class="xs mut">Mehrere Antworten möglich.</div><button class="btn" id="qc" style="margin-top:8px">Prüfen</button>'}
  else if(q.t==="kp"){h+='<div class="xs mut">Für jede Aussage: richtig (R) oder falsch (F)?</div>'+q.st.map((x,k)=>'<div class="kp" data-k="'+k+'"><div>'+x[0]+'</div><div class="rf"><button data-v="1">R</button><button data-v="0">F</button></div></div>').join("")+'<button class="btn" id="qc" style="margin-top:10px">Prüfen</button>'}
  else{h+='<button class="btn soft" id="qs">Lösung anzeigen</button>'}
  h+='<div id="qx"></div>';box.innerHTML=h;
- const fin=(ok,partial)=>{if(answered)return;answered=true;grade(q,ok);xp(ok?(q.orig?15:10):2);
-  $("#qx",box).innerHTML='<div class="expl"><b>'+(ok?"✅ Richtig!":partial?"🟡 Teilweise richtig":"❌ Leider falsch")+'</b>'+(q.e?'<div style="margin-top:6px">'+q.e+'</div>':"")+(q.ref?'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref)+'</div>':"")+'</div>';cb&&cb(ok)};
+ const fin=(ok,partial)=>{if(answered)return;answered=true;const u=unsure;const qu=$("#qu",box);if(qu)qu.disabled=true;grade(q,ok,u);xp(ok&&!u?(q.orig?15:10):2);
+  $("#qx",box).innerHTML='<div class="expl"><b>'+(u?(ok?"🤷 Richtig geraten!":"🤷 Geraten, leider falsch"):ok?"✅ Richtig!":partial?"🟡 Teilweise richtig":"❌ Leider falsch")+'</b>'+(u||!ok?'<div class="xs" style="margin-top:4px">'+(u?"Zählt als nicht gewusst. ":"")+'Kommt in deine <a href="#/schwach">🩹 Schwachstellen</a>'+(c?' (Thema: '+esc(c.t)+')':"")+'.</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>':"")+(q.ref?'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref)+'</div>':"")+'</div>';cb&&cb(ok,u)};
+ const qu=$("#qu",box);if(qu)qu.onclick=()=>{if(answered)return;unsure=!unsure;qu.classList.toggle("on",unsure);qu.setAttribute("aria-pressed",unsure);qu.textContent=unsure?"🤷 Markiert: weiss ich nicht (zählt nicht als gewusst)":"🤷 Weiss ich nicht, ich rate nur"};
  if(q.t==="sc")$$(".opt",box).forEach(b=>b.onclick=()=>{if(answered)return;const o=q._o[b.dataset.k];$$(".opt",box).forEach((x,k)=>{if(q._o[k].ok)x.classList.add("ok")});if(!o.ok)b.classList.add("no");fin(o.ok)});
  if(q.t==="mc"){$$(".opt",box).forEach(b=>b.onclick=()=>{if(!answered)b.classList.toggle("sel")});$("#qc",box).onclick=()=>{if(answered)return;let all=true;$$(".opt",box).forEach((x,k)=>{const sel=x.classList.contains("sel"),ok=q._o[k].ok;if(ok)x.classList.add("ok");else if(sel)x.classList.add("no");if(sel!==ok)all=false});fin(all)}}
  if(q.t==="kp"){$$(".kp",box).forEach(r=>$$(".rf button",r).forEach(b=>b.onclick=()=>{if(answered)return;$$(".rf button",r).forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}));
@@ -411,18 +423,28 @@ function buildQueue(o){let pool=D.questions.slice();if(!o.ch)pool=pool.filter(q=
  const unseen=q=>!ST.q[q.id],w=q=>(q.orig?0:2)+(unseen(q)?0:1)+(isDue(q)?-0.5:0)+Math.random()*0.9;
  pool.sort((a,b)=>w(a)-w(b));if(o.ch)return pool;return pool.slice(0,o.n||(o.mode==="work"?400:20))}
 views.quiz=(m,arg)=>{let o={};try{o=JSON.parse(arg||"{}")}catch(e){}const Q=buildQueue(o);let i=0,ok=0,xp0=ST.xp;
- const title=o.mode==="work"?"💼 Geschäfts-Modus":o.mode==="rev"?"🔁 Wiederholung "+(o.s?subj(o.s).name:""):o.mode==="blk"?"③ Üben: "+esc(chap(o.ch).t):o.mode==="xm"?"✏️ Prüfungsaufgaben: "+esc(chap(o.ch).t):o.mode==="due"?"🔁 Wiederholung":o.mode==="wrong"?"Meine Fehler":o.ch?"❓ "+esc(chap(o.ch).t):o.s?"❓ "+subj(o.s).name:"❓ Training";
+ const title=o.mode==="work"?"💼 Geschäfts-Modus":o.mode==="rev"?"🔁 Wiederholung "+(o.s?subj(o.s).name:""):o.mode==="blk"?"③ Üben: "+esc(chap(o.ch).t):o.mode==="xm"?"✏️ Prüfungsaufgaben: "+esc(chap(o.ch).t):o.mode==="due"?"🔁 Wiederholung":o.mode==="wrong"?"🩹 Schwachstellen"+(o.ch?": "+esc(chap(o.ch).t):""):o.ch?"❓ "+esc(chap(o.ch).t):o.s?"❓ "+subj(o.s).name:"❓ Training";
  if(!Q.length){m.innerHTML=top(title,true)+'<div class="card empty">'+(o.mode==="rev"?"Noch nichts zum Wiederholen: Du hast in diesem Fach noch keinen Block angefangen. Hake die Aufgabe einfach ab und mach direkt mit dem nächsten Block weiter.":"Keine passenden Fragen. 🎉")+'</div>';return}
  const step=()=>{if(i>=Q.length)return end();m.innerHTML=top(title,true)+'<div class="row sm mut" style="margin:-6px 0 10px"><span>Frage '+(i+1)+' / '+Q.length+'</span><span class="sp"></span><span>✅ '+ok+'</span></div><div class="bar" style="margin-bottom:12px"><i style="width:'+(100*i/Q.length)+'%"></i></div><div class="card" id="qb"></div>'+(o.mode==="work"?'<p class="xs mut">Du kannst jederzeit aufhören. Jede Antwort ist gespeichert.</p>':"");
-  qCard($("#qb",m),Q[i],r=>{if(r)ok++;const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent=i<Q.length-1?"Nächste Frage →":"Auswertung";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)})};
+  qCard($("#qb",m),Q[i],(r,u)=>{if(r&&!u)ok++;const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent=i<Q.length-1?"Nächste Frage →":"Auswertung";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)})};
  const end=()=>{if(o.mode==="blk"&&o.ch&&BL(o.ch)){bRec(o.ch).q=Date.now();bCheck(o.ch)}
   m.innerHTML=top(title,true)+'<div class="card" style="text-align:center"><div style="font-size:3.5rem">'+(ok/Q.length>=.8?"🏆":ok/Q.length>=.6?"💪":"📚")+'</div><h2>'+ok+' von '+Q.length+' richtig</h2><p>+'+(ST.xp-xp0)+' XP verdient</p><div class="row" style="justify-content:center"><button class="btn" id="again">Neue Runde</button><a class="btn ghost" href="'+(o.ch&&BL(o.ch)?"#/block/"+o.ch:"#/heute")+'">'+(o.ch&&BL(o.ch)?"Zurück zum Block":"Zur Übersicht")+'</a></div></div>';$("#again",m).onclick=()=>render()};step()};
 views.training=m=>{let o=top("Training");const qs=qStats(),due=D.questions.filter(isDue).length,wr=D.questions.filter(q=>ST.q[q.id]?.w).length,no=D.questions.filter(q=>q.orig).length;
  const B=(e,t,d,arg)=>'<a class="mode" style="text-decoration:none;color:inherit" href="#/quiz/'+encodeURIComponent(JSON.stringify(arg))+'"><div class="e">'+e+'</div><b>'+t+'</b><span class="sm mut">'+d+'</span></a>';
- o+='<div class="modes">'+B("⭐","Originalfragen zuerst","Fragen von Dozierenden, Brian und alten Prüfungen ("+no+"), danach eigene.",{mode:"orig"})+B("🔁","Fällige Wiederholung",due+" Fragen fällig (Lernkartei-Prinzip).",{mode:"due"})+B("🩹","Meine Fehler",wr+" Fragen zuletzt falsch beantwortet.",{mode:"wrong"})+'</div><div style="height:16px"></div>';
+ o+='<div class="modes">'+B("⭐","Originalfragen zuerst","Fragen von Dozierenden, Brian und alten Prüfungen ("+no+"), danach eigene.",{mode:"orig"})+B("🔁","Fällige Wiederholung",due+" Fragen fällig (Lernkartei-Prinzip).",{mode:"due"})+'<a class="mode" style="text-decoration:none;color:inherit" href="#/schwach"><div class="e">🩹</div><b>Schwachstellen</b><span class="sm mut">'+wr+' Fragen falsch oder nicht gewusst, nach Thema mit Lesestoff.</span></a>'+'</div><div style="height:16px"></div>';
  o+='<h2>Nach Fach</h2><div class="g2">'+D.subjects.map(s=>{const sq=D.questions.filter(q=>q.s===s.id);const seen=sq.filter(q=>ST.q[q.id]).length;const okn=sq.filter(q=>ST.q[q.id]?.b>=3).length;
   return '<div class="card subj" style="--c:var(--'+s.id+')"><div class="row"><b>'+s.name+'</b><span class="sp"></span><span class="xs mut">'+sq.length+' Fragen, '+sq.filter(q=>q.orig).length+' Original</span></div><div class="bar" style="margin:8px 0"><i style="width:'+(100*okn/Math.max(1,sq.length))+'%;background:var(--'+s.id+')"></i></div><div class="xs mut">'+seen+' gesehen · '+okn+' sicher</div><div class="row" style="margin-top:10px"><a class="btn soft" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"orig",s:s.id}))+'">20 Fragen</a>'+(s.exams?.length?'<a class="btn ghost" href="#/pruefung/'+s.id+'">🏁 Probeprüfung</a>':"")+'</div></div>'}).join("")+'</div>';
  o+='<p class="sm mut">Bisher '+qs.n+' Antworten, davon '+(qs.n?Math.round(100*qs.ok/qs.n):0)+' % richtig.</p>';m.innerHTML=o};
+views.schwach=m=>{const W=Object.values(weakBy());let o=top("🩹 Schwachstellen",true);
+ const tot=W.reduce((a,x)=>a+x.n,0),tg=W.reduce((a,x)=>a+x.g,0);
+ if(!tot){m.innerHTML=o+'<div class="card empty">Keine Schwachstellen. 🎉<br><span class="sm mut">Hier landen Fragen, die du falsch beantwortest oder mit «🤷 Weiss ich nicht» markierst. Sobald du sie später sicher richtig hast, verschwinden sie wieder.</span></div>';return}
+ o+='<div class="card"><div class="row"><div><b>'+tot+' Frage'+(tot>1?"n":"")+'</b> in '+W.length+' Thema'+(W.length>1?"en":"")+' ('+[tot-tg?(tot-tg)+' falsch':"",tg?tg+' nicht gewusst':""].filter(Boolean).join(", ")+')</div><span class="sp"></span><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong"}))+'">Alle üben</a></div><p class="xs mut" style="margin:8px 0 0">Tipp: zuerst den Lesestoff zum Thema anschauen, dann nur diese Fragen üben. Eine Frage verschwindet, sobald du sie ohne «Weiss ich nicht» richtig beantwortest.</p></div>';
+ const strip=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g," [Grafik] ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+ for(const s of D.subjects){const L=W.filter(x=>chap(x.ch)?.s===s.id).sort((a,b)=>b.n-a.n);if(!L.length)continue;
+  o+='<h2>'+s.name+'</h2>'+L.map(x=>{const c=chap(x.ch);return '<div class="card" style="border-left:5px solid var(--'+s.id+')"><div class="row"><b>'+esc(c.t)+'</b><span class="sp"></span><span class="sm mut">'+(x.n-x.g?(x.n-x.g)+' falsch':"")+(x.n-x.g&&x.g?" · ":"")+(x.g?x.g+' nicht gewusst':"")+'</span></div>'
+   +'<div class="row" style="margin-top:10px"><a class="btn soft" href="#/'+(BL(c.id)?"block":"kap")+'/'+c.id+'">📖 Stoff anschauen</a><a class="btn soft" href="#/lesen/'+c.id+'">🎯 Fokus-Lesen</a><a class="btn" style="background:var(--'+s.id+')" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong",ch:c.id}))+'">🩹 '+x.n+' Frage'+(x.n>1?"n":"")+' üben</a></div>'
+   +'<details class="sm" style="margin-top:8px"><summary class="mut">Welche Fragen?</summary><ul style="margin:6px 0 0;padding-left:1.2em">'+x.qs.map(q=>{const t=strip(q.q);return '<li>'+(ST.q[q.id].g?"🤷 ":"❌ ")+esc(t.length>160?t.slice(0,157)+"…":t)+'</li>'}).join("")+'</ul></details></div>'}).join("")}
+ m.innerHTML=o};
 /* ---------- Probeprüfung ---------- */
 views.pruefung=(m,sid,eid)=>{const s=subj(sid);if(!s?.exams?.length)return go("#/training");
  if(!eid){m.innerHTML=top("🏁 Probeprüfung "+s.short,true)+'<div class="card sm">'+s.info+'</div>'+s.exams.map(e=>'<div class="card row"><div><b>'+esc(e.t)+'</b><div class="xs mut">'+e.q.length+' Aufgaben · '+e.min+' Min'+(ST.exams[sid+"/"+e.id]?' · zuletzt '+ST.exams[sid+"/"+e.id].p+' %':"")+'</div></div><span class="sp"></span><a class="btn" href="#/pruefung/'+sid+'/'+e.id+'">Starten</a></div>').join("");return}
