@@ -174,6 +174,9 @@ html.term .sfig .g-w{fill:#000}
 .weakb{border-left:5px solid var(--warn)}
 .wkpill{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--warn) 18%,var(--card));color:var(--ink)}
 html.term .unsure{border-radius:2px}
+.focus .ttsp{position:fixed;top:calc(58px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:60;width:min(330px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.focus .ttsp .sw{display:flex;align-items:center;gap:6px}.focus .ttsp select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.focus .txt .ttson{background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:6px}
 </style></head><body><main></main><script>/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -366,32 +369,66 @@ views.kap=(m,id)=>{const c=chap(id);if(!c)return go("#/faecher");const s=subj(c.
 function runFigs(root){$$("figure[data-fi]",root).forEach(f=>{try{window.FIGI[f.dataset.fi](f)}catch(e){}})}
 /* ---------- Fokus-Lesen ---------- */
 views.lesen=(m,id,from)=>{const c=chap(id);if(!c)return go("#/faecher");const bk=!!(from&&BL(id));startFocus(c,bk);go((bk?"#/block/":"#/kap/")+id)};
+/* ---------- Vorlesen (Fokus-Modus) ---------- */
+const TTS=(()=>{const ss=window.speechSynthesis;let cfg={on:0,r:1,auto:0,v:""};try{Object.assign(cfg,JSON.parse(localStorage.getItem("la-tts")||"{}"))}catch(e){}
+ const sv=()=>localStorage.setItem("la-tts",JSON.stringify(cfg));let gen=0,onEnd=null;
+ const voices=()=>ss?ss.getVoices().filter(v=>/^de/i.test(v.lang)):[];
+ const rank=v=>(/premium/i.test(v.name)?40:0)+(/enhanced|erweitert|verbessert/i.test(v.name)?30:0)+(/de-CH/i.test(v.lang)?3:0)+(/de-DE/i.test(v.lang)?2:0)+(/Anna|Helena|Petra|Markus|Yannick/i.test(v.name)?5:0)+(v.localService?1:0);
+ const voice=()=>{const vs=voices();return vs.find(v=>v.voiceURI===cfg.v)||vs.sort((a,b)=>rank(b)-rank(a))[0]||null};
+ function txt(el){const c=el.cloneNode(true);c.querySelectorAll("svg,figure,img,button,video,audio,script,style,.src,.srcpill").forEach(n=>n.remove());
+  c.querySelectorAll("sup").forEach(n=>n.textContent=" hoch "+n.textContent+" ");c.querySelectorAll("sub").forEach(n=>n.textContent=" "+n.textContent+" ");
+  c.querySelectorAll("td,th").forEach(n=>n.append(". "));c.querySelectorAll("tr,li,p,br,h3,h4,div").forEach(n=>n.append(" . "));
+  let t=c.textContent;if(el.tagName==="FIGURE")return"";
+  t=t.replace(/[\u2192\u21d2\u27f6]/g,", daraus folgt, ").replace(/\u2190/g," ").replace(/\u2212/g," minus ").replace(/\s=\s/g," gleich ").replace(/\u2248/g," ungefähr ").replace(/\u2260/g," ungleich ").replace(/\u2264/g," kleiner gleich ").replace(/\u2265/g," grösser gleich ").replace(/\u221a/g," Wurzel ").replace(/[\u00b7\u00d7]/g," mal ").replace(/\u2211/g," Summe ").replace(/%/g," Prozent ")
+   .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u2B50\u2705\u274C]/gu," ").replace(/\b(z\.\s?B\.)/g,"zum Beispiel").replace(/\bbzw\./g,"beziehungsweise").replace(/\bd\.\s?h\./g,"das heisst").replace(/\bu\.\s?a\./g,"unter anderem").replace(/\bvgl\./g,"vergleiche").replace(/\bevtl\./g,"eventuell").replace(/\bOR\b/g,"O R").replace(/\bZGB\b/g,"Z G B").replace(/\bArt\.\s?/g,"Artikel ").replace(/\bAbs\.\s?/g,"Absatz ")
+   .replace(/(\s*\.\s*){2,}/g,". ").replace(/\s+/g," ").trim();return t}
+ const chunks=t=>(t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t]).reduce((a,s)=>{if(a.length&&(a[a.length-1].length+s.length)<180)a[a.length-1]+=s;else a.push(s);return a},[]).map(s=>s.trim()).filter(s=>/[\p{L}\d]/u.test(s));
+ function stop(){gen++;onEnd=null;if(ss&&(ss.speaking||ss.pending))ss.cancel()}
+ function say(el,end){stop();if(!cfg.on||!ss||!el)return;const t=txt(el);const my=gen;onEnd=end;if(!t){setTimeout(()=>{if(my===gen&&onEnd)onEnd()},400);return}
+  const cs=chunks(t),v=voice();let k=0;el.classList.add("ttson");
+  const next=()=>{if(my!==gen){el.classList.remove("ttson");return}if(k>=cs.length){el.classList.remove("ttson");const f=onEnd;onEnd=null;if(f)f();return}
+   const u=new SpeechSynthesisUtterance(cs[k++]);u.lang=v?v.lang:"de-DE";if(v)u.voice=v;u.rate=cfg.r;u.onend=()=>next();u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")next()};ss.speak(u)};
+  setTimeout(next,ss.speaking?120:30)}
+ function unlock(){if(!ss||!cfg.on)return;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;ss.speak(u)}catch(e){}}
+ function panel(ov,onToggle){const w=document.createElement("div");w.className="ttsp";
+  const vs=voices();w.innerHTML='<div class="row"><b>🔊 Vorlesen</b><span class="sp"></span><label class="sw"><input type="checkbox" id="ttson" '+(cfg.on?"checked":"")+'> an</label></div>'+
+   '<label class="xs mut">Tempo: <b id="ttsrv">'+cfg.r.toFixed(2).replace(/0$/,"")+'×</b></label><input type="range" id="ttsr" min="0.6" max="2" step="0.05" value="'+cfg.r+'" style="width:100%">'+
+   '<label class="sw xs"><input type="checkbox" id="ttsa" '+(cfg.auto?"checked":"")+'> Nach dem Absatz automatisch weiter</label>'+
+   (vs.length>1?'<label class="xs mut">Stimme</label><select id="ttsv" style="width:100%">'+vs.sort((a,b)=>rank(b)-rank(a)).map(v=>'<option value="'+esc(v.voiceURI)+'"'+(voice()===v?" selected":"")+'>'+esc(v.name)+' ('+esc(v.lang)+')</option>').join("")+'</select>':"")+
+   (ss?'<p class="xs mut" style="margin:8px 0 0">Bessere Stimme: iPhone/iPad-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → z. B. «Anna (Premium)» laden, danach die App neu öffnen.</p>':'<p class="xs">Dein Browser kann leider nicht vorlesen.</p>');
+  ov.appendChild(w);
+  $("#ttson",w).onchange=e=>{cfg.on=e.target.checked?1:0;sv();if(!cfg.on)stop();else unlock();onToggle()};
+  $("#ttsr",w).oninput=e=>{cfg.r=+e.target.value;$("#ttsrv",w).textContent=cfg.r.toFixed(2).replace(/0$/,"")+"×";sv()};$("#ttsr",w).onchange=()=>{if(cfg.on)onToggle()};
+  $("#ttsa",w).onchange=e=>{cfg.auto=e.target.checked?1:0;sv()};const sl=$("#ttsv",w);if(sl)sl.onchange=e=>{cfg.v=e.target.value;sv();if(cfg.on)onToggle()};
+  setTimeout(()=>document.addEventListener("click",function h(e){if(!w.contains(e.target)&&e.target.id!=="ftts"){w.remove();document.removeEventListener("click",h,true)}},true),0);return w}
+ if(ss&&ss.addEventListener)ss.addEventListener("voiceschanged",()=>{});
+ return{cfg,say,stop,unlock,panel,ok:!!ss}})();
 function startFocus(c,bk){const secs=(c.sec||[]).filter(x=>x.b);if(!secs.length){toast("Für dieses Kapitel gibt es noch keinen Lesetext.");return}
  const rec=ST.read[c.id]||(ST.read[c.id]={s:{}});let i=Math.max(0,secs.findIndex((x,k)=>!rec.s[k]));if(i<0)i=0;
  const ov=document.createElement("div");ov.className="focus";document.body.appendChild(ov);document.body.style.overflow="hidden";
  let hiddenAt=0,par=0,distract=0,t0=Date.now();
- const close=()=>{window._curSec=null;document.removeEventListener("visibilitychange",vis);ov.remove();document.body.style.overflow="";render()};
- const vis=()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>15000){distract++;showSec(true)}};
+ const close=()=>{TTS.stop();window._curSec=null;document.removeEventListener("visibilitychange",vis);ov.remove();document.body.style.overflow="";render()};
+ const vis=()=>{if(document.hidden){hiddenAt=Date.now();TTS.stop()}else if(hiddenAt&&Date.now()-hiddenAt>15000){distract++;showSec(true)}};
  document.addEventListener("visibilitychange",vis);
  const intro=()=>{ov.innerHTML='<div class="inner"><div class="row"><button class="btn ghost" id="fx">✕ Schliessen</button></div><h1 style="margin-top:20px">'+esc(c.t)+'</h1><p class="mut">'+secs.length+' Abschnitte · ca. '+fmtMin(c.min?.read||secs.length*3)+'</p>'+(c.lz?.length?'<div class="lz" style="--c:var(--'+c.s+')"><h3>🎯 Darauf achtest du beim Lesen</h3><ul>'+c.lz.map(x=>'<li>'+x+'</li>').join("")+'</ul></div>':"")+'<div class="card"><b>Kurzer Fokus-Check:</b><ul><li>Handy auf lautlos und weg vom Tisch?</li><li>Nur dieses Fenster offen?</li><li>Wasser bereit? Die nächsten '+Math.min(25,Math.round(c.min?.read||15))+' Minuten gehören diesem Kapitel.</li></ul></div><button class="btn big" id="fgo">Bereit, los geht\'s</button></div>';
-  $("#fx",ov).onclick=close;$("#fgo",ov).onclick=()=>{ov.innerHTML='<div class="inner" style="text-align:center"><div class="breathe" id="br">3</div><p class="mut">Einatmen … ausatmen …</p></div>';let n=3;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);showSec()}else $("#br",ov).textContent=n},1000)}};
+  $("#fx",ov).onclick=close;$("#fgo",ov).onclick=()=>{TTS.unlock();ov.innerHTML='<div class="inner" style="text-align:center"><div class="breathe" id="br">3</div><p class="mut">Einatmen … ausatmen …</p></div>';let n=3;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);showSec()}else $("#br",ov).textContent=n},1000)}};
  const pars=()=>$$(".txt>p,.txt>ul>li,.txt>ol>li,.txt>table,.txt>div,.txt>figure,.txt>ul,.txt>ol",ov).filter(e=>!(e.tagName==="UL"||e.tagName==="OL")||!e.children.length);
- function ruler(){const ps=pars();ps.forEach((p,k)=>{p.style.transition="opacity .25s";p.style.opacity=k===par?"1":k<par?".45":".28";p.style.borderLeft=k===par?"4px solid var(--acc)":"4px solid transparent";p.style.paddingLeft="10px";p.style.marginLeft="-14px"});const p=ps[par];if(p)p.scrollIntoView({block:"center",behavior:"smooth"});const pb=$("#fprev",ov);if(pb)pb.disabled=par===0&&i===0;const b=$("#fnext",ov);if(b)b.textContent=par<ps.length-1?"Weiter (Absatz "+(par+2)+"/"+ps.length+") ↓":"Abschnitt fertig ✓"}
+ function ruler(){const ps=pars();ps.forEach((p,k)=>{p.style.transition="opacity .25s";p.style.opacity=k===par?"1":k<par?".45":".28";p.style.borderLeft=k===par?"4px solid var(--acc)":"4px solid transparent";p.style.paddingLeft="10px";p.style.marginLeft="-14px"});const p=ps[par];if(p)p.scrollIntoView({block:"center",behavior:"smooth"});if(TTS.cfg.on)TTS.say(p,()=>{if(TTS.cfg.auto&&par<pars().length-1){par++;ruler()}});else TTS.stop();const pb=$("#fprev",ov);if(pb)pb.disabled=par===0&&i===0;const b=$("#fnext",ov);if(b)b.textContent=par<ps.length-1?"Weiter (Absatz "+(par+2)+"/"+ps.length+") ↓":"Abschnitt fertig ✓"}
  function showSec(back){const x=secs[i];const wasBack=back;if(!wasBack)par=0;
-  ov.innerHTML='<div class="inner"><div class="row"><button class="btn ghost" id="fx">✕</button><span class="sp"></span><span class="mut sm">Abschnitt '+(i+1)+' / '+secs.length+'</span></div><div class="prog"><i style="width:'+(100*i/secs.length)+'%"></i></div>'+
+  ov.innerHTML='<div class="inner"><div class="row"><button class="btn ghost" id="fx">✕</button><span class="sp"></span>'+(TTS.ok?'<button class="btn ghost fsm" id="ftts" aria-label="Vorlesen">'+(TTS.cfg.on?"🔊":"🔇")+'</button>':"")+'<span class="mut sm">Abschnitt '+(i+1)+' / '+secs.length+'</span></div><div class="prog"><i style="width:'+(100*i/secs.length)+'%"></i></div>'+
   (wasBack?'<div class="hint">👋 <b>Willkommen zurück!</b> Du warst beim markierten Absatz. Lies einfach dort weiter, nicht von vorne.</div>':"")+
   (window._curSec={c:c.t,h:x.h||"",b:x.b},"")+'<h2>'+esc(x.h||c.t)+' '+SRC(x.src)+'</h2><div class="txt">'+x.b+'</div><p class="xs mut" style="text-align:center;margin-top:16px">Tipp: Tippe auf einen Absatz, um das Lineal dorthin zu setzen.</p><div style="height:110px"></div><div class="fbar">'+(i>0?'<button class="btn ghost fsm" id="fsec">‹ Abschnitt</button>':"")+'<button class="btn ghost fsm" id="fprev">↑</button><button class="btn big" id="fnext">Weiter ↓</button></div><button class="fside" id="fnext2" aria-label="Weiter"><span>Weiter</span><b>↓</b></button></div>';
-  runFigs(ov);$("#fx",ov).onclick=close;const ps=pars();ps.forEach((p,k)=>p.onclick=()=>{par=k;ruler()});ruler();
+  runFigs(ov);$("#fx",ov).onclick=close;const tb=$("#ftts",ov);if(tb)tb.onclick=()=>{const ex=$(".ttsp",ov);if(ex){ex.remove();return}TTS.unlock();TTS.panel(ov,()=>{tb.textContent=TTS.cfg.on?"🔊":"🔇";ruler()})};const ps=pars();ps.forEach((p,k)=>p.onclick=()=>{par=k;ruler()});ruler();
   $("#fnext",ov).onclick=()=>{const ps=pars();if(par<ps.length-1){par++;ruler()}else check()};$("#fnext2",ov).onclick=()=>$("#fnext",ov).click();
   $("#fprev",ov).onclick=()=>{if(par>0){par--;ruler()}else if(i>0){i--;showSec();par=Math.max(0,pars().length-1);ruler()}};
   const fs=$("#fsec",ov);if(fs)fs.onclick=()=>{i--;showSec()}}
- function check(){const x=secs[i];const pool=(x.q||[]).map(q=>QI[q]).filter(Boolean);let q=pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+ function check(){TTS.stop();const x=secs[i];const pool=(x.q||[]).map(q=>QI[q]).filter(Boolean);let q=pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
   if(!q){const cq=D.questions.filter(z=>z.ch===c.id&&(z.t==="sc"||z.t==="kp"||z.t==="mc"));q=cq.length?cq[Math.floor(Math.random()*cq.length)]:null}
   if(!q||!x.q){done();return}
   ov.innerHTML='<div class="inner"><div class="prog"><i style="width:'+(100*(i+1)/secs.length)+'%"></i></div><h2>Kontrollfrage</h2><div class="card" id="qb"></div></div>';
   qCard($("#qb",ov),q,ok=>{const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent=ok?"Super, weiter":"Weiter (Abschnitt merkt sich die App)";b.onclick=done;$("#qb",ov).appendChild(b)})}
  function done(){if(!rec.s[i]){rec.s[i]=1;xp(5)}save();i++;if(i<secs.length)showSec();else fin()}
- function fin(){const first=!rec.f;rec.f=Date.now();if(bk){bRec(c.id).r=bRec(c.id).r||Date.now();bCheck(c.id)}if(first){ST.chap[c.id]=ST.chap[c.id]||Date.now();xp(40)}save();const mins=Math.round((Date.now()-t0)/60000);
+ function fin(){TTS.stop();const first=!rec.f;rec.f=Date.now();if(bk){bRec(c.id).r=bRec(c.id).r||Date.now();bCheck(c.id)}if(first){ST.chap[c.id]=ST.chap[c.id]||Date.now();xp(40)}save();const mins=Math.round((Date.now()-t0)/60000);
   ov.innerHTML='<div class="inner" style="text-align:center"><div style="font-size:4rem;margin-top:30px">🎉</div><h1>Kapitel geschafft!</h1><p>'+mins+' Minuten fokussiert'+(distract?', '+distract+'× kurz abgelenkt, aber direkt wieder eingestiegen':', ohne Unterbruch')+'.</p><div class="row" style="justify-content:center"><a class="btn" id="fq" href="#/quiz/'+encodeURIComponent(JSON.stringify(bk?{mode:"blk",ch:c.id,n:15}:{mode:"orig",ch:c.id}))+'">'+(bk?"Weiter zu ③ Üben":"Jetzt die Fragen dazu")+'</a><button class="btn ghost" id="fx">Schliessen</button></div></div>';
   $("#fx",ov).onclick=close;$("#fq",ov).onclick=()=>{document.removeEventListener("visibilitychange",vis);ov.remove();document.body.style.overflow=""}}
  intro()}
