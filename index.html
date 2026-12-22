@@ -277,7 +277,7 @@ const isDue=q=>{const r=ST.q[q.id];return r&&r.due<=Date.now()};
 const views={};let cur="";
 function go(h){if(location.hash!==h)location.hash=h;else render()}
 window.addEventListener("hashchange",()=>render());
-function render(){if(!D)return;const h=location.hash.replace(/^#\/?/,"")||"heute";const [v,...a]=h.split("/");cur=v;
+function render(){if(!D)return;$$(".lkov").forEach(x=>x.remove());document.body.style.overflow="";const h=location.hash.replace(/^#\/?/,"")||"heute";const [v,...a]=h.split("/");cur=v;
  $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training",schwach:"training"}[v]||v)));
  const m=$("main");m.innerHTML="";window.scrollTo(0,0);(views[v]||views.heute)(m,...a.map(decodeURIComponent))}
 const top=(t,back)=>'<div class="top">'+(back?'<button class="back" onclick="history.back()">‹ Zurück</button>':"")+'<h1>'+t+'</h1></div>';
@@ -467,8 +467,10 @@ function lkOpen(q,mode,back){back=back||"Zurück zur Frage";const c=chap(q.ch);i
  else{const x=c.sec[L.i];sub=x.h||"";if(mode==="fig"){const t=document.createElement("div");t.innerHTML=x.b;body=$$("figure",t).map(f=>f.outerHTML).join("")+'<button class="btn soft" id="lkall" style="margin-top:10px">Ganzen Abschnitt lesen</button>'}else body='<div class="txt">'+x.b+'</div>'}
  const ov=document.createElement("div");ov.className="lkov";ov.innerHTML='<div class="lksheet" style="--c:var(--'+c.s+')"><div class="row lkhd"><div><div class="xs mut">📖 '+esc(c.t)+'</div><b>'+esc(sub)+'</b></div><span class="sp"></span><button class="btn" id="lkx">'+back+'</button></div><div class="lkbody">'+body+'</div><div class="row" style="justify-content:center;margin:14px 0 4px"><button class="btn ghost" id="lkx2">'+back+'</button></div></div>';
  document.body.appendChild(ov);const y=window.scrollY;document.body.style.overflow="hidden";
- const close=()=>{ov.parentNode&&ov.parentNode.removeChild(ov);document.body.style.overflow="";window.scrollTo(0,y)};$("#lkx",ov).onclick=close;$("#lkx2",ov).onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
- const la=$("#lkall",ov);if(la)la.onclick=()=>{close();lkOpen(q,"sec",back)};runFigs(ov)}
+ history.pushState({lk:1},"",location.href);let gone=false;
+ const shut=()=>{if(gone)return;gone=true;window.removeEventListener("popstate",shut);if(ov.parentNode){ov.remove();document.body.style.overflow="";window.scrollTo(0,y)}};window.addEventListener("popstate",shut);
+ const close=()=>{if(gone)return;if(history.state&&history.state.lk)history.back();else shut()};$("#lkx",ov).onclick=close;$("#lkx2",ov).onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+ const la=$("#lkall",ov);if(la)la.onclick=()=>{$(".lkbody",ov).innerHTML='<div class="txt">'+c.sec[L.i].b+'</div>';$(".lksheet",ov).scrollTop=0;runFigs(ov)};runFigs(ov)}
 
 function qCard(box,q,cb){window._curQ=q;const s=subj(q.s);const c=q.ch?chap(q.ch):null;let answered=false;
  let h='<div class="row xs" style="margin-bottom:6px">'+(s?'<span class="pill '+s.id+'">'+s.short+'</span>':"")+(q.orig?'<span class="orig">⭐ Original</span>':"")+SRC(q.src)+(c?'<span class="mut">'+esc(c.t)+'</span>':"")+'</div>';
@@ -496,12 +498,22 @@ function buildQueue(o){let pool=D.questions.slice();if(!o.ch)pool=pool.filter(q=
  if(o.mode==="wrong"){return shuf(pool.filter(q=>ST.q[q.id]?.w))}
  const unseen=q=>!ST.q[q.id],w=q=>(q.orig?0:2)+(unseen(q)?0:1)+(isDue(q)?-0.5:0)+Math.random()*0.9;
  pool.sort((a,b)=>w(a)-w(b));if(o.ch)return pool;return pool.slice(0,o.n||(o.mode==="work"?400:20))}
-views.quiz=(m,arg)=>{let o={};try{o=JSON.parse(arg||"{}")}catch(e){}const Q=buildQueue(o);let i=0,ok=0,xp0=ST.xp;
+/* Laufende Runde pro Gerät merken: übersteht Zurück-Geste, Links und Neuladen durch iOS */
+const RND={H:12*36e5,all(){return Object.fromEntries(Object.entries(LS.get("la-rnd",{})).filter(([k,r])=>Date.now()-r.at<RND.H))},
+ get(k){const r=RND.all()[k];return r&&r.ids.every(id=>QI[id])?r:null},
+ set(k,v){const a=RND.all();a[k]=Object.assign({},v,{at:Date.now()});LS.set("la-rnd",Object.fromEntries(Object.entries(a).sort((x,y)=>y[1].at-x[1].at).slice(0,6)))},
+ end(k){LS.set("la-rnd",Object.fromEntries(Object.entries(RND.all()).filter(([x])=>x!==k)))},
+ bar:n=>'<div class="row xs mut" id="rndbar" style="margin:-4px 0 10px"><span>↩️ Deine Runde geht bei Frage '+n+' weiter.</span><span class="sp"></span><button class="btn ghost" id="rndnew" style="padding:4px 10px;font-size:.8rem">Neu starten</button></div>'};
+views.quiz=(m,arg)=>{let o={};try{o=JSON.parse(arg||"{}")}catch(e){}const RK="quiz/"+JSON.stringify(o);let R=RND.get(RK);const Q=R?R.ids.map(id=>QI[id]):buildQueue(o);let i=R?R.i:0,ok=R?R.ok:0,xp0=R?R.xp0:ST.xp,back=R&&(R.i>0||R.html);
+ const keep=html=>RND.set(RK,{ids:Q.map(q=>q.id),i,ok,xp0,html:html||""});
  const title=o.mode==="work"?"💼 Geschäfts-Modus":o.mode==="rev"?"🔁 Wiederholung "+(o.s?subj(o.s).name:""):o.mode==="blk"?"③ Üben: "+esc(chap(o.ch).t):o.mode==="xm"?"✏️ Prüfungsaufgaben: "+esc(chap(o.ch).t):o.mode==="due"?"🔁 Wiederholung":o.mode==="wrong"?"🩹 Schwachstellen"+(o.ch?": "+esc(chap(o.ch).t):""):o.ch?"❓ "+esc(chap(o.ch).t):o.s?"❓ "+subj(o.s).name:"❓ Training";
  if(!Q.length){m.innerHTML=top(title,true)+'<div class="card empty">'+(o.mode==="rev"?"Noch nichts zum Wiederholen: Du hast in diesem Fach noch keinen Block angefangen. Hake die Aufgabe einfach ab und mach direkt mit dem nächsten Block weiter.":"Keine passenden Fragen. 🎉")+'</div>';return}
- const step=()=>{if(i>=Q.length)return end();m.innerHTML=top(title,true)+'<div class="row sm mut" style="margin:-6px 0 10px"><span>Frage '+(i+1)+' / '+Q.length+'</span><span class="sp"></span><span>✅ '+ok+'</span></div><div class="bar" style="margin-bottom:12px"><i style="width:'+(100*i/Q.length)+'%"></i></div><div class="card" id="qb"></div>'+(o.mode==="work"?'<p class="xs mut">Du kannst jederzeit aufhören. Jede Antwort ist gespeichert.</p>':"");
-  qCard($("#qb",m),Q[i],(r,u)=>{if(r&&!u)ok++;const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent=i<Q.length-1?"Nächste Frage →":"Auswertung";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)})};
- const end=()=>{if(o.mode==="blk"&&o.ch&&BL(o.ch)){bRec(o.ch).q=Date.now();bCheck(o.ch)}
+ const step=()=>{if(i>=Q.length)return end();const old=R&&R.html;R=null;const res=back;back=false;if(!old)keep();m.innerHTML=top(title,true)+(res?RND.bar(i+1):"")+'<div class="row sm mut" style="margin:-6px 0 10px"><span>Frage '+(i+1)+' / '+Q.length+'</span><span class="sp"></span><span>✅ '+ok+'</span></div><div class="bar" style="margin-bottom:12px"><i style="width:'+(100*i/Q.length)+'%"></i></div><div class="card" id="qb"></div>'+(o.mode==="work"?'<p class="xs mut">Du kannst jederzeit aufhören. Jede Antwort ist gespeichert.</p>':"");
+  if(res)$("#rndnew",m).onclick=()=>{RND.end(RK);render()};
+  const next=()=>{const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent=i<Q.length-1?"Nächste Frage →":"Auswertung";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)};
+  if(old){window._curQ=Q[i];$("#qb",m).innerHTML=old;lkBind($("#qb",m),Q[i]);next();return}
+  qCard($("#qb",m),Q[i],(r,u)=>{if(r&&!u)ok++;keep($("#qb",m).innerHTML);next()})};
+ const end=()=>{RND.end(RK);if(o.mode==="blk"&&o.ch&&BL(o.ch)){bRec(o.ch).q=Date.now();bCheck(o.ch)}
   m.innerHTML=top(title,true)+'<div class="card" style="text-align:center"><div style="font-size:3.5rem">'+(ok/Q.length>=.8?"🏆":ok/Q.length>=.6?"💪":"📚")+'</div><h2>'+ok+' von '+Q.length+' richtig</h2><p>+'+(ST.xp-xp0)+' XP verdient</p><div class="row" style="justify-content:center"><button class="btn" id="again">Neue Runde</button><a class="btn ghost" href="'+(o.ch&&BL(o.ch)?"#/block/"+o.ch:"#/heute")+'">'+(o.ch&&BL(o.ch)?"Zurück zum Block":"Zur Übersicht")+'</a></div></div>';$("#again",m).onclick=()=>render()};step()};
 views.training=m=>{let o=top("Training");const qs=qStats(),due=D.questions.filter(isDue).length,wr=D.questions.filter(q=>ST.q[q.id]?.w).length,no=D.questions.filter(q=>q.orig).length;
  const B=(e,t,d,arg)=>'<a class="mode" style="text-decoration:none;color:inherit" href="#/quiz/'+encodeURIComponent(JSON.stringify(arg))+'"><div class="e">'+e+'</div><b>'+t+'</b><span class="sm mut">'+d+'</span></a>';
@@ -522,11 +534,15 @@ views.schwach=m=>{const W=Object.values(weakBy());let o=top("🩹 Schwachstellen
 /* ---------- Probeprüfung ---------- */
 views.pruefung=(m,sid,eid)=>{const s=subj(sid);if(!s?.exams?.length)return go("#/training");
  if(!eid){m.innerHTML=top("🏁 Probeprüfung "+s.short,true)+'<div class="card sm">'+s.info+'</div>'+s.exams.map(e=>'<div class="card row"><div><b>'+esc(e.t)+'</b><div class="xs mut">'+e.q.length+' Aufgaben · '+e.min+' Min'+(ST.exams[sid+"/"+e.id]?' · zuletzt '+ST.exams[sid+"/"+e.id].p+' %':"")+'</div></div><span class="sp"></span><a class="btn" href="#/pruefung/'+sid+'/'+e.id+'">Starten</a></div>').join("");return}
- const e=s.exams.find(x=>x.id===eid);const Q=e.q.map(id=>QI[id]).filter(Boolean);let i=0,pts=0,max=0,t0=Date.now();
+ const e=s.exams.find(x=>x.id===eid);const Q=e.q.map(id=>QI[id]).filter(Boolean);const RK="ex/"+sid+"/"+eid;let R=RND.get(RK);if(R&&R.ids.join()!==Q.map(q=>q.id).join())R=null;let i=R?R.i:0,pts=R?R.pts:0,max=R?R.max:0,t0=R?R.t0:Date.now(),back=R&&(R.i>0||R.html);
+ const keep=html=>RND.set(RK,{ids:Q.map(q=>q.id),i,pts,max,t0,html:html||""});
  const tick=()=>{const el=$("#tmr");if(!el){clearInterval(iv);return}const left=e.min*60-(Date.now()-t0)/1000;el.textContent=left>0?fmtSec(left):"Zeit um!"};const iv=setInterval(tick,1000);
- const step=()=>{if(i>=Q.length)return end();const q=Q[i];m.innerHTML=top("🏁 "+esc(e.t),true)+'<div class="row sm mut" style="margin:-6px 0 10px"><span>Aufgabe '+(i+1)+' / '+Q.length+'</span><span class="sp"></span><b id="tmr"></b></div><div class="card" id="qb"></div>';tick();
-  const p=q.p||(q.t==="kp"?2:q.t==="op"?10:2);max+=p;qCard($("#qb",m),q,ok=>{if(ok)pts+=p;const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent="Weiter →";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)})};
- const end=()=>{clearInterval(iv);const pc=Math.round(100*pts/Math.max(1,max));ST.exams[sid+"/"+eid]={p:pc,at:Date.now()};save();xp(50);const note=Math.max(1,Math.min(6,Math.round((1+5*pts/max)*4)/4));
+ const step=()=>{if(i>=Q.length)return end();const q=Q[i],old=R&&R.html;R=null;const res=back;back=false;if(!old)keep();m.innerHTML=top("🏁 "+esc(e.t),true)+(res?RND.bar(i+1):"")+'<div class="row sm mut" style="margin:-6px 0 10px"><span>Aufgabe '+(i+1)+' / '+Q.length+'</span><span class="sp"></span><b id="tmr"></b></div><div class="card" id="qb"></div>';tick();
+  const p=q.p||(q.t==="kp"?2:q.t==="op"?10:2);if(res)$("#rndnew",m).onclick=()=>{RND.end(RK);clearInterval(iv);render()};
+  const next=()=>{const b=document.createElement("button");b.className="btn big";b.style.marginTop="12px";b.textContent="Weiter →";b.onclick=()=>{i++;step()};$("#qb",m).appendChild(b)};
+  if(old){window._curQ=q;$("#qb",m).innerHTML=old;lkBind($("#qb",m),q);next();return}
+  qCard($("#qb",m),q,ok=>{max+=p;if(ok)pts+=p;keep($("#qb",m).innerHTML);next()})};
+ const end=()=>{clearInterval(iv);RND.end(RK);const pc=Math.round(100*pts/Math.max(1,max));ST.exams[sid+"/"+eid]={p:pc,at:Date.now()};save();xp(50);const note=Math.max(1,Math.min(6,Math.round((1+5*pts/max)*4)/4));
   m.innerHTML=top("🏁 Auswertung",true)+'<div class="card" style="text-align:center"><h2>'+pts+' von '+max+' Punkten ('+pc+' %)</h2><p>Grobe Notenschätzung (linear): <b>'+note.toFixed(2)+'</b></p><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong",s:sid}))+'">Fehler nochmals üben</a></div>'};step()};
 /* ---------- Druckunterlagen (gedruckte Zusammenfassungen + Probe-MEPs abhaken, Stand 17.12.) ----------
    Wird von build.js vor «Medien» in app.js eingesetzt (läuft in derselben Closure).
@@ -668,6 +684,7 @@ function start(){idx();if(D.figlib){try{(0,eval)(D.figlib)}catch(e){console.erro
  render();checkBadges();
  if(LS.get("la-sync",null)?.id){syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(syncT);syncNow()}else syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()})})}
+ if(history.state&&history.state.lk)history.back();
  if("serviceWorker" in navigator&&!window.EMBED&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{})}
 boot();
