@@ -177,6 +177,17 @@ html.term .unsure{border-radius:2px}
 .focus .ttsp{position:fixed;top:calc(58px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:60;width:min(330px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .focus .ttsp .sw{display:flex;align-items:center;gap:6px}.focus .ttsp select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .focus .txt .ttson{background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:6px}
+/* Nachlesen bei der Lösung */
+.lk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:.92rem}
+.lk.hot{border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--card))}
+.lk .btn{padding:7px 12px;font-size:.88rem}
+.lkov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.lksheet{background:var(--bg);width:100%;max-width:820px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.lkhd{position:sticky;top:-14px;background:var(--bg);padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px;z-index:2}
+.lkbody .txt,.lkd{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;border:1px solid var(--line)}
+.lkd summary{cursor:pointer}
+.lkq{font-size:.8rem;white-space:nowrap}
+html.term .lksheet{border-radius:2px}
 </style></head><body><main></main><script>/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -305,7 +316,7 @@ views.heute=m=>{const k=today(),tasks=planFor(k),dr=dayRec(k),L=lvlOf(ST.xp),sk=
   +'<button class="mode" data-go="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"work"}))+'"><div class="e">💼</div><b>Im Geschäft</b><span class="sm mut">Nur Klick-Fragen, Originalfragen zuerst, jederzeit unterbrechbar.</span></button>'
   +'<button class="mode" data-go="#/fokus"><div class="e">🎯</div><b>Konzentriert lesen</b><span class="sm mut">Fokus-Modus: Abschnitt für Abschnitt mit Lese-Lineal.</span></button></div><div style="height:14px"></div>';
  const due=D.questions.filter(isDue).length;const wk=Object.values(weakBy());
- if(wk.length)o+='<div class="card row weakb"><div>🩹 <b>'+((n=>n+(n>1?" Fragen":" Frage"))(wk.reduce((a,x)=>a+x.n,0)))+'</b> zum Wiederholen in '+wk.length+' Thema'+(wk.length>1?"en":"")+'. Intensiv anschauen!</div><span class="sp"></span><a class="btn" href="#/schwach">Anschauen</a></div>';
+ if(wk.length)o+='<div class="card row weakb"><div>🩹 <b>'+((n=>n+(n>1?" Fragen":" Frage"))(wk.reduce((a,x)=>a+x.n,0)))+'</b> zum Wiederholen in '+wk.length+' '+(wk.length>1?"Themen":"Thema")+'. Intensiv anschauen!</div><span class="sp"></span><a class="btn" href="#/schwach">Anschauen</a></div>';
  if(due)o+='<div class="card row"><div>🔁 <b>'+due+' Fragen</b> sind heute zur Wiederholung fällig.</div><span class="sp"></span><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"due"}))+'">Wiederholen</a></div>';
  m.innerHTML=o;bindTasks(m);$$("[data-go]",m).forEach(b=>b.onclick=()=>go(b.dataset.go))};
 function nextBlock(){for(const k of Object.keys(D.plan||{}).sort()){if(k<today())continue;for(const t of D.plan[k])if(t.blk&&!bDone(t.ch))return t.ch}
@@ -433,6 +444,32 @@ function startFocus(c,bk){const secs=(c.sec||[]).filter(x=>x.b);if(!secs.length)
   $("#fx",ov).onclick=close;$("#fq",ov).onclick=()=>{document.removeEventListener("visibilitychange",vis);ov.remove();document.body.style.overflow=""}}
  intro()}
 /* ---------- Fragen ---------- */
+/* ---------- Nachlesen: Frage -> Abschnitt/Bild im Kapitel ---------- */
+const LK_STOP=new Set("aber alle allem allen aller alles also andere anderen auch auf aus bei beim beide beiden bereits bzw dabei damit dann darf dass dem den denen der des die dies diese diesem diesen dieser dieses doch dort durch eher eine einem einen einer eines einige etwa falsch richtig frage fragen folgende folgenden gibt hat haben hier ihre immer innerhalb ist jede jeder jedes kann keine kein können man mehr mit muss nach nicht nicht nur oder ohne sein seine sich sie sind so sowie über um und uns unter vom von vor wann war was weil welche welcher welches wenn werden wird wie wird wir zum zur zwei drei aussage aussagen stimmt trifft gilt sondern sowohl beispiel immer".split(" "));
+const lkTok=h=>String(h||"").replace(/<svg[\s\S]*?<\/svg>/g," ").replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").toLowerCase().match(/[a-zäöüß0-9]{4,}/g)?.filter(w=>!LK_STOP.has(w)).map(w=>w.slice(0,7))||[];
+const LKC={};
+function lkIndex(c){if(LKC[c.id])return LKC[c.id];const S=(c.sec||[]).map((x,i)=>{const set=new Set(lkTok((x.h||"")+" "+(x.h||"")+" "+(x.b||"")));return {i,set,hs:new Set(lkTok(x.h))}});
+ const df={};S.forEach(s=>s.set.forEach(t=>df[t]=(df[t]||0)+1));const N=S.length||1;const idf=t=>Math.log(1+N/(df[t]||N));return LKC[c.id]={S,idf}}
+function lkFind(q){const c=q.ch&&chap(q.ch);if(!c||!(c.sec||[]).length)return null;
+ const ex=(c.sec||[]).findIndex(x=>(x.q||[]).includes(q.id));if(ex>=0)return {c,i:ex,sure:1};
+ const {S,idf}=lkIndex(c);let txt=q.q+" "+(q.e||"")+" "+(q.e||"");
+ if(q.t==="sc")txt+=" "+q.o[0];else if(q.t==="mc")txt+=" "+q.a.map(k=>q.o[k]).join(" ");else if(q.t==="kp")txt+=" "+q.st.map(x=>x[0]).join(" ");else if(q.a)txt+=" "+q.a;
+ const qt=[...new Set(lkTok(txt))];let best=null,second=0;
+ for(const s of S){let sc=0;for(const t of qt)if(s.set.has(t))sc+=idf(t)*(s.hs.has(t)?1.5:1);if(!best||sc>best.sc){second=best?best.sc:0;best={i:s.i,sc}}else if(sc>second)second=sc}
+ if(!best||best.sc<4||best.sc<second*1.2)return null;return {c,i:best.i,sure:0}}
+function lkHTML(q,hot){const L=lkFind(q),c=q.ch&&chap(q.ch);if(!c)return "";
+ if(!L)return (c.sec||[]).length?'<div class="lk'+(hot?" hot":"")+'"><span>📖 <b>Nachlesen</b> im Kapitel «'+esc(c.t)+'»</span><button class="btn soft" data-lk="all">Abschnitte zeigen</button></div>':"";
+ const x=L.c.sec[L.i],fig=/<figure/.test(x.b||"");
+ return '<div class="lk'+(hot?" hot":"")+'"><span>📖 <b>Nachlesen:</b> '+esc(x.h||("Abschnitt "+(L.i+1)))+(L.sure?"":' <span class="xs mut">(automatisch gefunden)</span>')+'</span><span class="row" style="gap:6px"><button class="btn soft" data-lk="sec">Abschnitt lesen</button>'+(fig?'<button class="btn soft" data-lk="fig">🖼️ Bild dazu</button>':"")+'</span></div>'}
+function lkBind(root,q){$$("[data-lk]",root).forEach(b=>b.onclick=e=>{e.preventDefault();lkOpen(q,b.dataset.lk)})}
+function lkOpen(q,mode,back){back=back||"Zurück zur Frage";const c=chap(q.ch);if(!c)return;const L=lkFind(q);let body="",sub="";
+ if(mode==="all"||!L){sub="Wähle den passenden Abschnitt";body=(c.sec||[]).map((x,i)=>'<details class="lkd"><summary><b>'+esc(x.h||("Abschnitt "+(i+1)))+'</b></summary><div class="txt">'+x.b+'</div></details>').join("")}
+ else{const x=c.sec[L.i];sub=x.h||"";if(mode==="fig"){const t=document.createElement("div");t.innerHTML=x.b;body=$$("figure",t).map(f=>f.outerHTML).join("")+'<button class="btn soft" id="lkall" style="margin-top:10px">Ganzen Abschnitt lesen</button>'}else body='<div class="txt">'+x.b+'</div>'}
+ const ov=document.createElement("div");ov.className="lkov";ov.innerHTML='<div class="lksheet" style="--c:var(--'+c.s+')"><div class="row lkhd"><div><div class="xs mut">📖 '+esc(c.t)+'</div><b>'+esc(sub)+'</b></div><span class="sp"></span><button class="btn" id="lkx">'+back+'</button></div><div class="lkbody">'+body+'</div><div class="row" style="justify-content:center;margin:14px 0 4px"><button class="btn ghost" id="lkx2">'+back+'</button></div></div>';
+ document.body.appendChild(ov);const y=window.scrollY;document.body.style.overflow="hidden";
+ const close=()=>{ov.parentNode&&ov.parentNode.removeChild(ov);document.body.style.overflow="";window.scrollTo(0,y)};$("#lkx",ov).onclick=close;$("#lkx2",ov).onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+ const la=$("#lkall",ov);if(la)la.onclick=()=>{close();lkOpen(q,"sec",back)};runFigs(ov)}
+
 function qCard(box,q,cb){window._curQ=q;const s=subj(q.s);const c=q.ch?chap(q.ch):null;let answered=false;
  let h='<div class="row xs" style="margin-bottom:6px">'+(s?'<span class="pill '+s.id+'">'+s.short+'</span>':"")+(q.orig?'<span class="orig">⭐ Original</span>':"")+SRC(q.src)+(c?'<span class="mut">'+esc(c.t)+'</span>':"")+'</div>';
  h+='<div class="q">'+q.q+'</div>';let unsure=false;if(q.t==="sc"||q.t==="mc"||q.t==="kp")h+='<button class="unsure" id="qu" aria-pressed="false">🤷 Weiss ich nicht, ich rate nur</button>';
@@ -441,13 +478,13 @@ function qCard(box,q,cb){window._curQ=q;const s=subj(q.s);const c=q.ch?chap(q.ch
  else{h+='<button class="btn soft" id="qs">Lösung anzeigen</button>'}
  h+='<div id="qx"></div>';box.innerHTML=h;
  const fin=(ok,partial)=>{if(answered)return;answered=true;const u=unsure;const qu=$("#qu",box);if(qu)qu.disabled=true;grade(q,ok,u);xp(ok&&!u?(q.orig?15:10):2);
-  $("#qx",box).innerHTML='<div class="expl"><b>'+(u?(ok?"🤷 Richtig geraten!":"🤷 Geraten, leider falsch"):ok?"✅ Richtig!":partial?"🟡 Teilweise richtig":"❌ Leider falsch")+'</b>'+(u||!ok?'<div class="xs" style="margin-top:4px">'+(u?"Zählt als nicht gewusst. ":"")+'Kommt in deine <a href="#/schwach">🩹 Schwachstellen</a>'+(c?' (Thema: '+esc(c.t)+')':"")+'.</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>':"")+(q.ref?'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref)+'</div>':"")+'</div>';cb&&cb(ok,u)};
+  $("#qx",box).innerHTML='<div class="expl"><b>'+(u?(ok?"🤷 Richtig geraten!":"🤷 Geraten, leider falsch"):ok?"✅ Richtig!":partial?"🟡 Teilweise richtig":"❌ Leider falsch")+'</b>'+(u||!ok?'<div class="xs" style="margin-top:4px">'+(u?"Zählt als nicht gewusst. ":"")+'Kommt in deine <a href="#/schwach">🩹 Schwachstellen</a>'+(c?' (Thema: '+esc(c.t)+')':"")+'.</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>':"")+(q.ref?'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref)+'</div>':"")+lkHTML(q,u||!ok)+'</div>';lkBind($("#qx",box),q);cb&&cb(ok,u)};
  const qu=$("#qu",box);if(qu)qu.onclick=()=>{if(answered)return;unsure=!unsure;qu.classList.toggle("on",unsure);qu.setAttribute("aria-pressed",unsure);qu.textContent=unsure?"🤷 Markiert: weiss ich nicht (zählt nicht als gewusst)":"🤷 Weiss ich nicht, ich rate nur"};
  if(q.t==="sc")$$(".opt",box).forEach(b=>b.onclick=()=>{if(answered)return;const o=q._o[b.dataset.k];$$(".opt",box).forEach((x,k)=>{if(q._o[k].ok)x.classList.add("ok")});if(!o.ok)b.classList.add("no");fin(o.ok)});
  if(q.t==="mc"){$$(".opt",box).forEach(b=>b.onclick=()=>{if(!answered)b.classList.toggle("sel")});$("#qc",box).onclick=()=>{if(answered)return;let all=true;$$(".opt",box).forEach((x,k)=>{const sel=x.classList.contains("sel"),ok=q._o[k].ok;if(ok)x.classList.add("ok");else if(sel)x.classList.add("no");if(sel!==ok)all=false});fin(all)}}
  if(q.t==="kp"){$$(".kp",box).forEach(r=>$$(".rf button",r).forEach(b=>b.onclick=()=>{if(answered)return;$$(".rf button",r).forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}));
   $("#qc",box).onclick=()=>{const rows=$$(".kp",box);if(rows.some(r=>!$(".sel",r))){toast("Bitte alle 4 Aussagen beantworten.");return}let n=0;rows.forEach((r,k)=>{const v=$(".sel",r).dataset.v==="1";const ok=v===q.st[k][1];if(ok)n++;r.classList.add(ok?"ok":"no");if(!ok)$(".rf",r).insertAdjacentHTML("beforeend",'<span class="xs mut" style="align-self:center">→ '+(q.st[k][1]?"R":"F")+'</span>')});fin(n===4,n===3)}}
- if(q.t==="op")$("#qs",box).onclick=()=>{$("#qs",box).remove();$("#qx",box).insertAdjacentHTML("beforebegin",'<div class="expl txt">'+q.a+'</div><div class="row" style="margin-top:10px"><span>Gewusst?</span><button class="btn soft" id="y">👍 Ja</button><button class="btn ghost" id="n">👎 Nein</button></div>');$("#y",box).onclick=()=>fin(true);$("#n",box).onclick=()=>fin(false)}}
+ if(q.t==="op")$("#qs",box).onclick=()=>{$("#qs",box).remove();$("#qx",box).insertAdjacentHTML("beforebegin",'<div class="expl txt">'+q.a+lkHTML(q,false)+'</div><div class="row" style="margin-top:10px"><span>Gewusst?</span><button class="btn soft" id="y">👍 Ja</button><button class="btn ghost" id="n">👎 Nein</button></div>');lkBind(box,q);$("#y",box).onclick=()=>fin(true);$("#n",box).onclick=()=>fin(false)}}
 function buildQueue(o){let pool=D.questions.slice();if(!o.ch)pool=pool.filter(q=>!(chap(q.ch)||{}).opt);if(o.s)pool=pool.filter(q=>q.s===o.s);if(o.ss)pool=pool.filter(q=>o.ss.includes(q.s));if(o.ch)pool=pool.filter(q=>q.ch===o.ch);
  if(o.mode==="blk"){pool=pool.filter(q=>q.t!=="op");const w=q=>(q.orig?0:2)+(ST.q[q.id]?1:0)+Math.random()*0.9;return pool.sort((a,b)=>w(a)-w(b)).slice(0,o.n||15)}
  if(o.mode==="xm"){pool=pool.filter(q=>q.t==="op");const w=q=>(q.orig?0:2)+(ST.q[q.id]?1:0)+Math.random()*0.9;return pool.sort((a,b)=>w(a)-w(b)).slice(0,o.n||3)}
@@ -475,13 +512,13 @@ views.training=m=>{let o=top("Training");const qs=qStats(),due=D.questions.filte
 views.schwach=m=>{const W=Object.values(weakBy());let o=top("🩹 Schwachstellen",true);
  const tot=W.reduce((a,x)=>a+x.n,0),tg=W.reduce((a,x)=>a+x.g,0);
  if(!tot){m.innerHTML=o+'<div class="card empty">Keine Schwachstellen. 🎉<br><span class="sm mut">Hier landen Fragen, die du falsch beantwortest oder mit «🤷 Weiss ich nicht» markierst. Sobald du sie später sicher richtig hast, verschwinden sie wieder.</span></div>';return}
- o+='<div class="card"><div class="row"><div><b>'+tot+' Frage'+(tot>1?"n":"")+'</b> in '+W.length+' Thema'+(W.length>1?"en":"")+' ('+[tot-tg?(tot-tg)+' falsch':"",tg?tg+' nicht gewusst':""].filter(Boolean).join(", ")+')</div><span class="sp"></span><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong"}))+'">Alle üben</a></div><p class="xs mut" style="margin:8px 0 0">Tipp: zuerst den Lesestoff zum Thema anschauen, dann nur diese Fragen üben. Eine Frage verschwindet, sobald du sie ohne «Weiss ich nicht» richtig beantwortest.</p></div>';
+ o+='<div class="card"><div class="row"><div><b>'+tot+' Frage'+(tot>1?"n":"")+'</b> in '+W.length+' '+(W.length>1?"Themen":"Thema")+' ('+[tot-tg?(tot-tg)+' falsch':"",tg?tg+' nicht gewusst':""].filter(Boolean).join(", ")+')</div><span class="sp"></span><a class="btn" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong"}))+'">Alle üben</a></div><p class="xs mut" style="margin:8px 0 0">Tipp: zuerst den Lesestoff zum Thema anschauen, dann nur diese Fragen üben. Eine Frage verschwindet, sobald du sie ohne «Weiss ich nicht» richtig beantwortest.</p></div>';
  const strip=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g," [Grafik] ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
  for(const s of D.subjects){const L=W.filter(x=>chap(x.ch)?.s===s.id).sort((a,b)=>b.n-a.n);if(!L.length)continue;
   o+='<h2>'+s.name+'</h2>'+L.map(x=>{const c=chap(x.ch);return '<div class="card" style="border-left:5px solid var(--'+s.id+')"><div class="row"><b>'+esc(c.t)+'</b><span class="sp"></span><span class="sm mut">'+(x.n-x.g?(x.n-x.g)+' falsch':"")+(x.n-x.g&&x.g?" · ":"")+(x.g?x.g+' nicht gewusst':"")+'</span></div>'
    +'<div class="row" style="margin-top:10px"><a class="btn soft" href="#/'+(BL(c.id)?"block":"kap")+'/'+c.id+'">📖 Stoff anschauen</a><a class="btn soft" href="#/lesen/'+c.id+'">🎯 Fokus-Lesen</a><a class="btn" style="background:var(--'+s.id+')" href="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"wrong",ch:c.id}))+'">🩹 '+x.n+' Frage'+(x.n>1?"n":"")+' üben</a></div>'
-   +'<details class="sm" style="margin-top:8px"><summary class="mut">Welche Fragen?</summary><ul style="margin:6px 0 0;padding-left:1.2em">'+x.qs.map(q=>{const t=strip(q.q);return '<li>'+(ST.q[q.id].g?"🤷 ":"❌ ")+esc(t.length>160?t.slice(0,157)+"…":t)+'</li>'}).join("")+'</ul></details></div>'}).join("")}
- m.innerHTML=o};
+   +'<details class="sm" style="margin-top:8px"><summary class="mut">Welche Fragen?</summary><ul style="margin:6px 0 0;padding-left:1.2em">'+x.qs.map(q=>{const t=strip(q.q);return '<li>'+(ST.q[q.id].g?"🤷 ":"❌ ")+esc(t.length>160?t.slice(0,157)+"…":t)+' <a href="#" class="lkq" data-q="'+esc(q.id)+'">📖 nachlesen</a></li>'}).join("")+'</ul></details></div>'}).join("")}
+ m.innerHTML=o;$$(".lkq",m).forEach(a=>a.onclick=e=>{e.preventDefault();const q=QI[a.dataset.q];if(q)lkOpen(q,"sec","Schliessen")})};
 /* ---------- Probeprüfung ---------- */
 views.pruefung=(m,sid,eid)=>{const s=subj(sid);if(!s?.exams?.length)return go("#/training");
  if(!eid){m.innerHTML=top("🏁 Probeprüfung "+s.short,true)+'<div class="card sm">'+s.info+'</div>'+s.exams.map(e=>'<div class="card row"><div><b>'+esc(e.t)+'</b><div class="xs mut">'+e.q.length+' Aufgaben · '+e.min+' Min'+(ST.exams[sid+"/"+e.id]?' · zuletzt '+ST.exams[sid+"/"+e.id].p+' %':"")+'</div></div><span class="sp"></span><a class="btn" href="#/pruefung/'+sid+'/'+e.id+'">Starten</a></div>').join("");return}
