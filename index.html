@@ -214,6 +214,27 @@ body:has(.focus .fbar) .srfab{bottom:calc(154px + env(safe-area-inset-bottom))}h
 .seg a{border-radius:9px;padding:7px 12px;font-weight:600;font-size:.88rem;color:inherit;text-decoration:none}.seg a.on{background:var(--card);box-shadow:var(--sh)}
 /* iPhone: alle 6 Tabs sichtbar, kleinere runde Knöpfe, Grafiken mit mehr Breite */
 @media(max-width:520px){nav.tabs{padding-left:2px;padding-right:2px}nav.tabs button{min-width:0;flex:1 1 0;padding:6px 1px;font-size:.66rem}.aifab{width:46px;height:46px;font-size:1.25rem;right:10px;bottom:calc(80px + env(safe-area-inset-bottom))}.srfab{bottom:calc(133px + env(safe-area-inset-bottom))}figure.sfig{padding:8px 6px}.srfig,.bzc{padding:12px}.srin input{font-size:16px}}
+/* Prüfungsradar, Fach-Überblick, Lernmodus (25.12.) */
+.rdtop{border-top:5px solid var(--c)}
+.rdalt{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.rdalt .tx{flex:1;min-width:0}.rdalt .tx b,.rdalt .tx span{display:block}.rdalt .tx b{font-size:.95rem;line-height:1.3}.rdalt .gn{font-size:.8rem;font-weight:700;text-align:right;flex:none;max-width:88px}
+.rdn{margin:8px 0 4px}.rdn b{font-size:1.5rem;margin-right:8px}
+.rdsc{margin:8px 6px 0}.rdtr{position:relative;height:12px;border-radius:6px;background:var(--line)}
+.rdtr i{position:absolute;top:0;height:12px}.rdtr .rg{background:color-mix(in srgb,var(--c) 38%,var(--card));border-radius:6px}
+.rdtr .pt{width:14px;height:14px;top:-1px;margin-left:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--card)}
+.rdtr .ln{left:60%;width:2px;top:-5px;height:22px;margin-left:-1px;background:var(--ink)}
+.rdax{position:relative;height:22px;font-size:.72rem;color:var(--mut);margin-top:6px}.rdax span{position:absolute;transform:translateX(-50%)}.rdax .t{color:var(--ink);font-weight:800}
+.rdd{margin-top:8px}.rdd summary,details.card>summary{cursor:pointer}.rdd summary{font-weight:600;font-size:.9rem;padding:6px 0}
+.rdt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 118px;gap:10px;align-items:center;padding:7px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.rdb i{display:block;height:12px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--c) 20%,var(--card));overflow:hidden}.rdb u{display:block;height:100%;background:var(--c)}
+.ihsel{margin-bottom:14px;gap:8px}.ihsel .btn{padding:8px 12px;font-size:.84rem}
+.ihg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start;margin-bottom:12px}.ihg .card{margin:0;padding:14px;border-top:4px solid var(--c)}
+.iht summary{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;list-style:none}.iht summary::-webkit-details-marker{display:none}
+.iht summary b{line-height:1.25;font-size:.98rem}.iht summary>.xs,.iht summary>.bar,.iht summary>.ihd{grid-column:1/-1}
+.iht .no{min-width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:800;background:color-mix(in srgb,var(--c) 16%,var(--card))}
+.iht ul{margin:10px 0;padding-left:1.1em}.iht.off{border-top-color:var(--line);background:var(--soft)}.iht.off .no{background:var(--line)}
+.ihd{display:flex;gap:4px}.ihd i{flex:1;height:9px;border-radius:3px;background:var(--line)}.ihd i.on{background:var(--c)}
+@media(max-width:520px){.rdalt{flex-wrap:wrap}.rdalt .tx{flex-basis:70%}.rdalt .gn{max-width:none;margin-left:auto}.ihsum .stats{gap:8px}.ihsum .stats div{min-width:0;flex:1}.rdt{grid-template-columns:minmax(0,1fr) 112px}.rdt>.sm{grid-column:1/-1}}
 </style></head><body><main></main><script>/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -304,7 +325,7 @@ const views={};let cur="";
 function go(h){if(location.hash!==h)location.hash=h;else render()}
 window.addEventListener("hashchange",()=>render());
 function render(){if(!D)return;$$(".lkov").forEach(x=>x.remove());document.body.style.overflow="";const h=location.hash.replace(/^#\/?/,"")||"heute";const [v,...a]=h.split("/");cur=v;
- $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training",schwach:"training",blitz:"heute"}[v]||v)));
+ $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training",schwach:"training",blitz:"heute",radar:"heute",lernen:"training",inhalt:"faecher"}[v]||v)));
  const m=$("main");m.innerHTML="";window.scrollTo(0,0);(views[v]||views.heute)(m,...a.map(decodeURIComponent))}
 const top=(t,back)=>'<div class="top">'+(back?'<button class="back" onclick="history.back()">‹ Zurück</button>':"")+'<h1>'+t+'</h1></div>';
 /* ---------- Heute ---------- */
@@ -337,7 +358,7 @@ views.heute=m=>{const k=today(),tasks=planFor(k),dr=dayRec(k),L=lvlOf(ST.xp),sk=
  o+=tasks.length?tasks.map(t=>taskRow(t)).join(""):'<p class="mut">Heute ist nichts geplant. Lust auf ein paar Fragen? Jede Runde zählt für deine Serie.</p>';
  o+='</div>';
  const nb=nextBlock();if(nb)o+='<div class="card bnext" style="--c:var(--'+chap(nb).s+')"><div class="xs mut">Dein nächster Themenblock</div><div class="row" style="margin-top:4px"><b style="font-size:1.1rem">🧩 '+esc(chap(nb).t)+'</b><span class="sp"></span><a class="btn" style="background:var(--'+chap(nb).s+')" href="#/block/'+nb+'">Starten</a></div><div class="flow"><span>① 🎬 Einstieg</span><b>→</b><span>② 📖 Vertiefung lesen</span><b>→</b><span>③ ❓ Üben</span></div></div>';
- o+=bzCard();o+='<h2>Wie fühlst du dich gerade?</h2><div class="modes">'
+ o+=rdCard()+bzCard();o+='<h2>Wie fühlst du dich gerade?</h2><div class="modes">'
   +'<button class="mode" data-go="#/medien"><div class="e">😴</div><b>Müde nach der Arbeit</b><span class="sm mut">Videos und Podcasts aus dem Plan, einfach zurücklehnen.</span></button>'
   +'<button class="mode" data-go="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"work"}))+'"><div class="e">💼</div><b>Im Geschäft</b><span class="sm mut">Nur Klick-Fragen, Originalfragen zuerst, jederzeit unterbrechbar.</span></button>'
   +'<button class="mode" data-go="#/fokus"><div class="e">🎯</div><b>Konzentriert lesen</b><span class="sm mut">Fokus-Modus: Abschnitt für Abschnitt mit Lese-Lineal.</span></button></div><div style="height:14px"></div>';
@@ -800,6 +821,112 @@ views.blitz=(m,arg)=>{let o={};try{o=JSON.parse(arg||"{}")}catch(e){}const RK=JS
 const bzCard=()=>'<a class="card row bzhome" href="#/blitz"><span style="font-size:1.9rem">⚡</span><div><b>3-Minuten-Blitz</b><div class="xs mut">10 kurze Karten: Aussagen, Begriffe und verdeckte Grafiken. Passt immer dazwischen.</div></div><span class="sp"></span><span class="btn">Los</span></a>';
 {const _b=views.bild;views.bild=(m,id)=>{_b(m,id);$$("figure.sfig",m).forEach(f=>{if(figLabels(f).length<3)return;const b=document.createElement("button");b.className="btn soft";b.textContent="🧩 Bild-Quiz";b.style.marginTop="8px";const host=f.parentNode;host.appendChild(b);b.onclick=()=>{b.hidden=true;figQuiz(f,host,()=>{b.hidden=false;b.textContent="🧩 Nochmal";host.appendChild(b)})}})}}
 {const _k=views.block;views.block=(m,id)=>{_k(m,id);const c=chap(id);if(!c||!BL(id)||!m.firstElementChild)return;m.firstElementChild.insertAdjacentHTML("beforeend",'<a class="card row bzhome" href="#/blitz/'+encodeURIComponent(JSON.stringify({ch:id}))+'"><span style="font-size:1.6rem">⚡</span><div><b>Blitz zu diesem Thema</b><div class="xs mut">10 kurze Karten, ca. 3 Min. Gut zum Auffrischen.</div></div><span class="sp"></span><span>›</span></a>')}}
+
+/* ---------- Lernmodus, Fach-Überblick, Prüfungsradar (25.12.) ----------
+   #/lernen/<{s|ch|ex|w}>  10 Fragen, falsche kommen in derselben Runde wieder, bis alle sitzen (wie Quizlet «Lernen»)
+   #/inhalt/<fach>/<probe>  Was gehört zum Fach, was deckt eine Probe ab, wie weit bin ich
+   #/radar                  grobe Schätzung pro Fach + beste nächste 30 Minuten
+   Radar und Überblick lesen den Fortschritt nur. Der Lernmodus bewertet nur den ersten Versuch pro Runde für die Lernkartei. */
+const jarg=o=>encodeURIComponent(JSON.stringify(o));
+const exOf=k=>{const [s,e]=String(k).split("/");return (subj(s)?.exams||[]).find(x=>x.id===e)};
+/* ---------- Lernmodus ---------- */
+const LRN={all(){return Object.fromEntries(Object.entries(LS.get("la-lrn",{})).filter(([k,r])=>Date.now()-r.at<48*36e5&&r.ids.every(id=>QI[id])))},
+ get:k=>LRN.all()[k],set(k,v){const a=LRN.all();a[k]=Object.assign(v,{at:Date.now()});LS.set("la-lrn",Object.fromEntries(Object.entries(a).sort((x,y)=>y[1].at-x[1].at).slice(0,8)))},
+ end(k){const a=LRN.all();delete a[k];LS.set("la-lrn",a)}};
+function lrnPool(o){let P;if(o.ex){const e=exOf(o.ex);P=(e?e.q:[]).map(id=>QI[id]).filter(Boolean)}
+ else{const chs=new Set(o.w?bzScope({}):o.s||o.ch?bzScope(o):bzDefault());P=D.questions.filter(q=>chs.has(q.ch)&&(q.t!=="op"||(q.s==="mat"&&(o.s||o.ch))));if(o.ch&&!P.length)P=D.questions.filter(q=>q.ch===o.ch)}
+ return o.w?P.filter(q=>ST.q[q.id]?.w):P}
+function lrnPick(o,n){const w=q=>{const r=ST.q[q.id];return (!r?(q.orig?2:3):r.w?0:isDue(q)?1:5+r.b)+Math.random()*.9};return lrnPool(o).map(q=>[w(q),q.id]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])}
+views.lernen=(m,arg)=>{let o={};try{o=JSON.parse(arg||"{}")}catch(e){}const K=JSON.stringify(o);let R=LRN.get(K);
+ const T="🧠 Lernmodus"+(o.ex?": "+esc((exOf(o.ex)||{}).t||""):o.ch?": "+esc((chap(o.ch)||{}).t||""):o.s?": "+esc(subj(o.s).name):o.w?": Schwachstellen":"");
+ if(!R){const ids=lrnPick(o,10);if(!ids.length){m.innerHTML=top(T,true)+'<div class="card empty">'+(o.w?"Keine Schwachstellen. 🎉":"Hier gibt es keine passenden Fragen.")+'</div>';return}R={ids,q:ids.slice(),ok:[],miss:{},xp0:ST.xp}}
+ const keep=()=>LRN.set(K,R);keep();
+ const head=()=>'<div class="row sm mut lrnh"><span><b>'+R.ok.length+'</b> von '+R.ids.length+' sitzen</span><span class="sp"></span><span>'+(Object.keys(R.miss).length?(n=>n?"🔁 "+n+(n>1?" kommen":" kommt")+" wieder":"")(Object.keys(R.miss).filter(id=>!R.ok.includes(id)).length):"")+'</span></div><div class="bzdots">'+R.ids.map(id=>'<i class="'+(R.ok.includes(id)?"on":id===R.q[0]?"cur":"")+'"></i>').join("")+'</div>';
+ const step=()=>{if(!R.q.length)return end();const id=R.q[0],q=QI[id],rep=!!R.miss[id];
+  m.innerHTML=top(T,true)+head()+(rep?'<div class="xs mut" style="margin:0 0 8px">🔁 Nochmals: Diese Frage hattest du vorhin noch nicht.</div>':"")+'<div class="card" id="qb"></div>';window.scrollTo(0,0);
+  qCard($("#qb",m),q,(ok,u)=>{const good=ok&&!u;
+   if(rep){/* Wiederholung in derselben Runde: Lernkartei nicht hochstufen, morgen nochmals fragen */const r=ST.q[id];r.b=1;r.due=Date.now()+BOXD[1]*864e5-36e5;r.w=!good;if(good)r.g=0;save()}
+   R.q.shift();if(good)R.ok.push(id);else{R.miss[id]=(R.miss[id]||0)+1;R.q.splice(Math.min(R.q.length,3),0,id)}keep();
+   $(".lrnh",m).outerHTML="";$(".bzdots",m).outerHTML=head();
+   const b=document.createElement("button");b.className="btn big";b.id="lrnn";b.style.marginTop="12px";b.textContent=R.q.length?(good?"Weiter →":"Weiter, kommt gleich wieder →"):"Fertig 🎉";b.onclick=step;$("#qb",m).appendChild(b)})};
+ const end=()=>{LRN.end(K);const M=R.ids.filter(id=>R.miss[id]),P=lrnPool(o),sure=P.filter(q=>ST.q[q.id]&&!ST.q[q.id].w).length;
+  m.innerHTML=top(T,true)+'<div class="card" style="text-align:center"><div style="font-size:3.4rem">🎉</div><h2>Alle '+R.ids.length+' sitzen</h2><p>'+(R.ids.length-M.length)+' gleich beim ersten Mal'+(M.length?", "+M.length+" nach Wiederholung":"")+'. +'+Math.max(0,ST.xp-R.xp0)+' XP</p>'+(o.w?"":'<div class="bar" style="margin:6px 0"><i style="width:'+100*sure/Math.max(1,P.length)+'%"></i></div><div class="xs mut">'+sure+' von '+P.length+' Fragen in dieser Auswahl zuletzt richtig</div>')+'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="lrna">Nächste 10</button><a class="btn ghost" href="#/heute">Zur Übersicht</a></div></div>'
+   +(M.length?'<div class="card"><h3>Diese kommen morgen nochmals</h3><ul class="sm" style="margin:0;padding-left:1.2em">'+M.map(id=>{const t=qStem(QI[id]);return '<li>'+esc(t.length>150?t.slice(0,147)+"…":t)+' <a href="#" class="lkq" data-q="'+esc(id)+'">📖 nachlesen</a></li>'}).join("")+'</ul></div>':"");
+  $("#lrna",m).onclick=()=>render();$$(".lkq",m).forEach(a=>a.onclick=e=>{e.preventDefault();lkOpen(QI[a.dataset.q],"sec","Schliessen")})};
+ step()};
+/* ---------- Schätzung ----------
+   Punkte pro Kapitel nach den alten Prüfungen. Mathe und BWL: HS25 (BWL innerhalb einer Aufgabe geglättet).
+   Marketing und Legal-MC: Themen nicht bekannt, darum nach Umfang (Anzahl Abschnitte) verteilt. Legal-Fälle: HS25 und FS26 gleich aufgebaut. */
+const RDX={mat:{max:90,w:3,base:.05,p:{"mat-1":10,"mat-2":14,"mat-3":14,"mat-5":12,"mat-4":14,"mat-6":14,"mat-7":12},n:"Punkte pro Thema wie in der Prüfung HS25."},
+ bwl:{max:60,w:3.6,base:.15,p:{"bwl-02":1,"bwl-03":1,"bwl-05":3,"bwl-06":3,"bwl-27":5,"bwl-28":5,"bwl-16":4,"bwl-17":4,"bwl-32":4,"bwl-36":2,"bwl-30":6,"bwl-20":1,"bwl-21":1,"bwl-22":1,"bwl-23":1,"bwl-38":6,"bwl-39":12},n:"Punkte pro Aufgabe wie in der Prüfung HS25. bwl-39 enthält Marktgrössen und Zusammenhänge."},
+ mkt:{max:80,w:4.5,base:.2,even:80,p:{},n:"Von der alten Prüfung ist nur der Aufbau bekannt, nicht die Themen. Die Punkte sind darum nach Umfang der Themen verteilt."},
+ leg:{max:60,w:4.8,base:.15,even:40,p:{"leg-9":10,"leg-6":5,"leg-4":5},n:"Die zwei Fälle (Arbeitsvertrag; Kauf und Unmöglichkeit) kamen in HS25 und FS26. Die Themen der 20 MC-Fragen sind nicht bekannt und darum nach Umfang verteilt."}};
+function rdPts(sid){const X=RDX[sid];if(X._p)return X._p;const P=Object.assign({},X.p);if(X.even){const C=subj(sid).chapters.filter(c=>!chap(c).opt&&BL(c)),n=c=>Math.max(1,(chap(c).sec||[]).length),t=C.reduce((a,c)=>a+n(c),0);C.forEach(c=>P[c]=(P[c]||0)+X.even*n(c)/t)}return X._p=P}
+const RDB=[0,.65,.75,.85,.9,.95];
+/* Geschätzter Anteil gekonnter Punkte pro Kapitel: beantwortete Fragen, vorsichtig Richtung Startwert gezogen */
+function rdTopics(sid){const X=RDX[sid],P=rdPts(sid),A={};for(const c in P)A[c]={ch:c,p:P[c],n:0,sum:0,tot:0,weak:0};
+ for(const q of D.questions){const a=A[q.ch];if(!a)continue;a.tot++;const r=ST.q[q.id];if(!r||!r.n)continue;const f=sid==="mat"&&q.t!=="op"?.6:1;a.n+=f;a.sum+=f*(r.w?.3:RDB[Math.min(5,Math.max(1,r.b))]);if(r.w)a.weak++}
+ for(const k in ST.fd||{}){if(k[0]!=="s")continue;const q=QI[k.slice(1,k.lastIndexOf(":"))],a=q&&A[q.ch];if(!a||ST.q[q.id])continue;a.n+=.2;a.sum+=.2*(ST.fd[k]>0?.65:.3)}
+ return Object.values(A).map(a=>{const st=BL(a.ch)?bSteps(a.ch):[0,0,0],pr=X.base+(st[0]?.05:0)+(st[1]||ST.chap[a.ch]?.12:0);a.st=st;a.e=(a.sum+6*pr)/(a.n+6);a.sd=.28/Math.sqrt(1+a.n/4);return a})}
+function rdSubj(sid){const X=RDX[sid],T=rdTopics(sid),n=T.reduce((a,t)=>a+t.n,0);let e=T.reduce((a,t)=>a+t.p*t.e,0)/X.max,sd=.03+.6*T.reduce((a,t)=>a+t.p*t.sd,0)/X.max;
+ /* ganze Probeprüfungen der letzten 3 Wochen zählen mit, frische stärker (Moodle Block 1 ist nur ein Teil des Stoffs) */
+ let ex=null;for(const k in ST.exams){const [a,b]=k.split("/");const s=a==="druck"?(D.druck||[]).find(x=>x.id===b)?.s:a;if(s!==sid||b==="moodle1")continue;const r=ST.exams[k];if(!ex||r.at>ex.at)ex=r}
+ let used=null;if(ex){const d=(Date.now()-ex.at)/864e5;if(d<21){const w=.45*(1-d/21);e=e*(1-w)+w*ex.p/100;used=ex}}
+ return {sid,X,T,n,e,lo:Math.max(0,e-sd),hi:Math.min(1,e+sd),ex:used,few:n<8&&!used}}
+const rdNote=e=>1+5*e,rdHalf=x=>(Math.round(x*2)/2).toFixed(1);
+const rdRange=r=>{const a=rdHalf(rdNote(r.lo)),b=rdHalf(rdNote(r.hi));return a===b?"ca. "+a:a+" bis "+b};
+const rdDays=s=>Math.ceil((new Date(s.exam)-TODAY())/864e5);
+/* Was bringt am meisten? Lücke × Prüfungspunkte × Anteil, der in 30 Minuten machbar ist; Gewicht nach ECTS × Prüfungsanteil */
+function rdBest(S){const inPlan=new Set(planFor(today()).map(t=>t.s)),out=[];
+ for(const r of S){const s=subj(r.sid),d=rdDays(s);if(d<0)continue;const note=rdNote(r.e);
+  for(const t of r.T){const b=BL(t.ch),done=t.st.every(Boolean)||t.n>=.5*t.tot,mi=b?.min||{};
+   const left=(t.st[0]?0:mi.intro||0)+(t.st[1]?0:mi.read||0)+(t.st[2]?0:mi.quiz||15)+(r.sid==="mat"?mi.xm||0:0);
+   const need=done||left<8?Math.max(20,Math.min(90,(t.tot-t.n)*1.2)):left+10;
+   const f=Math.min(1,30/need),gain=t.p*Math.max(0,.8-t.e)*f*.7;if(gain<.15)continue;
+   const v=5*gain/r.X.max*r.X.w*(note<4?1.3:note>5?.6:1)*(inPlan.has(r.sid)?1.2:1)*(d<=1?2.5:d<=3?1.5:1);
+   out.push({r,t,s,gain,v,done,left,plan:inPlan.has(r.sid)})}}
+ out.sort((a,b)=>b.v-a.v);const cnt={},L=[];for(const x of out){if((cnt[x.s.id]=(cnt[x.s.id]||0)+1)>2)continue;L.push(x);if(L.length===5)break}return L}
+function rdAct(x){const c=x.t.ch;if(!x.done&&x.left>=8){const k=x.t.st.indexOf(false);return {h:"#/block/"+c,b:x.t.st.some(Boolean)?"Weitermachen":"Starten",w:k===0?(x.t.n<3?"Neues Thema: Einstieg":"Block noch offen: Einstieg")+", dann lesen und üben":k===1?"Als Nächstes: Vertiefung lesen":"Gelesen, jetzt üben"}}
+ if(x.s.id==="mat"&&x.t.weak<4)return {h:"#/quiz/"+jarg({mode:"xm",ch:c}),b:"Rechnen",w:"Prüfungsaufgaben auf Papier rechnen"};
+ return {h:"#/lernen/"+jarg({ch:c}),b:"Lernmodus",w:x.t.weak?x.t.weak+(x.t.weak>1?" Fragen sitzen":" Frage sitzt")+" noch nicht":"Fragen festigen"}}
+const rdGain=g=>g<.75?"unter 1 Punkt":"ca. +"+(g<1.25?"1 Punkt":Math.round(g*2)/2+" Punkte");
+const rdScale=r=>{const x=e=>100*e;return '<div class="rdsc" style="--c:var(--'+r.sid+')" role="img" aria-label="Geschätzte Note '+rdRange(r)+' auf der Skala 1 bis 6"><div class="rdtr"><i class="rg" style="left:'+x(r.lo)+'%;width:'+x(r.hi-r.lo)+'%"></i><i class="pt" style="left:'+x(r.e)+'%"></i><i class="ln"></i></div><div class="rdax">'+[1,2,3,4,5,6].map(n=>'<span style="left:'+(n-1)*20+'%"'+(n===4?' class="t"':"")+'>'+n+'</span>').join("")+'</div></div>'};
+views.radar=m=>{const S=D.subjects.filter(s=>RDX[s.id]).map(s=>rdSubj(s.id)).sort((a,b)=>rdDays(subj(a.sid))-rdDays(subj(b.sid))),L=rdBest(S);
+ let o=top("📡 Prüfungsradar",true);
+ if(L.length){const x=L[0],a=rdAct(x);o+='<div class="card rdtop" style="--c:var(--'+x.s.id+')"><div class="xs mut">Deine besten nächsten 30 Minuten</div><div class="row" style="margin-top:4px"><span class="pill '+x.s.id+'">'+x.s.short+'</span><b style="font-size:1.12rem">'+esc(chap(x.t.ch).t)+'</b></div><p class="sm" style="margin:8px 0 12px">'+esc(a.w)+'. Möglicher Gewinn: <b>'+rdGain(x.gain)+'</b> von '+x.r.X.max+'.</p><a class="btn big" style="background:var(--'+x.s.id+')" href="'+a.h+'">'+a.b+' →</a></div>'
+  +(L.length>1?'<div class="card"><h3>Auch lohnend</h3>'+L.slice(1).map(x=>{const a=rdAct(x);return '<a class="rdalt" href="'+a.h+'"><span class="pill '+x.s.id+'">'+x.s.short+'</span><span class="tx"><b>'+esc(chap(x.t.ch).t)+'</b><span class="xs mut">'+esc(a.w)+'</span></span><span class="gn">'+rdGain(x.gain)+'</span></a>'}).join("")+'</div>':"")}
+ o+='<h2>Wenn die Prüfung heute wäre</h2>';
+ o+=S.map(r=>{const s=subj(r.sid),d=rdDays(s),T=r.T.slice().sort((a,b)=>b.p*(1-b.e)-a.p*(1-a.e)),mx=Math.max(...r.T.map(t=>t.p));
+  return '<div class="card" style="--c:var(--'+r.sid+')"><div class="row"><h3 style="margin:0">'+s.name+'</h3><span class="sp"></span><span class="xs mut">'+(d<0?"vorbei":d===0?"Prüfung heute":"in "+d+" Tagen")+'</span></div>'
+   +(r.few?'<p class="sm mut" style="margin:8px 0">Noch zu wenig Antworten für eine Schätzung. Beantworte ein paar Fragen aus verschiedenen Themen.</p>':'<div class="rdn"><b>'+rdRange(r)+'</b><span class="xs mut">geschätzte Note, ca. '+Math.round(r.e*r.X.max)+' von '+r.X.max+' Punkten</span></div>'+rdScale(r))
+   +(r.ex?'<div class="xs mut" style="margin-top:6px">Deine letzte Probeprüfung ('+r.ex.p+' %) ist eingerechnet.</div>':"")
+   +'<details class="rdd"><summary>Wo liegen die Punkte?</summary><div class="xs mut" style="margin:6px 0 8px">Balkenlänge = Punkte an der Prüfung, gefüllt = davon geschätzt gekonnt.</div>'+T.map(t=>'<a class="rdt" href="#/'+(BL(t.ch)?"block":"kap")+'/'+t.ch+'"><span class="sm">'+esc(chap(t.ch).t)+'</span><span class="rdb"><i style="width:'+100*t.p/mx+'%"><u style="width:'+100*t.e+'%"></u></i></span><span class="xs mut">'+(t.n<1?"noch keine Antworten":"ca. "+Math.round(t.p*t.e*2)/2+" von "+Math.round(t.p*2)/2+" P.")+'</span></a>').join("")+'<p class="xs mut" style="margin:8px 0 0">'+esc(r.X.n.replace("bwl-39",chap("bwl-39")?"«"+chap("bwl-39").t+"»":""))+'</p></details>'
+   +'<div class="row" style="margin-top:10px"><a class="btn soft" href="#/inhalt/'+r.sid+'">🗺️ Überblick</a><a class="btn soft" href="#/lernen/'+jarg({s:r.sid})+'">🧠 Lernmodus</a></div></div>'}).join("");
+ o+='<details class="card sm"><summary><b>Wie kommt die Schätzung zustande?</b></summary><ul style="margin:8px 0 0;padding-left:1.2em"><li>Grundlage sind deine Antworten in der App. Geratene und falsche zählen fast nichts, mehrmals richtige zählen mehr.</li><li>Themen ohne Antworten zählen nur mit ein paar geratenen Punkten. Darum sind die Noten am Anfang tief und steigen, sobald du Themen abschliesst.</li><li>Ganze Probeprüfungen der letzten drei Wochen fliessen mit ein.</li><li>Die Note ist linear gerechnet (1 + 5 × Punkte / Maximum) und ohne Vornoten. Die echte Skala kann anders sein.</li><li>Die besten 30 Minuten: Punkte an der Prüfung × was dir fehlt × wie viel davon in 30 Minuten machbar ist. Fächer mit mehr ECTS, unter einer 4 oder heute im Plan kommen eher zuerst.</li></ul></details>';
+ m.innerHTML=o};
+const rdCard=()=>{const S=D.subjects.filter(s=>RDX[s.id]).map(s=>rdSubj(s.id)),x=rdBest(S)[0];return '<a class="card row bzhome" href="#/radar"><span style="font-size:1.9rem">📡</span><div><b>Prüfungsradar</b><div class="xs mut">'+(x?"Beste 30 Minuten jetzt: "+esc(chap(x.t.ch).t):"Wo stehst du pro Fach?")+'</div></div><span class="sp"></span><b class="mut">›</b></a>'};
+/* ---------- Fach-Überblick ---------- */
+views.inhalt=(m,sid,eid)=>{const s=subj(sid);if(!s)return go("#/faecher");const C=s.chapters.map(chap).filter(c=>(c.sec||[]).length&&BL(c.id)&&!c.opt),OP=s.chapters.map(chap).filter(c=>c.opt),E=(s.exams||[]),e=E.find(x=>x.id===eid),T=RDX[sid]?Object.fromEntries(rdTopics(sid).map(t=>[t.ch,t])):{};
+ const nS=C.reduce((a,c)=>a+c.sec.length,0),nQ=C.reduce((a,c)=>a+(c.nq||0),0),min=C.reduce((a,c)=>a+BL(c.id).min.tot,0);
+ let o='<div style="--c:var(--'+sid+')">'+top("🗺️ Überblick "+s.name,true)+'<div class="card ihsum"><div class="stats"><div><b>'+C.length+'</b><span class="xs mut">Themen</span></div><div><b>'+nS+'</b><span class="xs mut">Abschnitte</span></div><div><b>'+nQ+'</b><span class="xs mut">Fragen</span></div><div><b>'+Math.round(min/60)+' h</b><span class="xs mut">alle Blöcke</span></div></div></div>';
+ if(E.length)o+='<div class="sm mut" style="margin:2px 0 6px">Was deckt ein Test ab?</div><div class="row ihsel"><a class="btn '+(e?"ghost":"")+'" href="#/inhalt/'+sid+'">Mein Stand</a>'+E.map(x=>'<a class="btn '+(e===x?"":"ghost")+'" href="#/inhalt/'+sid+'/'+x.id+'">'+esc(x.t)+'</a>').join("")+'</div>';
+ let cov={},secs=false;if(e){const ids=new Set(e.q),loc={};C.forEach(c=>c.sec.forEach((x,i)=>(x.q||[]).forEach(id=>loc[id]=[c.id,i])));const Q=e.q.map(id=>QI[id]).filter(Boolean);secs=Q.every(q=>loc[q.id]);
+  for(const q of Q){const c=cov[q.ch]||(cov[q.ch]={n:0,s:{}});c.n++;if(secs)c.s[loc[q.id][1]]=1}
+  const hit=C.filter(c=>cov[c.id]).length,hs=C.reduce((a,c)=>a+Object.keys(cov[c.id]?.s||{}).length,0);
+  o+='<div class="card"><b style="font-size:1.1rem">'+(secs?"Berührt "+hs+" von "+nS+" Abschnitten ("+Math.round(100*hs/nS)+" %)":"Berührt "+hit+" von "+C.length+" Themen")+'</b><p class="sm mut" style="margin:4px 0 10px">'+Q.length+' Aufgaben'+(secs?" aus "+hit+" von "+C.length+" Themen":"")+'. Farbig = kommt im Test vor, grau = kommt nicht vor.</p><div class="row"><a class="btn" style="background:var(--'+sid+')" href="#/lernen/'+jarg({ex:sid+"/"+e.id})+'">🧠 Im Lernmodus üben</a><a class="btn ghost" href="#/pruefung/'+sid+'/'+e.id+'">🏁 Test öffnen</a></div></div>'}
+ o+='<div class="ihg">'+C.map((c,k)=>{const v=cov[c.id],t=T[c.id];const seen=t?D.questions.filter(q=>q.ch===c.id&&ST.q[q.id]).length:0;
+  return '<details class="card iht'+(e&&!v?" off":"")+'"><summary><span class="no">'+(k+1)+'</span><b>'+esc(c.t)+'</b>'
+   +(e?(secs?'<span class="ihd">'+c.sec.map((x,i)=>'<i class="'+(v?.s[i]?"on":"")+'"></i>').join("")+'</span>':"")+'<span class="xs mut">'+(v?v.n+(v.n>1?" Aufgaben":" Aufgabe")+(secs?" · "+Object.keys(v.s).length+" von "+c.sec.length+" Abschnitten":""):"nicht enthalten")+'</span>'
+     :'<span class="bar"><i style="width:'+100*seen/Math.max(1,c.nq)+'%;background:var(--c)"></i></span><span class="xs mut">'+(bDone(c.id)?"✓ Block erledigt · ":"")+seen+' von '+c.nq+' Fragen beantwortet'+(t?.weak?" · 🩹 "+t.weak:"")+'</span>')
+   +'</summary><ul class="sm">'+c.sec.map((x,i)=>'<li'+(e&&secs&&!v?.s[i]?' class="mut"':"")+'>'+(e&&secs&&v?.s[i]?"● ":"")+esc(x.h||"")+'</li>').join("")+'</ul><div class="row"><a class="btn soft" href="#/block/'+c.id+'">🧩 Block</a><a class="btn soft" href="#/lernen/'+jarg({ch:c.id})+'">🧠 Lernmodus</a></div></details>'}).join("")+'</div>';
+ if(OP.length)o+='<p class="xs mut">Nicht mitgezählt, weil laut dir nicht prüfungsrelevant: '+OP.map(c=>esc(c.t)).join("; ")+'.</p>';
+ m.innerHTML=o+'</div>'};
+/* ---------- Einstiege ---------- */
+{const _f=views.fach;views.fach=(m,id)=>{_f(m,id);const c=$(".card .row",m);if(c&&subj(id))c.insertAdjacentHTML("afterbegin",'<a class="btn ghost" href="#/inhalt/'+id+'">🗺️ Überblick</a><a class="btn ghost" href="#/lernen/'+jarg({s:id})+'">🧠 Lernmodus</a>')}}
+{const _t=views.training;views.training=m=>{_t(m);const g=$(".modes",m);if(g)g.insertAdjacentHTML("afterbegin",'<a class="mode" style="text-decoration:none;color:inherit" href="#/lernen"><div class="e">🧠</div><b>Lernmodus</b><span class="sm mut">10 Fragen. Was du nicht weisst, kommt in der Runde wieder, bis alles sitzt.</span></a>')}}
+{const _s=views.schwach;views.schwach=m=>{_s(m);const b=$('.card a.btn[href*="wrong"]',m);if(b)b.insertAdjacentHTML("beforebegin",'<a class="btn soft" href="#/lernen/'+jarg({w:1})+'">🧠 Lernmodus</a>')}}
+{const _k=views.block;views.block=(m,id)=>{_k(m,id);if(!chap(id)||!BL(id)||!m.firstElementChild)return;m.firstElementChild.insertAdjacentHTML("beforeend",'<a class="card row bzhome" href="#/lernen/'+jarg({ch:id})+'"><span style="font-size:1.9rem">🧠</span><div><b>Lernmodus zu diesem Thema</b><div class="xs mut">10 Fragen, falsche kommen wieder, bis alles sitzt.</div></div><span class="sp"></span><b class="mut">›</b></a>')}}
+{const _p=views.pruefung;views.pruefung=(m,sid,eid)=>{_p(m,sid,eid);if(eid||!subj(sid)?.exams?.length)return;m.insertAdjacentHTML("beforeend",'<a class="card row bzhome" href="#/inhalt/'+sid+'/'+subj(sid).exams[0].id+'"><span style="font-size:1.9rem">🗺️</span><div><b>Was decken diese Tests ab?</b><div class="xs mut">Alle Themen des Fachs, farbig markiert.</div></div><span class="sp"></span><b class="mut">›</b></a>')}}
 
 /* ---------- Medien ---------- */
 const PM=(e,f)=>"https://api.cast.switch.ch/p/111/sp/11100/playManifest/entryId/"+e+"/format/url/protocol/https"+(f!=null?"/flavorParamId/"+f:"")+"/video.mp4";
