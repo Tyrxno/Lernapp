@@ -689,7 +689,7 @@ function sFind(raw){const X=sIndex(),q0=sFold(raw);if(q0.length<2)return null;le
  const phrase=toks.join(" "),need=toks.length<=2?toks.length:Math.ceil(toks.length*.6),multi=toks.length>1;const R=[];
  for(const [id,s0] of score){const d=X.docs[id],h=hits.get(id)||0;if(h<need&&!(al&&h===0))continue;let s=s0*d.o*Math.pow(h?h/toks.length:.4,1.4);
   if(multi&&(d.all.includes(" "+phrase)||d.all.includes(" "+q0)))s*=1.5;if(d.k==="def"){const T=d.head;if(T===phrase||T===q0)s*=2.2;else if(T.startsWith(phrase)||T.endsWith(phrase))s*=1.5}
-  if((d.k==="fig"||d.k==="sec")&&d.head.includes(phrase))s*=1.35;R.push([s,d])}
+  if((d.k==="fig"||d.k==="sec")&&d.head.includes(phrase))s*=1.35;if(d.k==="fig"){const c=d.fcap||(d.fcap=sFold(d.cap));if(c.startsWith(phrase))s*=1.7;else if(c.includes(phrase))s*=1.3}R.push([s,d])}
  R.sort((a,b)=>b[0]-a[0]);const by=k=>{const L=R.filter(r=>r[1].k===k);const top=L.length?L[0][0]:0;return L.filter(r=>r[0]>=top*.38).map(r=>Object.assign({sc:r[0]},r[1]))};
  const uniq=(L,f)=>{const s=new Set();return L.filter(d=>{const k=f(d);if(s.has(k))return false;s.add(k);return true})};
  return {toks,n:R.length,fuzz,fig:uniq(by("fig"),d=>d.f.html),def:uniq(by("def"),d=>sFold(d.t.txt).slice(0,90)),st:uniq(by("st"),d=>sFold(sPlain(d.st.t))),qa:by("qa"),sec:by("sec"),vid:by("vid")}}
