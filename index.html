@@ -235,6 +235,35 @@ body:has(.focus .fbar) .srfab{bottom:calc(154px + env(safe-area-inset-bottom))}h
 .iht ul{margin:10px 0;padding-left:1.1em}.iht.off{border-top-color:var(--line);background:var(--soft)}.iht.off .no{background:var(--line)}
 .ihd{display:flex;gap:4px}.ihd i{flex:1;height:9px;border-radius:3px;background:var(--line)}.ihd i.on{background:var(--c)}
 @media(max-width:520px){.rdalt{flex-wrap:wrap}.rdalt .tx{flex-basis:70%}.rdalt .gn{max-width:none;margin-left:auto}.ihsum .stats{gap:8px}.ihsum .stats div{min-width:0;flex:1}.rdt{grid-template-columns:minmax(0,1fr) 112px}.rdt>.sm{grid-column:1/-1}}
+/* Standortbestimmung (stand.js) */
+:root{--un:#7c5cd6}@media (prefers-color-scheme:dark){:root{--un:#9b83e8}}
+body:has(.sdx) .aifab,body:has(.sdt3) .aifab{display:none}
+.sdbar{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 -18px 14px;padding:calc(8px + env(safe-area-inset-top)) 18px 8px;border-bottom:1px solid var(--line)}
+#sdc{font-size:1.35rem;font-variant-numeric:tabular-nums;min-width:4.2em}#sdc.over{color:var(--bad)}
+#sdp{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-size:.84rem;font-weight:600}
+#sdnav{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#sdnav button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-width:42px;padding:7px 10px;font-weight:700;font-size:.86rem}
+#sdnav .full{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}#sdnav .on{background:var(--c);border-color:var(--c);color:#fff}
+.sdqh>b{color:var(--c);font-size:1.05rem}.sdt{margin:4px 0 12px}.sdt table,table.dt{border-collapse:collapse;font-size:.88rem;margin:8px 0;display:block;overflow-x:auto;max-width:100%}.dt td,.dt th{border:1px solid var(--line);padding:4px 9px;text-align:left}.dt th{background:var(--soft)}
+.sdcase{background:var(--soft)}.sdcase ul{margin:4px 0;padding-left:1.2em}.hint2{font-size:.8rem;color:var(--mut)}
+.sdq .opt{display:flex;gap:10px;align-items:center;padding:10px 14px;margin:6px 0}.sdl{flex:none;width:1.2em;color:var(--mut)}
+.sdmk{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.sdmk.s{margin:0}
+.sdmk button{border:1.5px solid var(--line);background:none;border-radius:10px;padding:8px 11px;font-size:.82rem;font-weight:600;color:var(--mut)}
+.sdmk [data-g].on{background:color-mix(in srgb,var(--warn) 18%,var(--card));border-color:var(--warn);color:var(--ink)}.sdmk [data-u].on{background:var(--un);border-color:var(--un);color:#fff}
+.sdk{border-top:1px solid var(--line);padding:12px 0}.sdkb{margin-top:8px}.sdk:last-child{padding-bottom:0}.sdk.kg>div:first-child>b{color:var(--ok)}.sdk.kb>div:first-child>b{color:var(--bad)}
+.sdrf{display:inline-flex;border:1.5px solid var(--line);border-radius:11px;overflow:hidden}.sdrf button{border:0;background:none;padding:9px 16px;font-weight:600;font-size:.88rem}.sdrf button+button{border-left:1.5px solid var(--line)}.sdrf button.on{background:var(--acc);color:#fff}
+.sdin{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:10px}.sdin label{font-size:.84rem;font-weight:600;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.sdin input,.sdq textarea{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}.sdq textarea{resize:vertical}
+.sdtr{padding:8px 0;border-top:1px solid var(--line)}.sdtr:first-child,h3+.sdtr{border-top:0}
+.sdseg{display:flex;margin-bottom:14px}.sdseg button{flex:1}
+.sdtm{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}h3+.sdtm{border-top:0}.sdt3{flex:none}.sdt3 button{padding:8px 11px;font-size:.8rem}.sdt3 .v1.on{background:var(--ok)}.sdt3 .v2.on{background:var(--warn)}.sdt3 .v3.on{background:var(--un)}
+.sdw{background:var(--soft);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:.92rem;overflow-x:auto}.sdown{border-left:3px solid var(--line);padding-left:12px;margin:8px 0}
+.sdcr label{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:.92rem}.sdcr input{width:22px;height:22px;flex:none;accent-color:var(--ok)}.sdcr i{margin-left:auto;font-style:normal;color:var(--mut);font-size:.82rem;white-space:nowrap}
+.sdpt.g{background:var(--ok);color:#fff}.sdpt.h{background:var(--warn);color:#fff}.sdpt.b{background:var(--bad);color:#fff}
+.sdlg{gap:4px 14px}.sdlg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}.sdth{margin-top:12px}.sdst{display:flex;gap:2px;height:14px;margin-top:4px}.sdst i{border-radius:3px}
+.sdgl{padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}h4+.sdgl{border-top:0}main .sdth h4,.card>h4{margin:14px 0 2px;color:var(--c);font-size:.95rem}
+.sg{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;margin:0 3px}.sg>span{font-size:.68em}.sg>b{font-size:1.5em;font-weight:500;line-height:1}.sg.lim>b{font-size:1em}
+.sdx sup,.sdx sub,.sdq sup,.sdq sub{line-height:0}
+.row.sdtr,.sdth>.row{flex-wrap:nowrap}.sdtr .btn{flex:none}.sdth .xs{white-space:nowrap}@media(max-width:520px){.sdseg button{padding:7px 4px;font-size:.78rem}}
 </style></head><body><main></main><script>/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -251,7 +280,7 @@ const ICON={block:"🧩",video:"▶️",read:"📖",quiz:"❓",brian:"🧠",book
 let D=null; // Inhalte
 let ST=null; // Fortschritt
 const SKEY="la-state-v1";
-const defST=()=>({xp:0,days:{},q:{},task:{},read:{},chap:{},blk:{},seen:{},pod:{},badges:{},fd:{},goal:150,exams:{},created:Date.now()});
+const defST=()=>({xp:0,days:{},q:{},task:{},read:{},chap:{},blk:{},seen:{},pod:{},badges:{},fd:{},stand:{},goal:150,exams:{},created:Date.now()});
 const save=()=>{LS.set(SKEY,ST);schedSync()};
 /* ---------- Geräte-Sync über ein privates GitHub-Gist (Token nur auf Fabios Geräten) ---------- */
 const GDESC="Lernapp-Sync (Fortschritt)",GFILE="lernapp-state.json";
@@ -325,7 +354,7 @@ const views={};let cur="";
 function go(h){if(location.hash!==h)location.hash=h;else render()}
 window.addEventListener("hashchange",()=>render());
 function render(){if(!D)return;$$(".lkov").forEach(x=>x.remove());document.body.style.overflow="";const h=location.hash.replace(/^#\/?/,"")||"heute";const [v,...a]=h.split("/");cur=v;
- $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training",schwach:"training",blitz:"heute",radar:"heute",lernen:"training",inhalt:"faecher"}[v]||v)));
+ $$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===({fach:"faecher",kap:"faecher",lesen:"faecher",block:"faecher",bild:"faecher",quiz:"training",pruefung:"training",schwach:"training",blitz:"heute",radar:"heute",lernen:"training",inhalt:"faecher",standort:"training"}[v]||v)));
  const m=$("main");const ky=keepY;keepY=null;m.innerHTML="";window.scrollTo(0,0);(views[v]||views.heute)(m,...a.map(decodeURIComponent));if(ky!=null)window.scrollTo(0,ky)}
 /* Neu zeichnen, ohne nach oben zu springen (nach Häkchen) */
 let keepY=null;const rerender=()=>{keepY=window.scrollY;render()};
@@ -360,7 +389,7 @@ views.heute=m=>{const k=today(),tasks=planFor(k),dr=dayRec(k),L=lvlOf(ST.xp),sk=
  o+=tasks.length?tasks.map(t=>taskRow(t)).join(""):'<p class="mut">Heute ist nichts geplant. Lust auf ein paar Fragen? Jede Runde zählt für deine Serie.</p>';
  o+='</div>';
  const nb=nextBlock();if(nb)o+='<div class="card bnext" style="--c:var(--'+chap(nb).s+')"><div class="xs mut">Dein nächster Themenblock</div><div class="row" style="margin-top:4px"><b style="font-size:1.1rem">🧩 '+esc(chap(nb).t)+'</b><span class="sp"></span><a class="btn" style="background:var(--'+chap(nb).s+')" href="#/block/'+nb+'">Starten</a></div><div class="flow"><span>① 🎬 Einstieg</span><b>→</b><span>② 📖 Vertiefung lesen</span><b>→</b><span>③ ❓ Üben</span></div></div>';
- o+=rdCard()+bzCard();o+='<h2>Wie fühlst du dich gerade?</h2><div class="modes">'
+ o+=(D.stand.every(x=>sdState(x.s)===2)?"":sdHome())+rdCard()+bzCard();o+='<h2>Wie fühlst du dich gerade?</h2><div class="modes">'
   +'<button class="mode" data-go="#/medien"><div class="e">😴</div><b>Müde nach der Arbeit</b><span class="sm mut">Videos und Podcasts aus dem Plan, einfach zurücklehnen.</span></button>'
   +'<button class="mode" data-go="#/quiz/'+encodeURIComponent(JSON.stringify({mode:"work"}))+'"><div class="e">💼</div><b>Im Geschäft</b><span class="sm mut">Nur Klick-Fragen, Originalfragen zuerst, jederzeit unterbrechbar.</span></button>'
   +'<button class="mode" data-go="#/fokus"><div class="e">🎯</div><b>Konzentriert lesen</b><span class="sm mut">Fokus-Modus: Abschnitt für Abschnitt mit Lese-Lineal.</span></button></div><div style="height:14px"></div>';
@@ -499,7 +528,7 @@ const lkTok=h=>String(h||"").replace(/<svg[\s\S]*?<\/svg>/g," ").replace(/<[^>]+
 const LKC={};
 function lkIndex(c){if(LKC[c.id])return LKC[c.id];const S=(c.sec||[]).map((x,i)=>{const set=new Set(lkTok((x.h||"")+" "+(x.h||"")+" "+(x.b||"")));return {i,set,hs:new Set(lkTok(x.h))}});
  const df={};S.forEach(s=>s.set.forEach(t=>df[t]=(df[t]||0)+1));const N=S.length||1;const idf=t=>Math.log(1+N/(df[t]||N));return LKC[c.id]={S,idf}}
-function lkFind(q){const c=q.ch&&chap(q.ch);if(!c||!(c.sec||[]).length)return null;
+function lkFind(q){const c=q.ch&&chap(q.ch);if(!c||!(c.sec||[]).length)return null;if(q.si!=null)return {c,i:q.si,sure:1};
  const ex=(c.sec||[]).findIndex(x=>(x.q||[]).includes(q.id));if(ex>=0)return {c,i:ex,sure:1};
  const {S,idf}=lkIndex(c);let txt=q.q+" "+(q.e||"")+" "+(q.e||"");
  if(q.t==="sc")txt+=" "+q.o[0];else if(q.t==="mc")txt+=" "+q.a.map(k=>q.o[k]).join(" ");else if(q.t==="kp")txt+=" "+q.st.map(x=>x[0]).join(" ");else if(q.a)txt+=" "+q.a;
@@ -930,6 +959,133 @@ views.inhalt=(m,sid,eid)=>{const s=subj(sid);if(!s)return go("#/faecher");const 
 {const _k=views.block;views.block=(m,id)=>{_k(m,id);if(!chap(id)||!BL(id)||!m.firstElementChild)return;m.firstElementChild.insertAdjacentHTML("beforeend",'<a class="card row bzhome" href="#/lernen/'+jarg({ch:id})+'"><span style="font-size:1.9rem">🧠</span><div><b>Lernmodus zu diesem Thema</b><div class="xs mut">10 Fragen, falsche kommen wieder, bis alles sitzt.</div></div><span class="sp"></span><b class="mut">›</b></a>')}}
 {const _p=views.pruefung;views.pruefung=(m,sid,eid)=>{_p(m,sid,eid);if(eid||!subj(sid)?.exams?.length)return;m.insertAdjacentHTML("beforeend",'<a class="card row bzhome" href="#/inhalt/'+sid+'/'+subj(sid).exams[0].id+'"><span style="font-size:1.9rem">🗺️</span><div><b>Was decken diese Tests ab?</b><div class="xs mut">Alle Themen des Fachs, farbig markiert.</div></div><span class="sp"></span><b class="mut">›</b></a>')}}
 
+/* ---------- Standortbestimmung (25.12.) ----------
+   #/standort            Übersicht über die vier Prüfungen
+   #/standort/<fach>     Prüfung im echten Modus (ohne Rückmeldung), danach Begriffs-Check, Korrektur, Auswertung
+   Inhalt: D.stand (content/stand/*.js, gleich wie die gedruckte Fassung in druck/standort/). Nicht Teil von D.questions.
+   Stand: ST.stand[fach]={m: letzte Änderung, t0, el: Sekunden, a: Antworten, g: geraten, u: kenne ich nicht, late, sub: abgegeben, c: Selbstkorrektur, k: geprüft, tc: Begriffe 1/2/3} */
+const sdEx=s=>(D.stand||[]).find(x=>x.s===s),sdGet=s=>(ST.stand=ST.stand||{})[s];
+const sdParts=x=>x.tasks.flatMap(t=>t.parts),sdNo=t=>/^\d/.test(t.no)?"Aufgabe "+t.no:/^[A-C]$/.test(t.no)?"Teil "+t.no:t.no;
+const sdP=n=>{const f=Math.floor(n),r=n-f;return r===.5?(f||"")+"½":String(Math.round(n*100)/100)};
+/* Reihenfolge der Antworten: muss gleich bleiben wie im Druck-Generator (gen.js) */
+const sdOrd=(id,n)=>{let h=2166136261;for(const c of id){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sdNum=t=>{let s=String(t??"").replace(/[−–]/g,"-").replace(/['’`\s%]|CHF|Fr\.?|Stück|Wochen|Jahre/gi,"");if(!s)return NaN;s=s.includes(".")?s.replace(/,/g,""):s.replace(",",".");const f=s.match(/^(-?[\d.]+)\/([\d.]+)$/);return f?f[1]/f[2]:/^[-+]?\d*\.?\d+$/.test(s)?+s:NaN};
+const sdUi={get:s=>LS.get("la-stand",{})[s]||{},set(s,o){const a=LS.get("la-stand",{});a[s]=Object.assign(a[s]||{},o);LS.set("la-stand",a)},end(s){const a=LS.get("la-stand",{});delete a[s];LS.set("la-stand",a)}};
+const sdTouch=s=>{sdGet(s).m=Date.now();save()};
+const sdAns=(R,p)=>{const a=R.a[p.id];return a!=null&&(p.t==="sc"||(p.t==="kp"?Object.keys(a).length>0:!!(String(a.x||"").trim()||(a.n||[]).some(v=>String(v||"").trim()))))};
+/* erledigt = beantwortet oder «kenne ich nicht» (Kprim: jede Zeile) */
+const sdDone=(R,p)=>p.t==="kp"?p.st.every((_,i)=>R.u[p.id+"."+(i+1)]||R.a[p.id]?.[i]!=null):!!(R.u[p.id]||sdAns(R,p));
+/* Punkte einer Teilaufgabe. safe: nur, was ohne Raten richtig war */
+function sdScore(R,p,safe){const a=R.a[p.id];
+ if(p.t==="kp"){const n=p.st.filter((x,i)=>{const k=p.id+"."+(i+1);return !R.u[k]&&a?.[i]===x[1]&&!(safe&&R.g[k])}).length;return n===4?p.p:n===3?p.p/2:0}
+ if(R.u[p.id]||(safe&&R.g[p.id]))return 0;if(p.t==="sc")return a===0?p.p:0;
+ const c=R.c[p.id]||{};return Math.min(p.p,sdIn(R,p).reduce((s,ok,i)=>s+(ok||c["n"+i]?p.in[i][3]:0),0)+(p.r||[]).reduce((s,r,i)=>s+(c["r"+i]?r[1]:0),0))}
+const sdIn=(R,p)=>(p.in||[]).map((f,i)=>{const v=sdNum(R.a[p.id]?.n?.[i]);return Math.abs(v-f[1])<=f[2]||(p.alt!=null&&i===0&&Math.abs(v-p.alt)<=f[2])});
+/* Muss Fabio diese Aufgabe noch selbst korrigieren? */
+const sdOpen=(R,p)=>(p.t==="calc"||p.t==="op")&&(p.r||[]).length>0&&!R.u[p.id]&&sdAns(R,p)&&!R.k[p.id];
+/* Einzelne Prüfpunkte mit Kapitel: ok sicher, wa wacklig (geraten oder teilweise), no falsch, un kenne ich nicht, le leer */
+function sdItems(x,R){const L=[];for(const p of sdParts(x)){
+ if(p.t==="kp")p.st.forEach((s,i)=>{const k=p.id+"."+(i+1),a=R.a[p.id]?.[i];L.push({k,lk:s[3],q:s[0],p,v:R.u[k]?"un":a==null?"le":a!==s[1]?"no":R.g[k]?"wa":"ok"})});
+ else{const f=sdScore(R,p)/p.p;L.push({k:p.id,lk:p.lk,q:p.q,p,v:R.u[p.id]?"un":f===0&&!sdAns(R,p)?"le":f===0?"no":f<.75||R.g[p.id]?"wa":"ok"})}}return L}
+const SDV={ok:["sicher","var(--ok)"],wa:["wacklig","var(--warn)"],no:["falsch","var(--bad)"],un:["kenne ich nicht","var(--un)"],le:["leer","var(--line)"]};
+const sdTot=(x,R,safe)=>sdParts(x).reduce((a,p)=>a+sdScore(R,p,safe),0);
+const sdLk=lk=>'<a href="#" class="sdlk" data-lk2="'+lk.join("|")+'">📖 '+esc(chap(lk[0]).sec[lk[1]].h||chap(lk[0]).t)+'</a>';
+const sdLkBind=m=>$$("[data-lk2]",m).forEach(a=>a.onclick=e=>{e.preventDefault();const [c,i]=a.dataset.lk2.split("|");lkOpen({ch:c,si:+i,q:""},"sec","Schliessen")});
+const sdState=s=>{const R=sdGet(s);return !R?0:!R.sub?1:2};
+views.standort=(m,sid)=>{const x=sdEx(sid);if(!x)return sdList(m);const s=subj(sid);if(!sdGet(sid))return sdIntro(m,x,s);return sdGet(sid).sub?sdAfter(m,x,s):sdRun(m,x,s)};
+function sdList(m){m.innerHTML=top("🧭 Standortbestimmung",true)+'<div class="card sm">Vier neue Prüfungen, aufgebaut wie die MEP, mit Fragen quer durch alle Themen. Bei jeder Frage kannst du <b>«kenne ich nicht»</b> wählen. Am Ende siehst du pro Thema, was sitzt, was wackelt und welche Begriffe dir fehlen.<br><br>Die Themenwahl ist eine Vermutung aus alten Prüfungen und dem Stoff dieses Semesters. Bei Marketing ist sie am unsichersten.</div>'
+ +D.stand.map(x=>{const s=subj(x.s),z=sdState(x.s),R=sdGet(x.s);return '<div class="card row" style="border-left:5px solid var(--'+x.s+')"><div><b>'+s.name+'</b><div class="xs mut">'+x.min+' Min · '+x.pts+' Punkte · '+x.terms.length+' Begriffe'+(z===1?" · angefangen":z===2?" · "+sdP(sdTot(x,R))+" von "+x.pts+" Punkten":"")+'</div></div><span class="sp"></span><a class="btn'+(z===2?" ghost":"")+'" href="#/standort/'+x.s+'">'+["Öffnen","Weitermachen","Auswertung"][z]+'</a></div>'}).join("")
+ +'<p class="xs mut">Es sind die gleichen Fragen und Nummern wie in der gedruckten Fassung. Mach jede Prüfung nur einmal, entweder hier oder auf Papier.</p>'}
+function sdIntro(m,x,s){m.innerHTML='<div style="--c:var(--'+x.s+')">'+top("🧭 Standortbestimmung "+s.name,true)+'<div class="card"><h3>'+x.min+' Minuten · '+x.pts+' Punkte</h3><p class="sm mut" style="margin:0 0 8px">'+x.hilf+'</p><ul class="sm" style="margin:0;padding-left:1.2em"><li>Echter Prüfungsmodus: Du siehst erst nach der Abgabe, was richtig ist. Du kannst frei zwischen den Aufgaben springen.</li><li>Kennst du etwas gar nicht, wähle <b>🤷 kenne ich nicht</b> statt zu raten.</li><li>Rätst du trotzdem, tippe zusätzlich <b>🎲 geraten</b> an. So sieht ein Glückstreffer nicht wie Wissen aus.</li><li>'+(sdParts(x).some(p=>p.t==="calc")?"Rechne auf Papier und tippe hier nur die Resultate ein. ":"")+'Offene Aufgaben korrigierst du nachher selbst mit Lösung und Punkteliste.</li><li>Deine Antworten werden laufend gespeichert. Du kannst pausieren.</li></ul><p class="xs mut" style="margin:10px 0 0"><b>Aufbau:</b> '+x.dev+'</p></div>'
+ +'<div class="card">'+x.tasks.map(t=>'<div class="row sm sdtr"><span><b>'+sdNo(t)+'</b> '+t.t+'</span><span class="sp"></span><span class="mut">'+t.p+' P.</span></div>').join("")+'</div><button class="btn big" id="sds" style="background:var(--c)">Prüfung starten</button></div>';
+ $("#sds",m).onclick=()=>{sdUi.end(x.s);ST.stand[x.s]={t0:Date.now(),el:0,a:{},g:{},u:{},late:{},c:{},k:{},tc:{}};sdTouch(x.s);render()}}
+/* ---------- Prüfung ---------- */
+function sdPart(R,p){const k=p.id,mk=(k,c)=>'<div class="sdmk'+(c||"")+'"><button data-g="'+k+'" class="'+(R.g[k]?"on":"")+'">🎲 geraten</button><button data-u="'+k+'" class="'+(R.u[k]?"on":"")+'">🤷 kenne ich nicht</button></div>';let o='<div class="card sdq" id="sd-'+k+'"><div class="row sdqh"><b>'+k+'</b><span class="sp"></span><span class="pill">'+sdP(p.p)+' P.</span></div><div class="sdt">'+p.q+'</div>';const a=R.a[k];
+ if(p.t==="sc")o+=sdOrd(k,p.o.length).map((i,n)=>'<button class="opt'+(a===i?" sel":"")+'" data-o="'+k+'" data-i="'+i+'"><b class="sdl">'+"ABCDE"[n]+'</b><span>'+p.o[i]+'</span></button>').join("")+mk(k);
+ else if(p.t==="kp")o+=p.st.map((s,i)=>'<div class="sdk"><div><b>'+(i+1)+'</b> '+s[0]+'</div><div class="row sdkb"><span class="sdrf"><button data-k="'+k+'" data-i="'+i+'" data-v="1" class="'+(a?.[i]===true?"on":"")+'">richtig</button><button data-k="'+k+'" data-i="'+i+'" data-v="0" class="'+(a?.[i]===false?"on":"")+'">falsch</button></span><span class="sp"></span>'+mk(k+"."+(i+1)," s")+'</div></div>').join("");
+ else o+=(p.in?'<div class="sdin">'+p.in.map((f,i)=>'<label><span>'+f[0]+'</span><input data-n="'+k+'" data-i="'+i+'" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(a?.n?.[i]||"")+'"></label>').join("")+'</div>':"")+'<textarea data-x="'+k+'" rows="'+(p.t==="op"?Math.min(9,(p.sp||4)+1):p.in?2:4)+'" placeholder="'+(p.t==="op"?"Deine Antwort (Stichworte reichen)":p.in?"Rechenweg oder Begründung (freiwillig, geht auch auf Papier)":"Deine Resultate")+'">'+esc(a?.x||"")+'</textarea>'+mk(k);
+ return o+'</div>'}
+function sdRun(m,x,s){const sid=x.s,P=sdParts(x),R=()=>sdGet(sid);let i=Math.min(sdUi.get(sid).i||0,x.tasks.length-1),el=Math.max(sdUi.get(sid).el||0,R().el||0),pause=false,last=Date.now(),wt=null,ask=false;
+ const left=()=>x.min*60-el,keep=()=>{clearTimeout(wt);wt=null;if(!R()||R().sub)return;R().el=Math.round(el);sdTouch(sid)},soon=()=>{clearTimeout(wt);wt=setTimeout(()=>{keep();nav()},400)};
+ const clock=()=>{const e=$("#sdc",m);if(!e)return;const l=left();e.textContent=(pause?"⏸ ":"")+(l>=0?fmtSec(l):"+"+fmtSec(-l));e.classList.toggle("over",l<0);const b=$("#sdover",m);if(b)b.style.display=l<0?"":"none"};
+ const iv=setInterval(()=>{if(!m.isConnected||!$("#sdc",m)){clearInterval(iv);if(wt)keep();return}const n=Date.now();if(!pause&&!document.hidden)el+=Math.min(2,(n-last)/1000);last=n;clock();if(Math.round(el)%5===0)sdUi.set(sid,{el})},1000);
+ const flush=()=>{if(!$("#sdc",m)){document.removeEventListener("visibilitychange",flush);return}if(document.hidden){sdUi.set(sid,{el});if(wt)keep()}last=Date.now()};document.addEventListener("visibilitychange",flush);
+ const nav=()=>{const b=$("#sdnav",m);if(!b)return;b.innerHTML=x.tasks.map((t,n)=>{const d=t.parts.filter(p=>sdDone(R(),p)).length;return '<button data-t="'+n+'" class="'+(n===i?"on":"")+(d===t.parts.length?" full":"")+'">'+t.no+(d===t.parts.length?" ✓":"")+'</button>'}).join("");$$("button",b).forEach(b=>b.onclick=()=>{i=+b.dataset.t;sdUi.set(sid,{i});ask=false;draw()});const n=$("#sdn",m);if(n)n.textContent=P.filter(p=>sdDone(R(),p)).length+" / "+P.length+" erledigt"};
+ const late=k=>{if(left()<0)R().late[k]=1};
+ const draw=()=>{const t=x.tasks[i],lastT=i===x.tasks.length-1;
+  m.innerHTML='<div class="sdx" style="--c:var(--'+sid+')"><div class="sdbar"><div class="row"><b id="sdc"></b><button id="sdp" aria-label="Pause">'+(pause?"▶️ Weiter":"⏸ Pause")+'</button><span class="sp"></span><span class="xs mut" id="sdn"></span></div><div id="sdnav"></div></div>'
+   +(pause?'<div class="card empty">Pause. Die Uhr steht.<br><span class="sm">Tippe oben auf «Weiter».</span></div>':'<div class="card sm" id="sdover" style="display:none;border-color:var(--warn)">⏰ <b>Die Zeit ist um.</b> Du kannst fertig machen. Was du ab jetzt änderst, wird in der Auswertung als «nach der Zeit» gezählt.</div>'
+   +(x.intro?'<div class="card sm sdcase">'+x.intro+'</div>':"")+'<h2 style="color:var(--c)">'+sdNo(t)+' · '+t.t+' <span class="sm mut">'+t.p+' Punkte</span></h2>'+(t.intro?'<div class="card sm sdcase">'+t.intro+'</div>':"")+(t.parts.some(p=>p.t==="kp")?'<p class="xs mut">Pro Aussage richtig oder falsch wählen. 4 richtige Zeilen geben die volle Punktzahl, 3 die Hälfte.</p>':"")+t.parts.map(p=>sdPart(R(),p)).join("")
+   +'<div class="row" style="margin-top:6px">'+(i?'<button class="btn ghost" id="sdb">← '+x.tasks[i-1].no+'</button>':"")+'<span class="sp"></span>'+(lastT?'<button class="btn" id="sde" style="background:var(--c)">Abgeben</button>':'<button class="btn" id="sdf" style="background:var(--c)">Weiter zu '+x.tasks[i+1].no+' →</button>')+'</div><div id="sdask"></div>')+'</div>';
+  window.scrollTo(0,0);nav();clock();
+  $("#sdp",m).onclick=()=>{pause=!pause;last=Date.now();sdUi.set(sid,{el});keep();draw()};if(pause)return;
+  const st=d=>{i+=d;sdUi.set(sid,{i});draw()};if($("#sdb",m))$("#sdb",m).onclick=()=>st(-1);if($("#sdf",m))$("#sdf",m).onclick=()=>st(1);
+  if($("#sde",m))$("#sde",m).onclick=()=>{const O=P.filter(p=>!sdDone(R(),p));$("#sdask",m).innerHTML='<div class="card" style="margin-top:12px">'+(O.length?'<b>Noch offen: '+O.length+'</b><p class="sm mut" style="margin:4px 0 10px">'+O.map(p=>p.id).join(", ")+'. Offene Aufgaben zählen als leer.</p>':'<b>Alles beantwortet.</b><p class="sm mut" style="margin:4px 0 10px">Nach der Abgabe kannst du nichts mehr ändern.</p>')+'<button class="btn big" id="sdok" style="background:var(--c)">Definitiv abgeben</button></div>';
+   $("#sdok",m).onclick=()=>{clearInterval(iv);keep();R().sub=Date.now();sdTouch(sid);sdUi.set(sid,{tab:"tc"});xpOnce("stand:"+sid,50);render()};$("#sdok",m).scrollIntoView({block:"nearest"})};
+  const box=k=>$("#sd-"+CSS.escape(k.split(".")[0]),m);
+  const paint=pid=>{const p=P.find(p=>p.id===pid),b=box(pid),r=R(),a=r.a[pid];$$("[data-o]",b).forEach(e=>e.classList.toggle("sel",a===+e.dataset.i));$$("[data-k]",b).forEach(e=>e.classList.toggle("on",a?.[e.dataset.i]===(e.dataset.v==="1")));$$("[data-g]",b).forEach(e=>e.classList.toggle("on",!!r.g[e.dataset.g]));$$("[data-u]",b).forEach(e=>e.classList.toggle("on",!!r.u[e.dataset.u]));nav()};
+  $$("[data-o]",m).forEach(e=>e.onclick=()=>{const r=R(),k=e.dataset.o,v=+e.dataset.i;if(r.a[k]===v){delete r.a[k];delete r.g[k]}else r.a[k]=v;delete r.u[k];late(k);keep();paint(k)});
+  $$("[data-k]",m).forEach(e=>e.onclick=()=>{const r=R(),k=e.dataset.k,n=e.dataset.i,v=e.dataset.v==="1",z=k+"."+(+n+1),a=r.a[k]=r.a[k]||{};if(a[n]===v){delete a[n];delete r.g[z]}else a[n]=v;delete r.u[z];late(k);keep();paint(k)});
+  $$("[data-g]",m).forEach(e=>e.onclick=()=>{const r=R(),k=e.dataset.g;if(r.g[k])delete r.g[k];else{r.g[k]=1;delete r.u[k]}keep();paint(k.split(".")[0])});
+  $$("[data-u]",m).forEach(e=>e.onclick=()=>{const r=R(),k=e.dataset.u,[pid,n]=k.split(".");if(r.u[k])delete r.u[k];else{r.u[k]=1;delete r.g[k];if(n){if(r.a[pid])delete r.a[pid][n-1]}else if(P.find(p=>p.id===pid).t==="sc")delete r.a[pid]}late(pid);keep();paint(pid)});
+  const inp=(e,k,f)=>{e.oninput=()=>{const r=R();f(r.a[k]=r.a[k]||{});if(r.u[k]){delete r.u[k];paint(k)}late(k);soon()};e.onblur=()=>{if(wt)keep();nav()}};
+  $$("[data-n]",m).forEach(e=>inp(e,e.dataset.n,a=>{a.n=a.n||[];a.n[+e.dataset.i]=e.value}));$$("[data-x]",m).forEach(e=>inp(e,e.dataset.x,a=>a.x=e.value))};
+ draw()}
+/* ---------- Nach der Abgabe ---------- */
+function sdAfter(m,x,s){const sid=x.s,R=()=>sdGet(sid),tab=sdUi.get(sid).tab||"aw",P=sdParts(x),nT=Object.keys(R().tc).length,nO=P.filter(p=>sdOpen(R(),p)).length;
+ const T=[["tc","1 Begriffe",nT<x.terms.length],["ko","2 Korrektur",nO>0],["aw","3 Auswertung",false]];
+ m.innerHTML='<div style="--c:var(--'+sid+')">'+top("🧭 "+s.name,true)+'<div class="seg sdseg">'+T.map(t=>'<button data-t="'+t[0]+'" class="'+(t[0]===tab?"on":"")+'">'+t[1]+(t[0]==="aw"?"":t[2]?"":" ✓")+'</button>').join("")+'</div><div id="sdb2"></div></div>';
+ const to=t=>{sdUi.set(sid,{tab:t});render()};$$(".sdseg button",m).forEach(b=>b.onclick=()=>to(b.dataset.t));const B=$("#sdb2",m);({tc:sdTerms,ko:sdKorr,aw:sdEval}[tab])(B,x,s,to);sdLkBind(B)}
+function sdTerms(B,x,s,to){const R=()=>sdGet(x.s),g={};x.terms.forEach((t,i)=>(g[t[0][0]]=g[t[0][0]]||[]).push(i));const K=s.chapters.filter(c=>g[c]);
+ const cnt=()=>{const n=Object.keys(R().tc).length;$("#sdtn",B).textContent=n+" von "+x.terms.length;$("#sdtb",B).style.width=100*n/x.terms.length+"%"};
+ B.innerHTML='<div class="card"><b>Welche Begriffe kennst du?</b><p class="sm mut" style="margin:4px 0 10px">Die Prüfung ist abgegeben. Geh jetzt ehrlich durch die Liste, bevor du die Lösungen ansiehst. Es geht nur um deinen ersten Eindruck.</p><div class="bar"><i id="sdtb" style="background:var(--c)"></i></div><div class="xs mut" id="sdtn" style="margin-top:4px"></div></div>'
+  +K.map(c=>'<div class="card"><h3>'+esc(chap(c).t)+'</h3>'+g[c].map(i=>'<div class="sdtm"><span>'+x.terms[i][1]+'</span><span class="sdrf sdt3">'+[["1","kann ich"],["2","unsicher"],["3","kenne ich nicht"]].map(v=>'<button data-i="'+i+'" data-v="'+v[0]+'" class="v'+v[0]+(R().tc[i]===+v[0]?" on":"")+'">'+v[1]+'</button>').join("")+'</span></div>').join("")+'</div>').join("")+'<button class="btn big" id="sdn2" style="background:var(--c)">Weiter zur Korrektur →</button>';
+ cnt();$$(".sdt3 button",B).forEach(b=>b.onclick=()=>{const t=R().tc,i=b.dataset.i,v=+b.dataset.v;if(t[i]===v)delete t[i];else t[i]=v;sdTouch(x.s);$$("button",b.parentNode).forEach(e=>e.classList.toggle("on",t[i]===+e.dataset.v));cnt()});$("#sdn2",B).onclick=()=>to("ko")}
+function sdSol(R,p){const k=p.id,a=R.a[k],pt=sdScore(R,p),un=R.u[k],tag=[R.g[k]?"🎲 geraten":"",un?"🤷 kenne ich nicht":"",R.late[k]?"⏰ nach der Zeit":""].filter(Boolean).join(" · ");
+ let o='<div class="card sdq" id="sk-'+k+'"><div class="row sdqh"><b>'+k+'</b>'+(tag?'<span class="xs mut">'+tag+'</span>':"")+'<span class="sp"></span><span class="pill sdpt '+(pt===p.p?"g":pt?"h":"b")+'">'+sdP(pt)+' / '+sdP(p.p)+' P.</span></div><div class="sdt">'+p.q+'</div>';
+ if(p.t==="sc")o+=sdOrd(k,p.o.length).map((i,n)=>'<div class="opt'+(i===0?" ok":a===i?" no":"")+'"><b class="sdl">'+"ABCDE"[n]+'</b><span>'+p.o[i]+(a===i?' <span class="xs">(deine Antwort)</span>':"")+'</span></div>').join("")+'<div class="sdw">'+p.e+'</div><div class="xs">'+sdLk(p.lk)+'</div>';
+ else if(p.t==="kp")o+=p.st.map((s,i)=>{const z=k+"."+(i+1),v=a?.[i],ok=!R.u[z]&&v===s[1];return '<div class="sdk '+(ok?"kg":"kb")+'"><div><b>'+(ok?"✓":"✗")+' '+(i+1)+'</b> '+s[0]+'</div><div class="sdw"><b>'+(s[1]?"Richtig":"Falsch")+'.</b> '+s[2]+'</div><div class="xs mut">Du: '+(R.u[z]?"🤷 kenne ich nicht":v==null?"leer":(v?"richtig":"falsch")+(R.g[z]?" (🎲 geraten)":""))+' · '+sdLk(s[3])+'</div></div>'}).join("");
+ else{const I=sdIn(R,p),c=R.c[k]||{},own=[].concat((p.in||[]).map((f,i)=>a?.n?.[i]?esc(f[0])+": <b>"+esc(a.n[i])+"</b>":"").filter(Boolean),a?.x?esc(a.x).replace(/\n/g,"<br>"):[]);
+  o+='<div class="sdown"><span class="xs mut">Deine Antwort</span><div>'+(own.join("<br>")||'<span class="mut">keine Eingabe</span>')+'</div></div><div class="sdw"><b>Lösung</b><div>'+p.a+'</div></div>';
+  if(!un){o+='<div class="sdcr"><div class="xs mut">Hake an, was du hast. Auf Papier gelöst zählt auch.</div>'+(p.in||[]).map((f,i)=>'<label><input type="checkbox" data-c="'+k+'" data-r="n'+i+'"'+(I[i]?" checked disabled":c["n"+i]?" checked":"")+'><span>Resultat '+f[0]+(I[i]?' <span class="xs mut">(automatisch erkannt)</span>':"")+'</span><i>'+sdP(f[3])+' P.</i></label>').join("")+(p.r||[]).map((f,i)=>'<label><input type="checkbox" data-c="'+k+'" data-r="r'+i+'"'+(c["r"+i]?" checked":"")+'><span>'+f[0]+'</span><i>'+sdP(f[1])+' P.</i></label>').join("")+'</div>';
+   if((p.r||[]).length&&sdAns(R,p))o+='<button class="btn soft sdg" data-gp="'+k+'">'+(R.k[k]?"✓ Geprüft":"Fertig geprüft")+'</button> '}
+  o+='<div class="xs" style="margin-top:8px">'+sdLk(p.lk)+'</div>'}
+ return o+'</div>'}
+function sdKorr(B,x,s,to){const R=()=>sdGet(x.s),P=sdParts(x);
+ const head=()=>{const O=P.filter(p=>sdOpen(R(),p));return '<b>'+(O.length?"Noch "+O.length+" selbst zu prüfen":"Alles korrigiert ✓")+'</b><p class="sm mut" style="margin:4px 0 0">'+(O.length?'Vergleiche mit der Lösung und hake die Punkte an: '+O.map(p=>'<a href="#" data-j="'+p.id+'">'+p.id+'</a>').join(", "):"Ankreuzfragen sind automatisch korrigiert.")+'</p>'};
+ B.innerHTML='<div class="card" id="skh">'+head()+'</div>'+x.tasks.map(t=>'<h2 style="color:var(--c)">'+sdNo(t)+' · '+t.t+'</h2>'+(t.intro?'<details class="card sm sdcase"><summary>Ausgangslage</summary>'+t.intro+'</details>':"")+t.parts.map(p=>sdSol(R(),p)).join("")).join("")+'<button class="btn big" id="sdn3" style="background:var(--c)">Zur Auswertung →</button>';
+ const hb=()=>{$("#skh",B).innerHTML=head();$$("[data-j]",B).forEach(a=>a.onclick=e=>{e.preventDefault();$("#sk-"+CSS.escape(a.dataset.j),B).scrollIntoView({block:"start",behavior:"smooth"})})};
+ const bind=b=>{$$("[data-c]",b).forEach(c=>c.onchange=()=>{const r=R(),k=c.dataset.c;r.c[k]=r.c[k]||{};if(c.checked)r.c[k][c.dataset.r]=1;else delete r.c[k][c.dataset.r];r.k[k]=1;sdTouch(x.s);re(k)});$$("[data-gp]",b).forEach(g=>g.onclick=()=>{R().k[g.dataset.gp]=1;sdTouch(x.s);re(g.dataset.gp)})};
+ const re=k=>{const e=$("#sk-"+CSS.escape(k),B),t=document.createElement("div");t.innerHTML=sdSol(R(),P.find(p=>p.id===k));const n=t.firstChild;e.replaceWith(n);bind(n);sdLkBind(n);hb()};
+ hb();bind(B);$("#sdn3",B).onclick=()=>to("aw")}
+function sdEval(B,x,s,to){const r=sdGet(x.s),P=sdParts(x),I=sdItems(x,r),pt=sdTot(x,r),sf=sdTot(x,r,1),lp=P.filter(p=>r.late[p.id]).reduce((a,p)=>a+sdScore(r,p),0),nO=P.filter(p=>sdOpen(r,p)).length,nT=Object.keys(r.tc).length;
+ const pc=Math.round(100*pt/x.pts);if(!nO&&ST.exams[x.s+"/stand"]?.p!==pc){ST.exams[x.s+"/stand"]={p:pc,at:r.sub};save()}
+ const by={};for(const i of I)(by[i.lk[0]]=by[i.lk[0]]||{L:[],t:[]}).L.push(i);x.terms.forEach((t,i)=>{if(r.tc[i]>1)(by[t[0][0]]=by[t[0][0]]||{L:[],t:[]}).t.push(i)});
+ const K=s.chapters.filter(c=>by[c]).map(c=>{const n=v=>by[c].L.filter(i=>i.v===v).length,tot=by[c].L.length,u3=by[c].t.filter(i=>r.tc[i]===3).length;return {c,n,tot,gap:n("no")+n("un")+n("le")+.5*n("wa")+.35*u3,u3}});
+ const W=K.slice().filter(k=>k.gap>0).sort((a,b)=>b.gap-a.gap).slice(0,3),note=Math.max(1,Math.min(6,Math.round((1+5*pt/x.pts)*4)/4));
+ const tl=v=>x.terms.map((t,i)=>[t,i]).filter(z=>r.tc[z[1]]===v),li=L=>s.chapters.map(c=>{const M=L.filter(z=>z[0][0][0]===c);return M.length?'<h4>'+esc(chap(c).t)+'</h4>'+M.map(z=>'<div class="sdgl"><b>'+z[0][1]+'</b> '+z[0][2]+' <span class="xs">'+sdLk(z[0][0])+'</span></div>').join(""):""}).join("");
+ const T3=tl(3),T2=tl(2),U=I.filter(i=>i.v==="un"),cut=t=>{const d=document.createElement("div");d.innerHTML=String(t).replace(/<table[\s\S]*?<\/table>/g," ").replace(/<\/span><span>/g," / ").replace(/<br>/g," ");const y=d.textContent.trim();return y.length>170?y.slice(0,167)+"…":y};
+ B.innerHTML=(nO?'<div class="card sm" style="border-color:var(--warn)"><b>Noch nicht vollständig:</b> '+nO+' offene Aufgabe'+(nO>1?"n musst":" musst")+' du noch selbst prüfen. <a href="#" data-to="ko">Zur Korrektur</a></div>':"")+(nT<x.terms.length?'<div class="card sm">Im Begriffs-Check fehlen noch '+(x.terms.length-nT)+' von '+x.terms.length+' Begriffen. <a href="#" data-to="tc">Weitermachen</a></div>':"")
+  +'<div class="card"><div class="stats"><div><b>'+sdP(pt)+' / '+x.pts+'</b><span class="xs mut">Punkte ('+pc+' %)</span></div><div><b>'+sdP(sf)+'</b><span class="xs mut">davon ohne Raten</span></div><div><b>'+note.toFixed(2)+'</b><span class="xs mut">grobe Note, linear</span></div><div><b>'+fmtSec(r.el)+'</b><span class="xs mut">von '+x.min+':00 Min</span></div></div>'+(lp?'<p class="xs mut" style="margin:10px 0 0">'+sdP(lp)+(lp===1?' Punkt':' Punkte')+' hast du erst nach Ablauf der Zeit geholt oder geändert.</p>':"")+'</div>'
+  +(W.length?'<div class="card"><h3>Hier zuerst lernen</h3>'+W.map((k,n)=>'<div class="row sdtr"><span><b>'+(n+1)+'. '+esc(chap(k.c).t)+'</b><span class="xs mut" style="display:block">'+[k.n("un")&&k.n("un")+"× kenne ich nicht",k.n("no")&&k.n("no")+"× falsch",k.n("wa")&&k.n("wa")+"× wacklig",k.n("le")&&k.n("le")+"× leer",k.u3&&k.u3+(k.u3>1?" unbekannte Begriffe":" unbekannter Begriff")].filter(Boolean).join(" · ")+'</span></span><span class="sp"></span><a class="btn soft" href="#/'+(BL(k.c)?"block":"kap")+'/'+k.c+'">Öffnen</a></div>').join("")+'</div>':"")
+  +'<div class="card"><h3>Stand pro Thema</h3><div class="row xs sdlg">'+Object.values(SDV).map(v=>'<span><i style="background:'+v[1]+'"></i>'+v[0]+'</span>').join("")+'</div>'+K.map(k=>'<div class="sdth"><div class="row sm"><span>'+esc(chap(k.c).t)+'</span><span class="sp"></span><span class="xs mut">'+(k.tot?k.n("ok")+" von "+k.tot+" sicher":"nur Begriffe")+'</span></div>'+(k.tot?'<div class="sdst">'+Object.keys(SDV).map(v=>k.n(v)?'<i style="flex:'+k.n(v)+';background:'+SDV[v][1]+'" title="'+SDV[v][0]+': '+k.n(v)+'"></i>':"").join("")+'</div>':"")+'</div>').join("")+'<p class="xs mut" style="margin:10px 0 0">Wacklig heisst: geraten und richtig, oder nur teilweise richtig. Pro Thema sind es wenige Fragen. Der Stand ist ein Hinweis, keine genaue Messung.</p></div>'
+  +'<div class="card"><h3>🤷 Begriffe, die du nicht kennst ('+T3.length+')</h3>'+(T3.length?li(T3):'<p class="sm mut" style="margin:0">'+(nT?"Keine angekreuzt.":"Noch kein Begriffs-Check gemacht.")+'</p>')+'</div>'
+  +(U.length?'<div class="card"><h3>Fragen mit «kenne ich nicht» ('+U.length+')</h3>'+U.map(i=>'<div class="sdgl"><b>'+i.k+'</b> '+esc(cut(i.q))+' <span class="xs">'+sdLk(i.lk)+'</span></div>').join("")+'</div>':"")
+  +(T2.length?'<details class="card"><summary><b>Begriffe, bei denen du unsicher bist ('+T2.length+')</b></summary>'+li(T2)+'</details>':"")
+  +'<details class="card sm"><summary><b>Warum diese Themen? (Vermutung)</b></summary><ul style="padding-left:1.2em">'+x.prog.map(p=>'<li>'+p+'</li>').join("")+'</ul></details>'
+  +'<div class="row"><button class="btn ghost" id="sdcp">📋 Ergebnis kopieren</button><span class="sp"></span><button class="btn ghost" id="sdre">Prüfung zurücksetzen</button></div><div id="sdra"></div>';
+ $$("[data-to]",B).forEach(a=>a.onclick=e=>{e.preventDefault();to(a.dataset.to)});
+ $("#sdcp",B).onclick=()=>{const tx="Standortbestimmung "+s.name+": "+sdP(pt)+" von "+x.pts+" Punkten, ohne Raten "+sdP(sf)+", Zeit "+fmtSec(r.el)+"\n"+K.filter(k=>k.tot).map(k=>chap(k.c).t+": "+Object.keys(SDV).filter(v=>k.n(v)).map(v=>k.n(v)+" "+SDV[v][0]).join(", ")).join("\n")+"\nKenne ich nicht: "+(T3.map(z=>z[0][1]).join("; ")||"-")+"\nUnsicher: "+(T2.map(z=>z[0][1]).join("; ")||"-");navigator.clipboard?.writeText(tx).then(()=>toast("Kopiert. Du kannst es in den Chat einfügen."),()=>toast("Kopieren hat nicht geklappt."))};
+ $("#sdre",B).onclick=()=>{$("#sdra",B).innerHTML='<div class="card" style="margin-top:12px"><b>Wirklich zurücksetzen?</b><p class="sm mut" style="margin:4px 0 10px">Deine Antworten und der Begriffs-Check dieser Prüfung werden gelöscht.</p><button class="btn" id="sdrx" style="background:var(--bad)">Ja, zurücksetzen</button></div>';$("#sdrx",B).onclick=()=>{ST.stand[x.s]=null;ST.standx=Object.assign(ST.standx||{},{[x.s]:Date.now()});save();sdUi.end(x.s);render()}}}
+/* Sync: pro Fach gewinnt der zuletzt geänderte Stand; ein Zurücksetzen (standx) schlägt ältere Stände */
+function sdMerge(x){const X=ST.standx=Object.assign({},ST.standx);for(const s in x.standx||{})X[s]=Math.max(X[s]||0,x.standx[s]);const A=ST.stand=ST.stand||{};for(const s in x.stand||{}){const o=x.stand[s];if(o&&(!A[s]||A[s].m<o.m))A[s]=o}for(const s in A)if(A[s]&&A[s].t0<(X[s]||0))A[s]=null}
+/* ---------- Einstiege ---------- */
+const sdCard=(h,b,t)=>'<a class="card row bzhome" href="#/standort'+h+'"><span style="font-size:1.9rem">🧭</span><div><b>'+b+'</b><div class="xs mut">'+t+'</div></div><span class="sp"></span><b class="mut">›</b></a>';
+const sdHome=()=>{if(!D.stand?.length)return "";const n=D.stand.filter(x=>sdState(x.s)===2).length,r=D.stand.find(x=>sdState(x.s)===1);return sdCard(r?"/"+r.s:"","Standortbestimmung"+(r?" "+subj(r.s).name+" fertig machen":""),r?"Deine Antworten sind gespeichert.":n?n+" von "+D.stand.length+" Prüfungen gemacht":"4 neue Prüfungen: Wo stehst du, welche Begriffe fehlen dir?")};
+{const _t=views.training;views.training=m=>{_t(m);const t=$(".top",m);if(t)t.insertAdjacentHTML("afterend",sdHome())}}
+{const _p=views.pruefung;views.pruefung=(m,sid,eid)=>{_p(m,sid,eid);if(eid||!sdEx(sid))return;const c=$(".card",m);if(c)c.insertAdjacentHTML("afterend",sdCard("/"+sid,"Standortbestimmung "+subj(sid).name,["Neue Prüfung quer durch alle Themen, mit Auswertung pro Thema","Angefangen, weitermachen","Auswertung ansehen"][sdState(sid)]))}}
+{const _f=views.fach;views.fach=(m,id)=>{_f(m,id);if(sdEx(id))m.insertAdjacentHTML("beforeend",sdCard("/"+id,"Standortbestimmung "+subj(id).name,["Neue Prüfung quer durch alle Themen, mit Auswertung pro Thema","Angefangen, weitermachen","Auswertung ansehen"][sdState(id)]))}}
+
 /* ---------- Medien ---------- */
 const PM=(e,f)=>"https://api.cast.switch.ch/p/111/sp/11100/playManifest/entryId/"+e+"/format/url/protocol/https"+(f!=null?"/flavorParamId/"+f:"")+"/video.mp4";
 views.medien=(m,tab)=>{tab=tab||"video";let o=top("Videos & Podcasts")+'<div class="seg" style="margin-bottom:14px"><button data-t="video" class="'+(tab==="video"?"on":"")+'">▶️ Videos</button><button data-t="pod" class="'+(tab==="pod"?"on":"")+'">🎧 Podcasts</button></div>';
@@ -1011,7 +1167,7 @@ views.erfolge=m=>{const L=lvlOf(ST.xp),qs=qStats();let o=top("Erfolge");
  const syo=$("#syoff",m);if(syo)syo.onclick=()=>{LS.set("la-sync",null);toast("Sync auf diesem Gerät getrennt. Dein Fortschritt bleibt hier gespeichert.");render()};
  $("#upd",m).onclick=()=>{if(navigator.serviceWorker?.controller){navigator.serviceWorker.getRegistration().then(r=>r&&r.update());toast("Suche nach Updates … Neue Inhalte erscheinen nach einem Neustart der App.")}else toast("In der Offline-Datei gibt es keine automatischen Updates.")}};
 function mergeState(x){ST.xp=Math.max(ST.xp,x.xp||0);for(const k of ["days","task","chap","seen","pod","badges","exams","blk","xpg"])ST[k]=Object.assign({},x[k]||{},ST[k]);
- for(const id in x.q||{}){if(!ST.q[id]||ST.q[id].last<x.q[id].last)ST.q[id]=x.q[id]}for(const id in x.read||{}){ST.read[id]=ST.read[id]||x.read[id]}ST.fd=ST.fd||{};for(const k in x.fd||{})if(!(Math.abs(ST.fd[k]||0)>=Math.abs(x.fd[k])))ST.fd[k]=x.fd[k];fixXP();LS.set(SKEY,ST)}
+ for(const id in x.q||{}){if(!ST.q[id]||ST.q[id].last<x.q[id].last)ST.q[id]=x.q[id]}for(const id in x.read||{}){ST.read[id]=ST.read[id]||x.read[id]}sdMerge(x);ST.fd=ST.fd||{};for(const k in x.fd||{})if(!(Math.abs(ST.fd[k]||0)>=Math.abs(x.fd[k])))ST.fd[k]=x.fd[k];fixXP();LS.set(SKEY,ST)}
 /* ---------- Start / Entschlüsselung ---------- */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),ub64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 async function derive(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},true,["decrypt"])}
@@ -1031,8 +1187,8 @@ function start(){idx();if(D.figlib){try{(0,eval)(D.figlib)}catch(e){console.erro
  const lv=LS.get("la-lastver","");if(lv&&lv!==D.meta?.v)setTimeout(()=>toast("✨ Neue Inhalte: "+esc(D.meta?.news||"Update geladen")),800);LS.set("la-lastver",D.meta?.v);
  if(!ST.xpfix1){ST.xpfix1=1;const cut=fixXP();if(cut)setTimeout(()=>toast("XP korrigiert: "+cut+" XP vom An- und Abhaken entfernt. Ab jetzt gibt es XP pro Aufgabe nur einmal.",5000),1200);LS.set(SKEY,ST)}
  render();checkBadges();
- if(LS.get("la-sync",null)?.id){syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(syncT);syncNow()}else syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung/.test(cur))render()})})}
+ if(LS.get("la-sync",null)?.id){syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung|standort/.test(cur))render()});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(syncT);syncNow()}else syncNow().then(ch=>{if(ch&&!document.querySelector(".focus")&&!/quiz|pruefung|standort/.test(cur))render()})})}
  if(history.state&&history.state.lk)history.back();
  if("serviceWorker" in navigator&&!window.EMBED&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{})}
