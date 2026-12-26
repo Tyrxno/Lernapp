@@ -432,6 +432,8 @@ body:has(#qb,#bzb,.sdx,.gkr,.focus) .tpan,.lkov .tpan{bottom:calc(8px + var(--sb
 .txt .rtst{margin:.4em 0 1em;padding:0}
 .iaw{padding:0 6px}.iac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:10px 0 4px}.iac label{display:block;font-size:.84rem;color:var(--mut);line-height:1.3}
 .iac label b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.iac input{display:block;width:100%;height:32px;margin:0;accent-color:var(--acc)}
+.ias{grid-column:1/-1;font-size:.84rem;color:var(--mut);margin:0 0 4px}.ias .seg{margin:4px 0 0}.ias .seg button{flex:1 1 auto;padding:8px 6px;line-height:1.25}.iac label.off{display:none}.iac input[type=date]{height:42px;font:inherit;font-size:16px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
+.fl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);line-height:1.4}.fl>div>span{color:var(--mut)}.fl b.ok{color:var(--ok-t)}.fl b.no{color:var(--bad-t)}.iaq{border-left:3px solid var(--c,var(--acc));padding:2px 0 2px 10px;margin:10px 0 4px}.iaq span{color:var(--mut)}
 .iap{display:flex;margin:2px 0 8px}.iap button{flex:1 1 auto;padding:7px 8px}
 .iao{font-size:.92rem}.calc>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.calc .f{text-align:right;font-family:var(--num);font-variant-numeric:tabular-nums}
 .iak{display:flex;flex-wrap:wrap;gap:4px 18px;padding:4px 0 8px}.iak i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle}
@@ -451,6 +453,8 @@ body:has(#qb,#bzb,.sdx,.gkr,.focus) .tpan,.lkov .tpan{bottom:calc(8px + var(--sb
 .fb3{display:flex;gap:7px;margin-top:10px}.fb3 .btn{flex:1 1 0;padding-left:4px;padding-right:4px;font-size:.88rem;white-space:nowrap}
 @media(max-width:640px){.tl2>.tl:last-child:nth-child(odd){grid-column:1/-1}}
 .lkhd b{display:block;text-wrap:balance}
+.nw{display:inline-block;max-width:100%}
+.mpz{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 12px}.mpz>span{flex-basis:100%}
 .mpc0{padding:4px 16px}.mpr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:11px 0;min-height:52px}.mpr:first-child{border-top:0}.mpn{flex:1;min-width:0}.mpn b{display:block;line-height:1.3;font-weight:650}.mpn .xs{display:block;margin-top:1px}
 .mpj{display:inline-flex;gap:4px;flex:none}.mpj i{font-style:normal;font-size:.74rem;font-weight:700;padding:3px 6px;border-radius:6px;border:1px solid var(--line);color:var(--mut)}.mpj .on{border-color:var(--ct,var(--c));color:var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--card))}
 .exbox .mpc0{padding:0;margin:8px 0 6px}.exbox .mpr{border-color:color-mix(in srgb,var(--warn) 35%,transparent)}.exbox .mpr:first-child{border-top:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
@@ -486,7 +490,7 @@ figure.sfig figcaption{font-size:.82rem}figure.sfig>.figz{margin:6px 8px 0 auto}
 .sdseg button{padding:7px 4px;font-size:.8rem}.focus{padding-left:16px;padding-right:16px}.focus .txt{font-size:1.08rem}.focus .fhd{margin:0 -10px}
 .cdown{padding:12px 4px}.cdown>a{padding-left:8px;margin-left:5px}.cdown b{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="7f23fb8d53";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="d4b0c49ea6";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -977,25 +981,30 @@ function mountUi(){document.addEventListener("selectionchange",()=>{clearTimeout
 
 /* ---------- Interaktive Grafiken (26.12.): Schieberegler mit Live-Rechnung ----------
    Im Kapitel steht nur <figure class="sfig" data-fi="id"><figcaption>…</figcaption></figure>, runFigs() ruft window.FIGI[id] auf.
-   IA(id, regler, zeichnen, {pre}) : regler [schlüssel, name, min, max, schritt, start, einheit], zeichnen(v) -> {h: Höhe, svg, out}
+   IA(id, regler, zeichnen, {pre, oben}) : zeichnen(v) -> {h: Höhe, svg, out, aus: [ausgeblendete Regler]}
    pre = Voreinstellungen [[Name, {schlüssel: wert}]]. Zeichenfläche ist 360 breit (am iPhone 1:1).
    build.js zeichnet mit iaStart() das Startbild fest in die Seite, damit Druck, Suche und Bild-Quiz ohne Schieberegler auskommen. */
 const nz=(v,d=0)=>{const s=(Math.round(v*10**d)/10**d).toFixed(d);const [a,b]=s.replace("-","").split(".");return (+s<0?"−":"")+a.replace(/\B(?=(\d{3})+(?!\d))/g,"'")+(b?"."+b:"")};
 /* wie nz, aber ohne überflüssige Nullen: 4.90 -> 4.9 */
 const nk=(v,d=2)=>nz(v,d).replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"");
-const IAS={},iaSvg=r=>'<svg data-fs viewBox="0 0 360 '+r.h+'" role="img" font-size="12" fill="currentColor" style="max-width:520px;margin:auto">'+r.svg+'</svg>',iaStart=id=>IAS[id]&&iaSvg(IAS[id].draw(Object.fromEntries(IAS[id].ctl.map(c=>[c[0],c[5]]))));
+/* Bedienelemente: [schlüssel, name, min, max, schritt, start, einheit] = Schieberegler, [schlüssel, name, ["A","B"], start] = Auswahl (Wert = Nummer), [schlüssel, name, "2026-12-24"] = Datum */
+const iaArt=c=>Array.isArray(c[2])?"s":typeof c[2]==="string"?"d":"r",iaS0=c=>({s:c[3]||0,d:c[2],r:c[5]})[iaArt(c)];
+const IAS={},iaSvg=r=>r.svg?'<svg data-fs viewBox="0 0 360 '+r.h+'" role="img" font-size="12" fill="currentColor" style="max-width:520px;margin:auto">'+r.svg+'</svg>':"",iaStart=id=>IAS[id]&&iaSvg(IAS[id].draw(Object.fromEntries(IAS[id].ctl.map(c=>[c[0],iaS0(c)]))));
+/* o: {pre: Voreinstellungen, oben: Bedienelemente über dem Bild} */
 function IA(id,ctl,draw,o={}){IAS[id]={ctl,draw};window.FIGI=window.FIGI||{};window.FIGI[id]=root=>{let w=$(".iaw",root);if(!w){w=document.createElement("div");w.className="iaw";root.insertBefore(w,$("figcaption",root))}
- w.innerHTML=(o.pre?'<div class="seg iap">'+o.pre.map((p,i)=>'<button type="button" data-p="'+i+'">'+p[0]+'</button>').join("")+'</div>':"")+'<div class="gsvg"></div><div class="iac">'+ctl.map(c=>'<label><span>'+c[1]+' <b data-v="'+c[0]+'"></b></span><input type="range" data-k="'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+c[5]+'" aria-label="'+esc(c[1])+'"></label>').join("")+'</div><div class="iao"></div>';
- const upd=()=>{const v={};$$("[data-k]",w).forEach(e=>v[e.dataset.k]=+e.value);ctl.forEach(c=>$('[data-v="'+c[0]+'"]',w).textContent=nk(v[c[0]])+(c[6]||""));const r=draw(v);$(".gsvg",w).innerHTML=iaSvg(r);$(".iao",w).innerHTML=r.out;
+ const v=Object.fromEntries(ctl.map(c=>[c[0],iaS0(c)])),pic='<div class="gsvg"></div>',bed='<div class="iac">'+ctl.map(c=>{const a=iaArt(c);return a==="s"?'<div class="ias"><span>'+c[1]+'</span><div class="seg w" role="group" aria-label="'+esc(c[1])+'">'+c[2].map((n,i)=>'<button type="button" data-s="'+c[0]+'" data-i="'+i+'">'+n+'</button>').join("")+'</div></div>':a==="d"?'<label data-z="'+c[0]+'"><span>'+c[1]+'</span><input type="date" data-k="'+c[0]+'" value="'+c[2]+'"></label>':'<label data-z="'+c[0]+'"><span>'+c[1]+' <b data-v="'+c[0]+'"></b></span><input type="range" data-k="'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+c[5]+'" aria-label="'+esc(c[1])+'"></label>'}).join("")+'</div>';
+ w.innerHTML=(o.pre?'<div class="seg iap">'+o.pre.map((p,i)=>'<button type="button" data-p="'+i+'">'+p[0]+'</button>').join("")+'</div>':"")+(o.oben?bed+pic:pic+bed)+'<div class="iao"></div>';
+ const upd=()=>{ctl.forEach(c=>{const a=iaArt(c);if(a==="s")$$('[data-s="'+c[0]+'"]',w).forEach(b=>{const on=+b.dataset.i===v[c[0]];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});else if(a==="r")$('[data-v="'+c[0]+'"]',w).textContent=nk(v[c[0]])+(c[6]||"")});const r=draw(v);$(".gsvg",w).innerHTML=iaSvg(r);$(".iao",w).innerHTML=r.out;$$("[data-z]",w).forEach(e=>e.classList.toggle("off",(r.aus||[]).includes(e.dataset.z)));
   $$("[data-p]",w).forEach(b=>b.classList.toggle("on",Object.entries(o.pre[b.dataset.p][1]).every(([k,x])=>v[k]===x)))};
- $$("[data-k]",w).forEach(e=>e.addEventListener("input",upd));$$("[data-p]",w).forEach(b=>b.onclick=()=>{for(const [k,x] of Object.entries(o.pre[b.dataset.p][1]))$('[data-k="'+k+'"]',w).value=x;upd()});upd()}}
+ $$("[data-k]",w).forEach(e=>e.addEventListener("input",()=>{v[e.dataset.k]=e.type==="date"?e.value:+e.value;upd()}));$$("[data-s]",w).forEach(b=>b.onclick=()=>{v[b.dataset.s]=+b.dataset.i;upd()});
+ $$("[data-p]",w).forEach(b=>b.onclick=()=>{for(const [k,x] of Object.entries(o.pre[b.dataset.p][1])){v[k]=x;const e=$('[data-k="'+k+'"]',w);if(e)e.value=x}upd()});upd()}}
 const iaT=(x,y,s,a)=>'<text x="'+(+x.toFixed(1))+'" y="'+(+y.toFixed(1))+'"'+(a?" "+a:"")+'>'+s+'</text>',iaR=(x,y,w,h,f,o)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="3" fill="'+f+'"'+(o!=null?' fill-opacity="'+o+'"':"")+'/>',iaL=(x1,y1,x2,y2,a)=>'<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" '+(a||'stroke="var(--line)"')+'/>';
 const iaE='text-anchor="end"',iaM='text-anchor="middle"',iaB='font-weight="700"',iaW='fill="#fff"',iaS='font-size="11" fill="var(--mut)"',iaDash='stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"',iaHalo='paint-order="stroke" stroke="var(--card)" stroke-width="4" stroke-linejoin="round"';
 const calc=L=>'<div class="calc">'+L.map(([n,f,r])=>'<div><span>'+n+'</span><span class="f">'+f+' <b>'+r+'</b></span></div>').join("")+'</div>';
 /* WACC als Fläche: Breite = Anteil, Höhe = Kosten, gestrichelt = gewichteter Durchschnitt */
 IA("nv-wacc",[["b","Beta",.5,2.5,.1,2],["e","Eigenkapital-Anteil",10,95,5,75," %"],["rf","risikoloser Zins",0,8,.1,4.9," %"],["mp","Marktrisikoprämie",2,8,.5,5," %"],["i","FK-Zins",1,10,.1,5.5," %"],["s","Steuersatz",0,30,1,15," %"]],v=>{
  const ek=v.rf+v.b*v.mp,fk=v.i*(1-v.s/100),a=v.e/100,w=ek*a+fk*(1-a),top=Math.max(ek,fk),ym=top<=9?10:top<=18?20:30,x0=30,W=256,y0=164,H=134,sy=p=>y0-p/ym*H,wa=W*a,B="var(--bwl)",O="var(--mkt)",yw=sy(w);
- let g=iaT(0,12,"kostet pro Jahr",iaS)+[0,.5,1].map(t=>iaL(x0,sy(ym*t),x0+W,sy(ym*t))+iaT(x0-5,sy(ym*t)+4,nk(ym*t,1)+(t===1?" %":""),iaE+" "+iaS)).join("");
+ let g=iaT(0,12,"kostet pro Jahr in %",iaS)+[0,.5,1].map(t=>iaL(x0,sy(ym*t),x0+W,sy(ym*t))+iaT(x0-5,sy(ym*t)+4,nk(ym*t,1),iaE+" "+iaS)).join("");
  g+=iaR(x0,sy(ek),wa-1,y0-sy(ek),B,.88)+iaR(x0+wa+1,sy(fk),W-wa-1,y0-sy(fk),O,.88);
  /* Beschriftung: im Balken unten, sonst darüber, sonst über der WACC-Linie, je nachdem wo Platz ist */
  const lab=(x,wd,p,n)=>{const h=y0-sy(p),cx=Math.max(x+23,x+wd/2),ok=y=>y-14>yw||y+19<yw,c=[h>=36&&wd>=50&&ok(y0-22)?[y0-22,1]:0,h>=70&&wd>=50&&ok(sy(p)+16)?[sy(p)+16,1]:0,ok(sy(p)-20)?[sy(p)-20,0]:0,[Math.min(yw,sy(p))-22,0]].find(Boolean),s=c[1]?iaW:iaHalo;return iaT(cx,c[0],n,iaM+" "+iaB+" "+s)+iaT(cx,c[0]+14,nk(p)+" %",iaM+" "+s)};
@@ -1011,7 +1020,7 @@ IA("nv-eva",[["g","Gewinn vor Zinsen (EBI)",0,150,1,110],["ic","investiertes Kap
  {pre:[["Nvidia",{g:110,ic:100,w:12.34}],["Solide Firma",{g:60,ic:400,w:8}],["Wertvernichter",{g:20,ic:400,w:8}]]});
 /* Leverage: EK-Rendite in Abhängigkeit der Gesamtkapitalrendite */
 IA("nv-lev",[["r","Gewinn vor Zinsen in % vom Kapital",0,12,.5,10," %"],["f","Fremdkapital-Anteil",0,80,5,75," %"],["i","FK-Zins",1,8,.5,4," %"]],v=>{
- const a=v.f/100,ro=r=>(r-a*v.i)/(1-a),x0=36,W=316,y0=4,H=166,sx=r=>x0+r/12*W,lo=-20,hi=40,sy=p=>y0+H-(p-lo)/(hi-lo)*H,cl=(f)=>{const P=[];for(let k=0;k<=120;k++){const r=k/10,p=f(r);if(p>=lo&&p<=hi)P.push(sx(r).toFixed(1)+","+sy(p).toFixed(1))}return P.join(" ")};
+ const a=v.f/100,ro=r=>(r-a*v.i)/(1-a),x0=36,W=316,y0=10,H=164,sx=r=>x0+r/12*W,lo=-20,hi=40,sy=p=>y0+H-(p-lo)/(hi-lo)*H,cl=(f)=>{const P=[];for(let k=0;k<=120;k++){const r=k/10,p=f(r);if(p>=lo&&p<=hi)P.push(sx(r).toFixed(1)+","+sy(p).toFixed(1))}return P.join(" ")};
  let g=[-20,0,20,40].map(p=>iaL(x0,sy(p),x0+W,sy(p),p?'stroke="var(--line)"':'stroke="var(--mut)"')+iaT(x0-5,sy(p)+4,nz(p)+(p===40?" %":""),iaE+" "+iaS)).join("")+[0,4,8,12].map(r=>iaT(sx(r),y0+H+15,r+(r===12?" %":""),(r===12?iaE:iaM)+" "+iaS)).join("");
  g+=iaT(x0+W/2,y0+H+31,"Gesamtkapitalrendite (Gewinn vor Zinsen / Kapital)",iaM+" "+iaS);
  const pl=(f,c,w)=>'<polyline points="'+cl(f)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -1020,7 +1029,42 @@ IA("nv-lev",[["r","Gewinn vor Zinsen in % vom Kapital",0,12,.5,10," %"],["f","Fr
  if(v.f>0)g+=iaL(sx(v.i),sy(v.i)+4,sx(v.i),y0+H,'stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"')+iaT(sx(v.i),y0+H-6,"Kipppunkt "+nk(v.i)+" %",(v.i<2?'text-anchor="start"':v.i>7.5?iaE:iaM)+' font-size="11" '+iaHalo);
  g+=dot(v.r,v.r,"var(--mut)")+dot(v.r,m,"var(--bwl)");
  const fk=200*a,ek=200-fk,z=fk*v.i/100,gw=200*v.r/100;
- return {h:206,svg:g,out:'<div class="iak"><span><i style="background:var(--mut)"></i>ohne Schulden: EK-Rendite <b>'+nk(v.r,1)+' %</b></span><span><i style="background:var(--bwl)"></i>mit Schulden: EK-Rendite <b>'+nk(m,1)+' %</b></span></div>'+calc([["Kapital 200","davon FK "+nk(fk)+" und EK","" +nk(ek)],["Zinsen",nk(fk)+" × "+nk(v.i)+" % =",nk(z,1)],["Gewinn",nk(gw,1)+" − "+nk(z,1)+" =",nk(gw-z,1)],["EK-Rendite",nk(gw-z,1)+" / "+nk(ek)+" × 100 =",nk(m,1)+" %"]])}});
+ return {h:210,svg:g,out:'<div class="iak"><span><i style="background:var(--mut)"></i>ohne Schulden: EK-Rendite <b>'+nk(v.r,1)+' %</b></span><span><i style="background:var(--bwl)"></i>mit Schulden: EK-Rendite <b>'+nk(m,1)+' %</b></span></div>'+calc([["Kapital 200","davon FK "+nk(fk)+" und EK","" +nk(ek)],["Zinsen",nk(fk)+" × "+nk(v.i)+" % =",nk(z,1)],["Gewinn",nk(gw,1)+" − "+nk(z,1)+" =",nk(gw-z,1)],["EK-Rendite",nk(gw-z,1)+" / "+nk(ek)+" × 100 =",nk(m,1)+" %"]])}});
+/* ---------- Legal ---------- */
+/* Ergebnis als Zeilen: [Name, kurzes Ergebnis, Farbe "ok"|"no"|"", Erklärung] */
+const iaFl=L=>'<div class="fl">'+L.map(([n,r,c,e])=>'<div><span>'+n+'</span><div><b'+(c?' class="'+c+'"':"")+'>'+r+'</b>'+(e?'<br>'+e:"")+'</div></div>').join("")+'</div>',iaSatz=s=>'<p class="iaq"><span>So schreibst du es:</span> «'+s+'»</p>';
+/* MEP-Fall 2: Einzelstück ist weg. Zeitstrahl mit dem Moment des Untergangs und dem Balken, wer das Risiko trägt (Art. 185 OR) */
+IA("leg-fall",[["g","Was wurde gekauft?",["Einzelstück","Gattungsware"],0],["t","Wann geht es verloren?",["vor dem Vertrag","nach dem Vertrag"],1],["s","Wer ist schuld?",["niemand","Verkäufer","seine Hilfsperson"],0]],v=>{
+ const xV=122,xU=286,x=v.t?204:62,L="var(--leg)",nichtig=!v.g&&!v.t,grenze=v.g?xU:xV;
+ let g=iaL(8,50,352,50,'stroke="currentColor" stroke-width="2" stroke-opacity=".5"')+[[xV,"Vertrag"],[xU,"Übergabe"]].map(([a,n])=>'<circle cx="'+a+'" cy="50" r="6" fill="currentColor"/>'+iaT(a,32,n,iaM+" "+iaB)).join("");
+ g+='<circle cx="'+x+'" cy="50" r="13" fill="var(--bad)"/><path d="M'+(x-5)+',45 l10,10 M'+(x+5)+',45 l-10,10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'+iaT(x,80,v.g?"Ware weg":"Sache weg",iaM);
+ g+=iaT(8,106,"Wer trägt das Risiko?",iaS)+iaR(8,112,grenze-9,28,"currentColor",.15)+iaT((8+grenze)/2,130.5,"Verkäufer",iaM)+iaR(grenze+1,112,351-grenze,28,nichtig?"currentColor":L,nichtig?.07:1)+(nichtig?iaT((grenze+352)/2,130.5,"kein gültiger Vertrag",iaM):iaT((grenze+352)/2,130.5,"Käufer",iaM+" "+iaB+" "+iaW));
+ const wer=v.s===2?"Er haftet für die Hilfsperson wie für sich selbst (Art. 101 OR).":"",O=v.g?
+  [[["Vertrag","gültig","ok",""],["Lieferung","Verkäufer muss andere Ware liefern","ok","Gleiche Ware gibt es noch. Das Risiko trägt der Verkäufer, bis er die Ware für den Käufer aussondert oder verschickt (Art. 185 Abs. 2 OR)."],["Kaufpreis","geschuldet, sobald geliefert wird","","Ware gegen Geld (Art. 184 OR)."],["Schadenersatz","nur, wenn er zu spät liefert","","Dann gelten die Regeln zum Verzug (Art. 102 ff. OR)."]],"Es handelt sich um eine Gattungsschuld. Der Verkäufer kann andere Ware gleicher Art beschaffen, die Leistung ist nicht unmöglich."]:
+  !v.t?[[["Vertrag","nichtig","no","Niemand kann diese Sache noch liefern (Art. 20 Abs. 1 OR)."],["Lieferung","keine","",""],["Kaufpreis","nicht geschuldet","","Schon Bezahltes gibt es zurück."],["Schadenersatz",v.s?"kein entgangener Gewinn":"keiner",v.s?"":"no",v.s?"Musste der Verkäufer davon wissen, zahlt er höchstens unnütze Ausgaben (culpa in contrahendo).":""]],"Das Einzelstück war schon vor dem Vertrag weg. Die Leistung war von Anfang an objektiv unmöglich, der Vertrag ist nichtig (Art. 20 Abs. 1 OR)."]:
+  !v.s?[[["Vertrag","gültig","ok","Er wurde geschlossen, als es die Sache noch gab."],["Lieferung","Verkäufer ist frei","","Unmöglich ohne sein Verschulden (Art. 119 Abs. 1 OR)."],["Kaufpreis","Käufer muss zahlen","no","Beim Einzelstück trägt er das Risiko ab dem Vertrag (Art. 185 Abs. 1 und Art. 119 Abs. 3 OR)."],["Schadenersatz","keiner","no","Niemand ist schuld."]],"Der Verkäufer ist ohne Verschulden frei geworden (Art. 119 Abs. 1 OR). Beim Spezieskauf geht die Gefahr mit dem Vertrag auf den Käufer über (Art. 185 Abs. 1 OR). Er muss den Kaufpreis bezahlen."]:
+  [[["Vertrag","gültig","ok",""],["Lieferung","unmöglich, dafür Schadenersatz","",""],["Kaufpreis","geschuldet, wird aber verrechnet","","Verkaufspreis minus Kaufpreis ergibt den Gewinn, der dem Käufer entgeht."],["Schadenersatz","ja, entgangener Gewinn","ok",(wer?wer+" ":"")+"Der Käufer wird so gestellt, wie wenn richtig geliefert worden wäre (Art. 97 OR)."]],"Die Leistung ist nach dem Vertrag unmöglich geworden. "+(wer?"Der Verkäufer haftet für seine Hilfsperson wie für sich selbst (Art. 101 OR). Er":"Der Verkäufer ist daran schuld. Er")+" schuldet Schadenersatz (Art. 97 Abs. 1 OR)."];
+ return {h:146,svg:g,out:iaFl(O[0])+iaSatz(O[1])}},
+ {oben:1,pre:[["BMW FS25",{g:0,t:0,s:0}],["Buch HS25",{g:0,t:1,s:0}],["Trikot FS26",{g:0,t:1,s:2}]]});
+/* Verjährung: gleiches Datum nach 5 oder 10 Jahren (Art. 77, 132 OR), Teilzahlung beginnt neu (Art. 135, 137 OR) */
+const iaD=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m&&+m[1]>1900?new Date(+m[1],+m[2]-1,+m[3],12):null},iaDs=d=>d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear(),iaPlus=(d,j)=>{const e=new Date(d.getFullYear()+j,d.getMonth(),d.getDate(),12);if(e.getDate()!==d.getDate())e.setDate(0);return e},iaTag=d=>["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"][d.getDay()];
+IA("leg-verj",[["f","Worum geht es?",["Laden, Handwerk, Anwalt, Lohn","alles andere"],0],["u","Gab es eine Teilzahlung?",["nein","ja"],0],["d","fällig am","2025-12-24"],["z","Teilzahlung am","2027-06-15"]],v=>{
+ const j=v.f?10:5,d=iaD(v.d),z=iaD(v.z),aus=v.u?[]:["z"];if(!d||(v.u&&!z))return {h:0,svg:"",aus,out:'<p class="mut">Bitte ein Datum eingeben.</p>'};
+ const e1=iaPlus(d,j),frueh=v.u&&z<d,zuspaet=v.u&&z>e1,neu=v.u&&!frueh&&!zuspaet,e=neu?iaPlus(z,j):e1,n=new Date(e);n.setDate(n.getDate()+1);
+ const x0=26,x1=300,t0=d.getTime(),t1=Math.max(e.getTime(),zuspaet?z.getTime():0),X=q=>x0+(q.getTime()-t0)/(t1-t0)*(x1-x0),L="var(--leg)",xz=v.u&&!frueh?X(z):0,xe=X(e);
+ let g=neu?iaR(x0,48,xz-x0,16,"currentColor",.16)+iaR(xz,48,xe-xz,16,L,1):iaR(x0,48,xe-x0,16,L,1);
+ g+=iaR(xe,48,352-xe,16,"var(--bad)",.25)+iaL(x0,40,x0,72,'stroke="currentColor" stroke-width="2"')+iaL(xe,40,xe,72,'stroke="currentColor" stroke-width="2"');
+ g+=iaT(8,18,"fällig",'')+iaT(8,34,iaDs(d),iaB)+iaT(Math.min(352,xe+34),18,"letzter Tag",iaE)+iaT(Math.min(352,xe+34),34,iaDs(e),iaE+" "+iaB);
+ if(neu)g+='<circle cx="'+xz.toFixed(1)+'" cy="56" r="7" fill="var(--card)" stroke="currentColor" stroke-width="2.4"/>'+iaT(Math.max(78,Math.min(276,xz)),88,"Teilzahlung "+iaDs(z),iaM)+iaT(Math.max(78,Math.min(276,xz)),104,"Frist beginnt von vorne",iaM+" "+iaS);
+ else if(zuspaet)g+='<circle cx="'+xz.toFixed(1)+'" cy="56" r="7" fill="var(--card)" stroke="var(--bad)" stroke-width="2.4"/>'+iaT(Math.max(78,Math.min(276,xz)),88,"Teilzahlung "+iaDs(z),iaM);
+ else g+=iaT((x0+xe)/2,88,j+" Jahre",iaM);
+ const R=[["1 Frist",j+" Jahre","",v.f?"Grundregel (Art. 127 OR), zum Beispiel Darlehen.":"Sonderregel (Art. 128 OR), auch Miete, Zinsen und Arzt."],["2 Beginn",iaDs(d),"","Tag der Fälligkeit (Art. 130 OR). Er zählt nicht mit (Art. 132 OR)."]];
+ if(neu)R.push(["3 Unterbruch",iaDs(z),"","Die Teilzahlung anerkennt die Schuld (Art. 135 Ziff. 1 OR). Die "+j+" Jahre beginnen neu (Art. 137 OR)."]);
+ if(frueh)R.push(["3 Unterbruch","keiner","","Diese Zahlung war vor der Fälligkeit, die Frist lief noch gar nicht."]);
+ R.push([(neu||frueh?"4":"3")+" Letzter Tag",iaDs(e),"ok",(e.getDate()===(neu?z:d).getDate()?"Gleiches Datum, "+j+" Jahre später":"Diesen Tag gibt es "+j+" Jahre später nicht, darum der letzte Tag des Monats")+" (Art. 77 OR). Verjährt ab "+iaDs(n)+"."]);
+ if(zuspaet)R.push(["4 Teilzahlung","zu spät","no","Die Forderung war schon verjährt. Zurückfordern kann der Schuldner das Bezahlte aber nicht (Art. 63 Abs. 2 OR)."]);
+ return {h:neu?110:zuspaet?94:94,svg:g,aus,out:iaFl(R)+(e.getDay()%6===0?'<p class="xs mut">Der letzte Tag ist ein '+iaTag(e)+'. Genau genommen endet die Frist dann erst am nächsten Werktag (Art. 78 OR). Die Lösung der MEP FS25 rechnet ohne diese Feinheit.</p>':"")}},
+ {oben:1,pre:[["Buch HS25",{f:0,u:0,d:"2025-12-24"}],["Anwalt FS25",{f:0,u:0,d:"2025-04-07"}],["+ Teilzahlung",{f:0,u:1,d:"2025-04-07",z:"2025-05-15"}]]});
 
 /* ---------- Druckunterlagen (gedruckte Zusammenfassungen + Probe-MEPs abhaken, Stand 17.12.) ----------
    Wird von build.js vor «Medien» in app.js eingesetzt (läuft in derselben Closure).
@@ -2137,6 +2181,59 @@ RT("mwaag","mat-7",5,"Waagrechte Tangenten","Wo ist die Steigung 0?",()=>{
  return {p:{u,v,b,c},q:"An welchen Stellen hat f(x) = "+mFr(1,3)+"x³ "+(b?mS(b).replace(/ 1$/," ")+"x² ":"")+(c?(Math.abs(c)===1?(c<0?"− ":"+ "):mS(c))+"x":"")+" eine waagrechte Tangente?",kv:[],f:[{l:"kleinere Stelle",a:u,neg:1},{l:"grössere Stelle",a:v,neg:1},{l:"f an der kleineren Stelle",a:f(u),neg:1,fr:1,d:2}],
   h:"Waagrecht heisst Steigung 0. Also ableiten, f′(x) = 0 setzen und die quadratische Gleichung lösen.",st:[["Ableiten","f′(x) = "+mPoly([1,2*b,c])],["Null setzen, Mitternachtsformel","x = <b>"+nk(u)+"</b> und x = <b>"+nk(v)+"</b>"],["In f einsetzen","f("+nk(u)+") = <b>"+nk(f(u))+"</b>"]]}},{mep:"MEP 2023"});
 
+/* ---------- Ergänzungen 26.12.: Stoff aus alten MEPs, der vorher fehlte ---------- */
+const mSg=(o,u)=>'<span class="sg"><span>'+o+'</span><b>Σ</b><span>'+u+'</span></span>',mSet=L=>L.length?"{"+L.map(x=>nk(x)).join(", ")+"}":"∅";
+RT("mmenge","mat-1",0,"Menge mit zwei Bedingungen","∧ heisst und, ∨ heisst oder",()=>{
+ const n=rP([5,7,8,10,12,14,17,20,24]),str=rI(0,1),a=rP([2,3,4]),b=rP([-9,-7,-5,-3,-1,1,3,5,7]),gr=rI(0,1),und=rP([1,1,0]),C=[];for(let k=-6;k<=6;k++)C.push(k);
+ const p1=x=>str?x*x<n:x*x<=n,p2=x=>gr?a*x>b:a*x<=b,ok=C.filter(x=>und?p1(x)&&p2(x):p1(x)||p2(x)),w=Math.floor(Math.sqrt(n)),A=C.filter(p1),B=C.filter(p2);
+ return {p:{n,str,a,b,gr,und,ok},q:"Welche dieser Zahlen gehören zu M = {x ∈ ℤ | (x² "+(str?"<":"≤")+" "+n+") "+(und?"∧":"∨")+" ("+a+"x "+(gr?">":"≤")+" "+nk(b)+")}? Tippe alle an.",kv:[],f:[{k:"set",l:"M =",all:C,ok}],
+  h:"Jede Bedingung einzeln lösen. Bei ∧ müssen beide stimmen, bei ∨ genügt eine.",
+  st:[["x² "+(str?"<":"≤")+" "+n+": Welche Zahlen geben mal sich selbst "+(str?"weniger als ":"höchstens ")+n+"?",w+" · "+w+" = "+w*w+" passt, "+(w+1)+" · "+(w+1)+" = "+(w+1)*(w+1)+" ist zu gross<br><b>"+nk(-w)+" bis "+w+"</b>"],[a+"x "+(gr?">":"≤")+" "+nk(b)+": durch "+a+" teilen","x "+(gr?">":"≤")+" "+nk(b/a,2)+"<br>von den gezeigten Zahlen: <b>"+mSet(B)+"</b>"],[und?"∧ (und): Zahlen, die in beiden vorkommen":"∨ (oder): alle Zahlen, die mindestens einmal vorkommen","<b>"+mSet(ok)+"</b>"]]}},{mep:"MEP 2022, 2023"});
+
+RT("mlimf","mat-2",3,"Grenzwerte mit Falle","n → 0, Minus, Wurzel, Hochzahl",()=>{
+ const v=rI(0,5),a=rI(2,6),b=rI(1,9),c=rI(1,9),d=rP([2,3,5,7]),e=rI(1,9);let q,W,o,st,to="∞",h;
+ const Z=(p,q)=>mQ(p,q),O=(r,...x)=>[r].concat(x.filter((y,i)=>y!==r&&x.indexOf(y)===i)).slice(0,4);
+ if(v===0){const s=rP([1,-1]),f=rP([1,2,4,5]);W=s*c/f;to="0";q=mFr(mPoly([a,b,s*c],"n"),mPoly([d,0,e,f],"n"));o=O(Z(s*c,f),"0","∞",Z(a,d),Z(b,e),"1");h="Achtung: n geht gegen 0, nicht gegen ∞.";st=[["n geht gegen 0: einfach n = 0 einsetzen","Zähler "+nk(s*c)+", Nenner "+f],["Bruch","<b>"+Z(s*c,f)+"</b>"],["Die Regel mit der höchsten Potenz gilt nur für n → ∞","Hier brauchst du sie nicht."]];return {p:{v,a,b,c,d,e,s,f,W},q:"Bestimme lim<sub>n→0</sub> "+q+".",kv:[],f:[{k:"opt",l:"Grenzwert",o}],h,st}}
+ if(v===1){const u=rI(0,1);W=u?-Infinity:1/d;q=mFr(u?"(−n)³ + "+b+"n":"(−n)² + "+b+"n",mPoly([d,0,e],"n"));o=u?O("−∞","∞","0","−"+mFr(1,d)):O(Z(1,d),"−"+mFr(1,d),"−∞","0");h="(−n)² = n², aber (−n)³ = −n³.";st=[["Klammer auflösen",u?"(−n)³ = (−n) · (−n) · (−n) = −n³":"(−n)² = (−n) · (−n) = n²"],["Höchste Potenz vergleichen",u?"oben −n³, unten "+d+"n²: oben höher":"oben n², unten "+d+"n²: gleich hoch"],[u?"Es gibt keinen endlichen Wert, das Vorzeichen kommt von −n³":"Zahlen vor n² teilen","<b>"+(u?"−∞":Z(1,d))+"</b>"]];return {p:{v,u,a,b,d,e,W},q:"Bestimme lim<sub>n→∞</sub> "+q+".",kv:[],f:[{k:"opt",l:"Grenzwert",o}],h,st}}
+ if(v===2){W=a;q="√("+mFr(a*a+"n² + "+b,"n² + "+c+"n")+")";o=O(""+a,""+a*a,"∞","1","0");h="Zuerst den Grenzwert innen ausrechnen, dann die Wurzel ziehen.";st=[["Innen: gleich hohe Potenz, also Zahlen vor n² teilen",a*a+" / 1 = "+a*a],["Aussen: Wurzel ziehen","√"+a*a+" = <b>"+a+"</b>"]]}
+ else if(v===3){W=1;const B=rP([5,7,12,25,100]);q=mUp(B,b+"/(n² + "+c+")");o=O("1",""+B,"0","∞");h="Zuerst die Hochzahl anschauen: Wohin geht sie?";st=[["Die Hochzahl: oben eine feste Zahl, unten wird es riesig",b+" / (n² + "+c+") → 0"],["Jede positive Zahl hoch 0 ist 1",mUp(B,0)+" = <b>1</b>"]];return {p:{v,B,b,c,W},q:"Bestimme lim<sub>n→∞</sub> "+q+".",kv:[],f:[{k:"opt",l:"Grenzwert",o}],h,st}}
+ else if(v===4){const B=rP([2,3,5]),k=rP([2,3,4,5]),u=rI(0,1);W=u?0:Infinity;q=u?mFr(mUp("n",k),mUp(B,"n")):mFr(mUp(B,"n"),mUp("n",k));o=u?O("0","∞",Z(k,B),"1"):O("∞","0",Z(B,k),"1");h="Steht n in der Hochzahl, wächst der Ausdruck am Ende schneller als jede Potenz von n.";st=[["Wer wächst schneller?",mUp(B,"n")+" gewinnt am Ende gegen "+mUp("n",k)],["Der schnellere steht "+(u?"unten":"oben"),"<b>"+(u?"0":"∞")+"</b>"]];return {p:{v,B,k,u,W},q:"Bestimme lim<sub>n→∞</sub> "+q+".",kv:[],f:[{k:"opt",l:"Grenzwert",o}],h,st}}
+ else{const [x,y]=rP([[6,3],[8,4],[9,3],[10,5],[2,4],[3,9],[2,6],[4,2]]),g=x>y;W=g?Infinity:0;q=mFr(mUp(x,"n")+" + "+b,mUp(y,"n"));o=g?O("∞","0",Z(x,y),"1"):O("0","∞",Z(x,y),"1");h="Teile Zähler und Nenner durch "+mUp(y,"n")+".";st=[["Durch "+mUp(y,"n")+" teilen",mUp("("+mFr(x,y)+")","n")+" + "+mFr(b,mUp(y,"n"))],[g?"Die Zahl in der Klammer ist grösser als 1, also wächst sie immer weiter":"Die Zahl in der Klammer ist kleiner als 1, also wird sie immer kleiner","<b>"+(g?"∞":"0")+"</b>"]];return {p:{v,x,y,b,W},q:"Bestimme lim<sub>n→∞</sub> "+q+".",kv:[],f:[{k:"opt",l:"Grenzwert",o}],h,st}}
+ return {p:{v,a,b,c,W},q:"Bestimme lim<sub>n→∞</sub> "+q+".",kv:[],f:[{k:"opt",l:"Grenzwert",o}],h,st}},{mep:"jede MEP"});
+
+RT("mdsum","mat-2",4,"Doppelsumme","Zuerst die innere Summe, dann die äussere",()=>{
+ const v=rI(0,3),i0=v===3?rI(1,2):rI(1,3),k0=rI(1,4),c=rI(1,3),T=[(i,k)=>i*k,(i,k)=>i+k,(i,k)=>k-i,(i,k)=>k**i][v],N=["i · k","(i + k)","(k − i)",mUp("k","i")][v],K=[k0,k0+1,k0+2],In=i=>K.reduce((s,k)=>s+T(i,k),0),A=In(i0),B=In(i0+1);
+ const zl=i=>K.map(k=>v===0?i+" · "+k:v===1?"("+i+" + "+k+")":v===2?"("+k+" − "+i+")":mUp(k,i)).join(" + "),zw=i=>K.map(k=>T(i,k)<0?"("+nk(T(i,k))+")":nk(T(i,k))).join(" + ");
+ return {p:{v,i0,k0,A,B},q:"Berechne "+mSg(i0+1,"i="+i0)+" "+mSg(k0+2,"k="+k0)+" "+N+".",kv:[],f:[{l:"innere Summe für i = "+i0,a:A,neg:1},{l:"innere Summe für i = "+(i0+1),a:B,neg:1},{l:"Doppelsumme",a:A+B,neg:1}],
+  h:"i festhalten und k durchlaufen lassen. Das gibt eine Zeile. Danach die Zeilen addieren.",st:[["i = "+i0+", k läuft von "+k0+" bis "+(k0+2),zl(i0)+"<br>= "+zw(i0)+" = <b>"+nk(A)+"</b>"],["i = "+(i0+1),zl(i0+1)+"<br>= "+zw(i0+1)+" = <b>"+nk(B)+"</b>"],["Beide Zeilen addieren",nk(A)+" "+mS(B)+" = <b>"+nk(A+B)+"</b>"]]}},{mep:"MEP 2024"});
+
+RT("mgls","mat-2",4,"Gleichung mit Σ","Ausschreiben, dann nach x auflösen",()=>{
+ const n=rI(3,5),h2=rI(0,1),x=rP([-4,-3,-2,2,3,4,5,6,7]),c=rP([-5,-3,-2,2,3,4,5,6]),K=[...Array(n)].map((_,i)=>i+1),F=K.map(k=>h2?k*k:k),S=F.reduce((a,b)=>a+b,0),W=x*S+n*c;
+ return {p:{n,h2,x,c,S,W},q:"Bestimme x aus der Gleichung "+mSg(n,"k=1")+" (x · "+(h2?"k²":"k")+" "+mS(c)+") = "+nk(W)+".",kv:[],f:[{l:"Zahl vor x nach dem Ausschreiben",a:S,tr:[[n,"Du musst die Werte von "+(h2?"k²":"k")+" zusammenzählen: "+F.join(" + ")+"."]].filter(t=>t[0]!==S)},{l:"x",a:x,neg:1,fr:1,d:2,tr:[[(W-c)/S,"Die "+nk(c)+" wird "+n+"-mal addiert, nicht nur einmal."]]}],
+  h:"Setze k = 1, 2, …, "+n+" ein und fasse zusammen: Wie viele x sind es, und welche Zahl kommt dazu?",st:[["Alle x zusammenzählen",F.join(" + ")+" = <b>"+S+"</b>"],["Die Konstante kommt "+n+"-mal vor",n+" · "+mP(c)+" = "+nk(n*c)],["Gleichung",S+"x "+mS(n*c)+" = "+nk(W)],["Auflösen","x = ("+nk(W)+" "+mS(-n*c)+") / "+S+" = <b>"+nk(x)+"</b>"]]}},{mep:"MEP 2021, 2022"});
+
+RT("mtele","mat-2",5,"Teleskopsumme","Fast alles hebt sich weg",()=>{
+ const n=rP([9,19,24,39,49,99]),m=rP([1,1,1,2,3,5]),c=rP([1,1,1,2,3,4,6]),um=rI(0,1),A=c/m,B=c/(n+1),W=um?B-A:A-B,X=mFr(c,"k"),Y=mFr(c,"k + 1"),qA=mQ(c,m),qB=mQ(c,n+1),qW=mQ((um?-1:1)*c*(n+1-m),m*(n+1));
+ return {p:{n,m,c,um,A,B,W},q:"Berechne "+mSg(n,"k="+m)+" ("+(um?Y+" − "+X:X+" − "+Y)+"). Brüche sind erlaubt, zum Beispiel 3/4.",kv:[],
+  f:[{l:"Stück mit k = "+m+", das stehen bleibt (ohne Vorzeichen)",a:A,fr:1,d:4,tr:[[c/(m+1),"Dieses Stück hebt sich mit dem nächsten Glied weg. Es bleibt das Stück mit k, nicht das mit k + 1."]]},{l:"Stück mit k = "+n+", das stehen bleibt (ohne Vorzeichen)",a:B,fr:1,d:4,tr:[[c/n,"Am Schluss bleibt das Stück mit k + 1 stehen: "+n+" + 1 = "+(n+1)+"."]]},{l:"Wert der Summe",a:W,neg:1,fr:1,d:4,tr:[[-W,"Vorzeichen: Das Stück mit k + 1 steht "+(um?"vorne und ist positiv, das andere wird abgezogen.":"hinten und wird abgezogen.")]]}],
+  h:"Schreib die ersten zwei Klammern und die letzte hin. Streiche, was einmal mit + und einmal mit − vorkommt.",
+  st:[["Erstes Glied, k = "+m,um?mFr(c,m+1)+" − "+qA:qA+" − "+mFr(c,m+1)],["Letztes Glied, k = "+n,um?qB+" − "+mFr(c,n):mFr(c,n)+" − "+qB],["Alles dazwischen hebt sich weg. Es bleiben","<b>"+qA+"</b> und <b>"+qB+"</b>"],["Zusammensetzen",(um?qB+" − "+qA:qA+" − "+qB)+" = <b>"+qW+"</b> ≈ "+nk(W,4)]]}},{mep:"MEP 2021, Probe HS26"});
+
+RT("mraten","mat-3",6,"Wie viele Raten?","n steht in der Hochzahl: Logarithmus",()=>{
+ for(;;){const v=rI(0,1),i=rP([1,1.2,1.5,2,2.5,3]),q=1+i/100,r=rP([2000,2500,3000,4500,6000,8000,12000]),K=v?r*rP([8,10,12,14,16,18]):rP([20000,30000,40000,50000,80000,100000]),z=v?1-K*(q-1)/r:1+K*(q-1)/r;if(z<=.2)continue;
+  const n=Math.abs(Math.log(z)/Math.log(q)),g=v?Math.floor(n):Math.ceil(n),re=n-Math.floor(n);if(n<4||n>40||re<.08||re>.92)continue;
+  return {p:{v,i,r,K,n,g},q:v?"Auf einem Konto liegen "+nz(K)+". Am Ende jedes Jahres werden "+nz(r)+" bezogen. Wie oft geht das ganz?":"Du zahlst am Ende jedes Jahres "+nz(r)+" ein. Nach wie vielen Einzahlungen hast du zum ersten Mal mehr als "+nz(K)+"?",kv:[["Zins",nk(i)+" %"]],
+   f:[{l:"n (auf zwei Stellen)",a:n,d:2,tr:[[K/r,"Das ist die Rechnung ohne Zins."]]},{l:v?"volle Bezüge":"Anzahl Einzahlungen",a:g,tr:[[v?g+1:g-1,v?"Für die letzte volle Rate reicht das Geld nicht mehr: abrunden.":"Mit "+(g-1)+" Einzahlungen bist du noch unter dem Ziel: aufrunden."]]}],
+   h:(v?mUp("q","−n")+" = 1 − Kapital · i / Rate, dann n = −ln(…) / ln(q). Am Schluss abrunden.":mUp("q","n")+" = 1 + Ziel · i / Rate, dann n = ln(…) / ln(q). Am Schluss aufrunden."),
+   st:[["Rentenformel aufschreiben",v?nz(r)+" · "+mFr("1 − "+mUp(nk(q,4),"−n"),nk(q-1,4))+" = "+nz(K):nz(r)+" · "+mFr(mUp(nk(q,4),"n")+" − 1",nk(q-1,4))+" = "+nz(K)],["Nach der Potenz auflösen",(v?mUp(nk(q,4),"−n")+" = 1 − ":mUp(nk(q,4),"n")+" = 1 + ")+mFr(nz(K)+" · "+nk(q-1,4),nz(r))+" = "+nk(z,4)],["Logarithmus auf beiden Seiten","n = "+(v?"−":"")+"ln("+nk(z,4)+") / ln("+nk(q,4)+") = <b>"+nk(n,2)+"</b>"],[v?"Abrunden: Der letzte Bezug wäre kleiner":"Aufrunden: Vorher ist das Ziel noch nicht erreicht","<b>"+g+"</b>"]]}}},{mep:"MEP 2021, 2024"});
+
+RT("mpot","mat-4",5,"Potenzen und Wurzeln","Hochzahlen zusammenfassen",()=>{
+ const b=rI(2,5),w=b>3?2:rI(2,3),m=rP([1,2,3,-1,-2]),B=b**w,W=b**m,a=rI(2,7),c=rI(2,6),d=rI(2,3),x=rI(2,4),E=a+c-d*x,wz=w===2?"√":"∛",hz=(m<0?"−":"")+Math.abs(m)+"/"+w;
+ return {p:{b,w,m,B,W,a,c,d,x,E},q:"(1) Fasse zusammen: "+mFr(mUp("x",a)+" · "+mUp("x",c),mUp("("+mUp("x",d)+")",x))+" = "+mUp("x","?")+"<br>(2) Berechne ohne Taschenrechner: "+mUp(B,hz)+(m%w===0?" (kürze zuerst)":""),kv:[],
+  f:[{l:"(1) Hochzahl",a:E,neg:1,tr:[[a*c-d*x,"Beim Multiplizieren werden die Hochzahlen addiert, nicht multipliziert."],[a+c-d-x,"Potenz einer Potenz: "+d+" · "+x+" rechnen, nicht "+d+" + "+x+"."]].filter(t=>t[0]!==E)},{l:"(2) Wert",a:W,fr:1,d:3,tr:[[B*m/w,"Hoch "+hz+" heisst nicht mal "+hz+"."],[1/W,"Vorzeichen der Hochzahl: Minus heisst 1 durch die Potenz, Plus nicht."]].filter(t=>t[0]>0&&Math.abs(t[0]-W)>1e-6)}],
+  h:"Mal: Hochzahlen addieren. Durch: abziehen. Potenz einer Potenz: multiplizieren. Bei einem Bruch oben: Der Nenner ist die Wurzel, der Zähler die Potenz.",
+  st:[["Oben addieren",mUp("x",a)+" · "+mUp("x",c)+" = "+mUp("x",a+c)],["Unten multiplizieren",mUp("("+mUp("x",d)+")",x)+" = "+mUp("x",d*x)],["Durch: abziehen",a+c+" − "+d*x+" = <b>"+nk(E)+"</b>"],["(2) Zuerst die Wurzel",wz+B+" = "+b],[m<0?"Dann die Potenz. Minus heisst: 1 durch":"Dann die Potenz",mUp(b,nk(m))+" = <b>"+(m<0?mFr(1,b**-m):W)+"</b>"]]}},{mep:"MEP 2021"});
+
 /* ---------- Rechentrainer (26.12.) ----------
    Aufgabentypen: rechnen-typen.js. Hier stehen Eingabe, Kontrolle, Lösungsweg, Übersicht und Taschenrechner.
    Stand pro Typ: ST.rt[id] = {n gerechnet, r ohne Lösungsweg geschafft, l fehlerfreie Aufgaben hintereinander (3 = sitzt), at}
@@ -2261,11 +2358,13 @@ function mpBind(root,X){$$(".mpq",root).forEach(d=>d.addEventListener("toggle",(
   b.innerHTML='<div class="q">'+q.q+'</div>'+(q.t==="sc"||q.t==="mc"?'<ul class="mpa">'+shuf(q.o.slice()).map(o=>'<li>'+o+'</li>').join("")+'</ul>':q.t==="kp"?'<ul class="mpa">'+q.st.map(x=>'<li>'+x[0]+'</li>').join("")+'</ul>':"")+'<button class="btn soft">Lösung anzeigen</button>';runFigs(b);
   $("button.soft",b).onclick=e=>{e.target.outerHTML='<div class="expl txt">'+mpSol(q)+'<p class="xs mut">'+esc(q.ref||q.src||"")+'</p></div>';runFigs($(".expl",b))}}));
  $$("[data-go]",root).forEach(a=>a.onclick=e=>{e.preventDefault();const h=a.dataset.go,f=()=>{const o=OVS[OVS.length-1];o?o.close(f):go(h)};f()})}
+/* Passende Aufgabentypen im Rechentrainer (gleicher Abschnitt) */
+const mpCalc=(s,t)=>{const L=RTT.filter(x=>t.l.some(([c,i])=>x.ch===c&&x.si===i));return L.length?'<div class="mpz"><span class="xs mut">Mit immer neuen Zahlen:</span>'+L.map(x=>'<button class="mini" data-go="#/rechnen/'+s+'/'+x.id+'">🧮 '+esc(x.t)+'</button>').join("")+'</div>':""};
 function mpTopic(s,t,one){const f=mpF(s),ids=mpQ(t),ok=ids.filter(mpOk).length,yr=f.cols.map(j=>'<span class="'+(mpIn(t,j)?"on":"")+'">'+j+'</span>').concat(f.extra.filter(j=>t.y[j]).map(j=>'<span class="on">'+j+'</span>')).join("");
  return '<section class="mpt">'+(one?"":'<h3>'+esc(t.h)+'</h3>')+'<div class="mpy" role="group" aria-label="Kam vor: '+esc(f.cols.concat(f.extra).filter(j=>mpIn(t,j)).join(", "))+'">'+yr+'</div>'
   +(t.w?'<p><b>Gefragt wird:</b> '+esc(t.w)+'</p>':"")+(t.r?'<p><b>So löst du es:</b> '+esc(t.r)+'</p>':"")
   +(t.x||[]).map(x=>'<p class="sm mut">'+x[0]+': '+esc(x[2])+' Den genauen Wortlaut kenne ich nicht.</p>').join("")
-  +(ids.length?'<div class="row mpg"><button class="btn" style="background:var(--'+s+')" data-go="'+qh({mode:"mep",s,k:t.k})+'">'+(ids.length>1?"Diese "+ids.length+" Aufgaben üben":"Diese Aufgabe üben")+'</button><span class="xs mut">'+(ok?ok+" von "+ids.length+" sitzen":"noch nicht geübt")+'</span></div>'+mpTasks(s,t):"")+'</section>'}
+  +(ids.length?'<div class="row mpg"><button class="btn" style="background:var(--'+s+')" data-go="'+qh({mode:"mep",s,k:t.k})+'">'+(ids.length>1?"Diese "+ids.length+" Aufgaben üben":"Diese Aufgabe üben")+'</button><span class="xs mut">'+(ok?ok+" von "+ids.length+" sitzen":"noch nicht geübt")+'</span></div>':"")+mpCalc(s,t)+(ids.length?mpTasks(s,t):"")+'</section>'}
 /* Blatt zu einem Abschnitt ("mat-2/3") oder zu einem Thema ("mat:gw") */
 function mpOpen(key){const a=key.split(":"),two=a.length===2,ch=two?null:key.split("/")[0],i=two?0:+key.split("/")[1],s=two?a[0]:(chap(ch)||{}).s,f=mpF(s);if(!f)return;
  const L=two?[mpT(s,a[1])].filter(Boolean):mpAt(ch,i),b=two?"":f.base[key],t0=L[0],ti=two?t0&&t0.h:chap(ch).sec[i].h,loc=two&&t0?t0.l.filter(([c,k])=>chap(c)?.sec?.[k]):[];
