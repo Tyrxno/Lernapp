@@ -275,7 +275,7 @@ html.nogl .gl{text-decoration:none;cursor:inherit}
 .ytim{position:relative;display:block;width:132px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--c,var(--acc)) 22%,var(--soft))}.ytim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ytim i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(0,0,0,.66);color:#fff;font-style:normal;font-size:.86rem;line-height:34px;text-align:center;padding-left:2px}.seen .ytim i{background:var(--ok);padding:0;font-weight:800}
 .ytim em{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.82);color:#fff;font-style:normal;font-size:.74rem;font-weight:650;line-height:1;padding:3px 5px;border-radius:4px}
-.ytt{display:block;min-width:0}.ytt>*{display:block}.ytt>b{line-height:1.3}.ytw{font-size:.9rem;line-height:1.42;margin-top:4px}.ytbox{padding-bottom:6px}.ytbox h3{margin:0}.ytbox details.fold{border-top:1px solid var(--line);padding:9px 0}.ytbox details.fold>summary{margin:0}
+.ytt{display:block;min-width:0}.ytt>*{display:block}.ytt>b{line-height:1.3;hyphens:auto;-webkit-hyphens:auto}.ytw{font-size:.9rem;line-height:1.42;margin-top:4px}.ytbox{padding-bottom:6px}.ytbox h3{margin:0}.ytbox details.fold{border-top:1px solid var(--line);padding:9px 0}.ytbox details.fold>summary{margin:0}
 .ytcs{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}.ytc{display:inline-flex;align-items:center;gap:7px;max-width:100%;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:6px 12px 6px 7px;font-size:.88rem;font-weight:600;min-height:36px;text-align:left;line-height:1.25}
 .ytc i{flex:none;width:23px;height:23px;border-radius:50%;background:var(--c,var(--acc));color:#fff;font-style:normal;font-size:.64rem;line-height:23px;text-align:center;padding-left:1px}.ytc.seen i{background:var(--ok);padding:0;font-size:.78rem}.ytc em{font-style:normal;font-weight:500;color:var(--mut);flex:none}
 .ytov{z-index:330}.yts{padding-top:14px}.ytp{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;color:#fff}.ytp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -449,7 +449,7 @@ figure.sfig figcaption{font-size:.82rem}figure.sfig>.figz{margin:6px 8px 0 auto}
 .sdseg button{padding:7px 4px;font-size:.8rem}.focus{padding-left:16px;padding-right:16px}.focus .txt{font-size:1.08rem}.focus .fhd{margin:0 -10px}
 .cdown{padding:12px 4px}.cdown>a{padding-left:8px;margin-left:5px}.cdown b{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="1af7cde156";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="6ad83dbd44";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1625,7 +1625,7 @@ function ytBox(ch){const L=ytOf(ch),A=L.filter(v=>!v.o),B=L.filter(v=>v.o),S=ytS
 /* Themenblock, Schritt 1: zuerst kurz erklärt, dann das Video der Schule */
 const ytStart=ch=>{const L=ytOf(ch),i=L.filter(v=>v.i);return i.length?i:L.filter(v=>!v.o).slice(0,1)};
 const ytBlock=ch=>ytStart(ch).map(ytRow).join("");/* Begriff -> passendes Video (Titel und Suchwörter des Videos) */
-const ytTerm=o=>{const f=sFold(o.t);return ytAll().find(v=>(v.s===o.s||o.s==="allg")&&(v._k||(v._k=(v.k||[]).concat(v.t).map(sFold))).includes(f))};
+const ytTerm=o=>{const F=[o.t,o.t.replace(/\s*\(.*\)$/,"")].concat((o.p||"").split(",").map(x=>x.replace(/\*/g,""))).map(sFold).filter(Boolean),L=ytAll().filter(v=>(v.s===o.s||o.s==="allg")&&(v._k||(v._k=(v.k||[]).concat(v.t).map(sFold))).some(x=>F.includes(x)));return L.find(v=>v.ch===o.ch)||L[0]};
 function ytMark(v){if(ytSeen(v))return false;ST.seen[ytSid(v)]=Date.now();save();xp(15+Math.round(ytLen(v)/60));if(BL(v.ch))bCheck(v.ch);ytTick(v);return true}
 const ytTick=v=>$$('[data-yt="'+v.id+'"]').forEach(b=>{b.classList.toggle("seen",ytSeen(v));const i=$("i",b);if(i)i.textContent=ytSeen(v)?"✓":"▶"});
 /* Wo war ich im Video? la-ytp = {YouTube-ID: [Sekunde, Zeit]}, nur dieses Gerät */
@@ -1655,7 +1655,7 @@ function ytShow(box,v,close){const c=chap(v.ch),L=ytOf(v.ch),W=L.filter(x=>!!x.o
  box.style.setProperty("--c","var(--"+v.s+")");
  box.innerHTML='<div class="row lkhd"><div><div class="xs mut">🎬 '+esc(v.c)+' · '+fmtSec(ytLen(v))+'</div><b>'+esc(v.t)+'</b></div><span class="sp"></span>'+(close?'<button class="btn ghost" id="ytx">Schliessen</button>':"")+'</div><div class="ytp"></div>'
   +(v.y&&!YTL&&(v.m||[]).length>1?'<div class="ytm" role="group" aria-label="Stellen im Video">'+v.m.map(y=>'<button data-at="'+y[0]+'"><em>'+fmtSec(y[0])+'</em> '+esc(y[1])+'</button>').join("")+'</div>':"")
-  +(v.w?'<p class="ytwy">'+v.w+(v.e&&v.e<v.sec-20?' <span class="mut">Es läuft nur bis '+fmtSec(v.e)+', der Rest ist für dich nicht wichtig.</span>':"")+'</p>':"")+(v.n?'<div class="ytn sm"><b>Anders als bei dir:</b> '+v.n+'</div>':"")
+  +(v.w?'<p class="ytwy">'+v.w+(v.e&&v.e<v.sec-20?' <span class="mut">Es läuft nur bis '+fmtSec(v.e)+', der Rest ist für dich nicht wichtig.</span>':"")+'</p>':"")+(v.n?'<div class="ytn sm"><b>Achte darauf:</b> '+v.n+'</div>':"")
   +'<div class="yta"><button class="btn" id="yts"></button>'+(v.x||YTL?"":'<a class="btn ghost" target="_blank" rel="noopener" href="'+ytUrl(v)+'">In YouTube ↗</a>')+'</div>'
   +'<div class="tl2 ytq">'+(x&&(x.q||[]).length?tile(qh({mode:"sec",ch:v.ch,i:v.si}),"❓","Kurz prüfen",Math.min(5,x.q.length)+(x.q.length>1?" Fragen":" Frage")+" dazu"):tile("#/lernen/"+jarg({ch:v.ch}),"🧠","Lernmodus","Fragen zum Thema"))+(D.glossar?tile("#/karten/"+v.ch,"🃏","Karteikarten","Begriffe dazu"):"")+'</div>'
   +(nx?'<h3 class="ytnx">Nächstes Video</h3>'+ytRow(nx):"");
@@ -2160,8 +2160,8 @@ const PM=(e,f)=>"https://api.cast.switch.ch/p/111/sp/11100/playManifest/entryId/
 views.medien=(m,tab)=>{const hasP=(D.podcasts||[]).length>0;tab=hasP&&tab||"video";let o=top(hasP?"Videos & Podcasts":"Videos")+(hasP?'<div class="seg" style="margin-bottom:14px"><button data-t="video" class="'+(tab==="video"?"on":"")+'">▶️ Videos</button><button data-t="pod" class="'+(tab==="pod"?"on":"")+'">🎧 Podcasts</button></div>':"");
  if(tab==="pod"){const P=D.podcasts||[];o+=P.length?'<div class="card sm">Fürs Auto: In Apple Podcasts unter <b>Mediathek → … → Sendung per URL folgen</b> diese Adresse eingeben: <code>'+esc(location.origin+location.pathname.replace(/[^/]*$/,"")+"feed.xml")+'</code>. Dann laufen die Folgen offline über CarPlay.</div>'+D.subjects.map(s=>{const L=P.filter(p=>p.s===s.id);return L.length?'<h3>'+s.name+'</h3><div class="card">'+L.map(p=>'<div class="vrow"><div class="row"><b>'+(ST.pod[p.id]?"✓ ":"")+esc(p.t)+'</b><span class="sp"></span><span class="xs mut">⏱ '+fmtSec(p.sec)+'</span></div><div class="xs mut">'+srcs(p.src)+'</div><audio controls preload="none" src="'+p.file+'" data-p="'+p.id+'"></audio></div>').join("")+'</div>':""}).join(""):'<div class="card empty">Die Podcasts kommen in einer der nächsten Versionen.</div>';
   m.innerHTML=o;$$("audio[data-p]",m).forEach(a=>a.onended=()=>{if(!ST.pod[a.dataset.p]){ST.pod[a.dataset.p]=Date.now();save();xp(20)}})}
- else{const nx=[];for(const k of Object.keys(D.plan||{}).sort()){if(k<today())continue;for(const t of D.plan[k]){const vv=t.blk&&BL(t.ch)?BL(t.ch).must:t.v?[t.v]:[];for(const v of vv)if(!ST.seen[v]&&!nx.includes(v))nx.push(v)}if(nx.length>=5)break}
-  if(nx.length)o+='<h2>Als Nächstes laut Plan</h2><div class="card">'+nx.map(id=>vRow(VI[id])).join("")+'</div>';
+ else{const nx=[];for(const k of Object.keys(D.plan||{}).sort()){if(k<today())continue;for(const t of D.plan[k]){const vv=t.blk&&BL(t.ch)?ytStart(t.ch).map(v=>v.id).concat(BL(t.ch).must):t.v?[t.v]:[];for(const id of vv){const v=VI[id];if(v&&!ytSeen(v)&&!nx.some(x=>ytSid(x)===ytSid(v)))nx.push(v)}}if(nx.length>=4)break}
+  if(nx.length)o+='<h2>Als Nächstes laut Plan</h2><div class="card">'+nx.slice(0,4).map(v=>v.y||v.x?ytRow(v):vRow(v)).join("")+'</div>';
   o+='<h2>Kurz erklärt</h2><p class="sm mut" style="margin:-4px 0 10px">Ausgesuchte Videos von simpleclub und anderen Kanälen. Es läuft immer nur der Teil, den du brauchst.</p>'+D.subjects.map(ytList).join("")+'<h2>Von der Schule</h2>';
   o+=D.subjects.map(s=>{const L=D.videos.filter(v=>v.s===s.id&&!v.y&&!v.x);if(!L.length)return "";const tot=L.reduce((a,v)=>a+(v.sec||0),0),seen=L.filter(v=>ST.seen[v.id]).length;return '<details class="card fold"><summary><span><span class="pill '+s.id+'">'+s.short+'</span> '+L.length+' Videos <span class="xs mut" style="font-weight:500">· '+seen+' geschaut · '+fmtMin(tot/60)+'</span></span></summary>'+L.map(vRow).join("")+'</details>'}).join("");
   m.innerHTML=o}
