@@ -363,7 +363,7 @@ body:has(#qb,#bzb,.sdx,.gkr,.focus) .tpan,.lkov .tpan{bottom:calc(8px + var(--sb
 .pfb.v{background:var(--c);border-color:var(--c);color:var(--on)}.pfb.v b{color:inherit}.pfb.v.w{color:#1f1500}
 .pfb.s{padding:0 0 7px;overflow:hidden}.pfb.s>b{background:var(--c);color:var(--on);padding:6px 10px;margin-bottom:5px}.pfb.s.w>b{color:#1f1500}.pfb.s.n>b{color:var(--card)}.pfb.s>div{margin-left:10px;margin-right:10px}
 .pfu1{color:var(--mut)}.pfp{color:var(--c);font-size:1.12rem;letter-spacing:.14em;line-height:1.3}.pfs2{grid-column:span 2;display:grid}.pfb.v.n{background:var(--mut);border-color:var(--mut);color:var(--card)}
-.pfx{color:var(--ok-t);font-weight:600}.v>.pfx{color:inherit;opacity:.95}
+.pfx{color:var(--ok-t);font-weight:600}.v>.pfx{color:inherit}
 .pfl{padding-left:.95em;position:relative}.pfl::before{content:"•";position:absolute;left:.1em}
 .pfh{font-weight:700;font-size:.93rem;line-height:1.3}.fph>.pfh:not(:first-child){margin-top:14px}
 .pfn{color:var(--mut);font-size:.82rem;line-height:1.42}.pfn b{color:var(--ink)}.pfn .pfx{color:var(--ok-t)}
@@ -499,6 +499,7 @@ body:has(#qb,#bzb,.sdx,.gkr,.focus) .tpan,.lkov .tpan{bottom:calc(8px + var(--sb
 @media(max-width:640px){.tl2>.tl:last-child:nth-child(odd){grid-column:1/-1}}
 .lkhd b{display:block;text-wrap:balance}
 .nw{display:inline-block;max-width:100%}
+sup,sub{white-space:nowrap}
 /* ---------- Probeprüfungen und Auswertung (pruefung.js) ---------- */
 .xml{flex-wrap:wrap}.xml>div:first-child{min-width:0;flex:1 1 190px}.xmlb{display:flex;gap:7px;flex:none;margin-left:auto}
 .xmgo{display:flex;gap:14px;align-items:center;width:100%;text-align:left;color:inherit;border:1px solid var(--line)}.xmgo>span:first-child{font-size:1.75rem;line-height:1;flex:none}.xmgo>span:nth-child(2){flex:1;min-width:0}.xmgo>span>b{display:block}.xmgo .sm{display:block;color:var(--mut);line-height:1.4;margin-top:2px}.xmgo.on{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card))}
@@ -555,7 +556,7 @@ figure.sfig figcaption{font-size:.82rem}figure.sfig>.figz{margin:6px 8px 0 auto}
 .sdseg button{padding:7px 4px;font-size:.8rem}.focus{padding-left:16px;padding-right:16px}.focus .txt{font-size:1.08rem}.focus .fhd{margin:0 -10px}
 .cdown{padding:12px 4px}.cdown>a{padding-left:8px;margin-left:5px}.cdown b{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="620e4ba196";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="7f5f7a69c3";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1282,6 +1283,8 @@ IA("le-sperr",[["j","Dienstjahr",["Probezeit","1.","2. bis 5.","6. bis 9.","ab 1
    Daten: D.druck aus content/druck.json (von /mnt/project-files/druck/v2/quellen/merge.py erzeugt).
    Status: ST.task["dr:<ID>"] = Zeitpunkt erledigt, ST.task["drp:<ID>"] = erreichte Punkte (Probe-MEP); beides synct über mergeState. */
 const DRK=()=>D.druck||[];
+/* opt = Zusatz ausserhalb des MEP-Stoffs (LEG-10, LEG-11): abhakbar, zählt aber nicht mit */
+const drMuss=s=>DRK().filter(d=>!d.opt&&(!s||d.s===s));
 const drDone=id=>!!ST.task["dr:"+id];
 const drNote=(p,max)=>Math.max(1,Math.min(6,Math.round((1+5*p/max)*4)/4));
 function drSet(id,on){const x=DRK().find(d=>d.id===id);if(!x)return;
@@ -1295,21 +1298,21 @@ function drPts(id,v){const x=DRK().find(d=>d.id===id);if(!x)return;v=parseFloat(
  ST.exams["druck/"+id]={p:Math.round(100*v/Math.max(1,x.max||1)),at:Date.now()};if(!drDone(id))drSet(id,true);save()}
 function drRow(x,big){const done=drDone(x.id),p=ST.task["drp:"+x.id];
  return '<div class="res'+(done?" seen":"")+'" style="'+(big?"border-top:0;padding-top:0":"")+'"><label style="display:flex;gap:10px;align-items:center;flex:1;cursor:pointer"><input type="checkbox" data-dr="'+x.id+'" '+(done?"checked":"")+' style="width:22px;height:22px;flex:none">'
-  +'<span><b style="color:var(--'+x.s+')">'+esc(x.id)+'</b> '+esc(x.t)+'<br><span class="xs mut">'+(x.k==="p"?"🏁 Probe-MEP · "+x.min+" Min · "+x.max+" P.":"📄 Zusammenfassung")+" · "+x.pages+" Seiten"+(done?" · ✓ erledigt "+new Date(ST.task["dr:"+x.id]).toLocaleDateString("de-CH"):"")+'</span></span></label>'
+  +'<span><b style="color:var(--'+x.s+')">'+esc(x.id)+'</b> '+esc(x.t)+'<br><span class="xs mut">'+(x.k==="p"?"🏁 Probe-MEP · "+x.min+" Min · "+x.max+" P.":x.opt?"📄 Zusatz, kommt nicht an die MEP":"📄 Zusammenfassung")+" · "+x.pages+" Seiten"+(done?" · ✓ erledigt "+new Date(ST.task["dr:"+x.id]).toLocaleDateString("de-CH"):"")+'</span></span></label>'
   +(x.k==="p"?'<span class="row" style="gap:4px;flex:none"><input type="number" inputmode="decimal" data-drp="'+x.id+'" value="'+(p??"")+'" placeholder="Punkte" min="0" max="'+x.max+'" style="width:4.9em;font-size:.95rem;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><span class="xs mut">/ '+x.max+(p!=null?'<br>≈ Note '+drNote(p,x.max).toFixed(2):"")+'</span></span>':"")
   +(x.ch&&chap(x.ch)?'<a class="xs" style="flex:none" href="#/'+(BL(x.ch)?"block":"kap")+'/'+x.ch+'">App ›</a>':"")+'</div>'}
 function drBind(root){$$("[data-dr]",root).forEach(b=>b.onchange=()=>{drSet(b.dataset.dr,b.checked);if(b.checked)toast("🖨️ <b>"+esc(b.dataset.dr)+"</b> abgehakt");rerender()});
  $$("[data-drp]",root).forEach(b=>b.onchange=()=>{drPts(b.dataset.drp,b.value);rerender()})}
 views.druck=(m,id)=>{const L=DRK();if(!L.length){m.innerHTML=top("🖨️ Druckunterlagen",true)+'<div class="card">Noch keine Druckunterlagen in dieser Version.</div>';return}
- const n=L.filter(x=>drDone(x.id)).length;let o=top("🖨️ Druckunterlagen",true);
+ const M=drMuss(),n=M.filter(x=>drDone(x.id)).length;let o=top("🖨️ Druckunterlagen",true);
  const x=id&&L.find(d=>d.id.toLowerCase()===String(id).toLowerCase());
  if(x)o+='<div class="card" style="border:2px solid var(--'+x.s+')"><div class="xs mut">Vom Papier gescannt</div>'+drRow(x,true)+(drDone(x.id)?"":'<button class="btn big" id="drgo" style="margin-top:10px">✓ '+esc(x.id)+' als erledigt abhaken</button>')+'</div>';
- o+='<div class="card"><div class="row"><b>'+n+' von '+L.length+' erledigt</b><span class="sp"></span><span class="xs mut">gleiche ID wie oben rechts auf dem Blatt</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(100*n/L.length)+'%"></i></div></div>';
- for(const s of D.subjects){const ds=L.filter(d=>d.s===s.id);if(!ds.length)continue;const k=ds.filter(d=>drDone(d.id)).length;
-  o+='<div class="card" style="--c:var(--'+s.id+')"><div class="row"><b style="color:var(--'+s.id+')">'+s.name+'</b><span class="sp"></span><span class="xs mut">'+k+' / '+ds.length+'</span></div>'
-   +[["p","Probe-MEPs"],["z","Zusammenfassungen"]].map(([kk,lab])=>{const g=ds.filter(d=>d.k===kk);return g.length?'<div class="xs mut" style="margin:10px 0 2px;text-transform:uppercase;letter-spacing:.05em">'+lab+'</div>'+g.map(d=>drRow(d)).join(""):""}).join("")+'</div>'}
+ o+='<div class="card"><div class="row"><b>'+n+' von '+M.length+' erledigt</b><span class="sp"></span><span class="xs mut">gleiche ID wie oben rechts auf dem Blatt</span></div><div class="bar" style="margin-top:8px"><i style="width:'+(100*n/M.length)+'%"></i></div></div>';
+ for(const s of D.subjects){const ds=L.filter(d=>d.s===s.id);if(!ds.length)continue;const mu=drMuss(s.id),k=mu.filter(d=>drDone(d.id)).length;
+  o+='<div class="card" style="--c:var(--'+s.id+')"><div class="row"><b style="color:var(--'+s.id+')">'+s.name+'</b><span class="sp"></span><span class="xs mut">'+k+' / '+mu.length+'</span></div>'
+   +[["p","Probe-MEPs"],["z","Zusammenfassungen"],["opt","Zusatz, musst du nicht drucken"]].map(([kk,lab])=>{const g=ds.filter(d=>kk==="opt"?d.opt:!d.opt&&d.k===kk);return g.length?'<div class="xs mut" style="margin:10px 0 2px;text-transform:uppercase;letter-spacing:.05em">'+lab+'</div>'+g.map(d=>drRow(d)).join(""):""}).join("")+'</div>'}
  m.innerHTML=o;drBind(m);const g=$("#drgo",m);if(g)g.onclick=()=>{drSet(x.id,true);toast("🖨️ <b>"+esc(x.id)+"</b> abgehakt");render()}};
-const drCard=s=>{const L=DRK().filter(d=>!s||d.s===s);if(!L.length)return "";const n=L.filter(d=>drDone(d.id)).length;
+const drCard=s=>{const L=drMuss(s);if(!L.length)return "";const n=L.filter(d=>drDone(d.id)).length;
  return '<a class="card row" style="text-decoration:none;color:inherit" href="#/druck"><span style="font-size:1.5rem">🖨️</span><div><b>Druckunterlagen'+(s?" "+esc(subj(s).name):"")+'</b><div class="xs mut">'+n+' von '+L.length+' auf Papier erledigt · hier abhaken</div></div><span class="sp"></span><span>›</span></a>'};
 {const _fa=views.fach;views.fach=(m,id,...a)=>{_fa(m,id,...a);if(DRK().some(d=>d.s===id))m.insertAdjacentHTML("beforeend",drCard(id))}}
 
@@ -2181,8 +2184,9 @@ function tourPlace(){const T=TOUR,a=T.svg.getBoundingClientRect(),f=T.fig.getBou
  Object.assign(s.style,{left:g.r[0]+4-p+"px",top:g.r[1]+4-p+"px",width:g.r[2]-g.r[0]+2*p+"px",height:g.r[3]-g.r[1]+2*p+"px"})}
 /* Kasten sichtbar halten: nicht unter der Kopfzeile, nicht unter dem Textfeld */
 function tourSee(){const T=TOUR,a=T.svg.getBoundingClientRect(),g=T.P[T.i],sc=T.sc,hd=sc?$(".fhd,.lkhd",sc):$(".hd"),top=Math.max(sc?sc.getBoundingClientRect().top:0,hd?hd.getBoundingClientRect().bottom:0)+8,bot=T.pan.getBoundingClientRect().top-8,y0=a.top+g.r[1],y1=a.top+g.r[3];let d=0;if(y1>bot)d=Math.min(y1-bot,y0-top);if(y0-d<top)d=y0-top;if(Math.abs(d)>2)(sc||window).scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+const te=s=>esc(s).replace(/(^|[^\p{L}\d_])(\p{L})_([\p{L}\d]+)(?![\p{L}\d_])/gu,"$1$2<sub>$3</sub>");// r_f im Text der Grafik = r mit tiefgestelltem f
 function tourGo(i){const T=TOUR,n=T.P.length;if(!T||!T.fig.isConnected){TOUR=null;return}T.i=i=(i+n)%n;const g=T.P[i],x=T.pan;
- x.innerHTML='<div class="tpb"><button data-to="-1" aria-label="Vorheriger Kasten">‹</button><span>'+(i+1)+' von '+n+'</span><button data-to="1" aria-label="Nächster Kasten">›</button><span class="sp"></span><button data-to="z" aria-label="Grafik gross anzeigen">'+ic("big")+'</button><button data-to="x" aria-label="Rundgang schliessen">'+ic("x")+'</button></div><div class="tpt" aria-live="polite">'+(g.t?'<p class="tph">'+esc(g.t)+'</p>':"")+g.x.map(p=>{const m=p.match(/^([•·▸]|[-–](?= ))\s*(.*)$/);return m?'<p class="tpl">'+esc(m[2])+'</p>':'<p>'+esc(p)+'</p>'}).join("")+'</div>';
+ x.innerHTML='<div class="tpb"><button data-to="-1" aria-label="Vorheriger Kasten">‹</button><span>'+(i+1)+' von '+n+'</span><button data-to="1" aria-label="Nächster Kasten">›</button><span class="sp"></span><button data-to="z" aria-label="Grafik gross anzeigen">'+ic("big")+'</button><button data-to="x" aria-label="Rundgang schliessen">'+ic("x")+'</button></div><div class="tpt" aria-live="polite">'+(g.t?'<p class="tph">'+te(g.t)+'</p>':"")+g.x.map(p=>{const m=p.match(/^([•·▸]|[-–](?= ))\s*(.*)$/);return m?'<p class="tpl">'+te(m[2])+'</p>':'<p>'+te(p)+'</p>'}).join("")+'</div>';
  x.style.setProperty("--c",g.c||"var(--acc)");
  glAuto($(".tpt",x),T.s,4);tourPlace();tourSee()}
 function tourStart(fig,i,P){const svg=$("svg",fig);if(!svg)return;if(TOUR&&(TOUR.fig!==fig||!TOUR.pan.isConnected))tourEnd();if(!TOUR){P=P||tourParts(svg);if(!P.length)return;fig.classList.add("tour");
