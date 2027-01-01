@@ -738,8 +738,8 @@ function bCheck(id){const r=bRec(id);if(bDone(id)&&!r.done){r.done=Date.now();if
 const dots=id=>{const st=bSteps(id);return '<span class="bdots">'+["🎬","📖","❓"].map((e,k)=>'<i class="'+(st[k]?"on":"")+'">'+(st[k]?"✓":e)+'</i>').join("")+'</span>'};
 const taskDone=t=>t.blk?(bDone(t.ch)||!!ST.task[t.id]):!!ST.task[t.id];
 /* Lernschritt mit direkten Links (t.go): Video, Abschnitt, Rechentrainer */
-const goHref=([k,a,i])=>k==="v"?"#/videos/"+a:k==="s"?"#/kap/"+a+"/"+i:"#/rechnen/mat/"+a;
-const goRow=t=>'<div class="tgo">'+t.go.map(g=>{const [k,a,,l]=g,v=k==="v"&&VI[a];return '<a class="btn soft" href="'+goHref(g)+'">'+(k==="v"?"🎬 Video"+(v?" "+fmtSec(v.y||v.x?ytLen(v):v.sec):""):k==="s"?"📖 "+(l||"Lesen"):"🧮 3 bis 5 Aufgaben")+'</a>'}).join("")+'</div>';
+const goHref=([k,a,i])=>k==="v"?"#/videos/"+a:k==="s"?"#/kap/"+a+"/"+i:k==="m"?"#/mitmachen/"+a:"#/rechnen/mat/"+a;
+const goRow=t=>'<div class="tgo">'+t.go.map(g=>{const [k,a,,l]=g,v=k==="v"&&VI[a];return '<a class="btn soft" href="'+goHref(g)+'">'+(k==="v"?"🎬 Video"+(v?" "+fmtSec(v.y||v.x?ytLen(v):v.sec):""):k==="s"?"📖 "+(l||"Lesen"):k==="m"?"👉 "+l:"🧮 "+(l||"3 bis 5 Aufgaben"))+'</a>'}).join("")+'</div>';
 function taskHref(t){if(t.go)return goHref(t.go[0]);if(t.blk)return "#/block/"+t.ch;if(t.ch)return "#/kap/"+t.ch;if(t.v)return "#/videos/"+t.v;if(t.quiz)return "#/quiz/"+encodeURIComponent(JSON.stringify(t.quiz));if(t.exam)return "#/pruefung/"+t.exam;if(t.pod)return "#/medien/pod";if(t.url)return t.url;return ""}
 /* Symbol vor dem Aufgabentitel, ausser der Titel bringt schon eines mit (🔁 Wiederholung …) */
 const tIcon=t=>/^\p{Extended_Pictographic}/u.test(t.t)?"":(t.blk?"🧩":ICON[t.k]||"•")+" ";
@@ -3357,8 +3357,10 @@ function rtRun(m,s,id){const one=RTT.find(t=>t.id===id),mix=one?null:RTT.filter(
    Tasten nach den TI-Anleitungen TI-30X Plus und TI-30X Pro. Test: tools/mitmachen-test.js rechnet jede Tastenfolge nach.
    Stand: ST.mi = {Schritt: Zeitpunkt}, laufender Bildschirm pro Gerät in la-mi. */
 const MI=[],MS=(t,en,sub,sc,o)=>MI.push(Object.assign({t,en,sub,sc},o));
-const miDone=n=>!!(ST.mi||{})[n];
-function miMerge(x){const o=Object.assign({},x.mi,ST.mi);ST.mi=o}
+/* MIAB: Schritt ab diesem Tag nochmals offen (Fabio 1.1.: NPV sitzt noch nicht, am 2.1. von vorne) */
+const MIAB={3:"2027-01-02"},miAb=n=>MIAB[n]&&today()>=MIAB[n]?+new Date(MIAB[n]+"T00:00"):0;
+const miDone=n=>{const t=(ST.mi||{})[n];return !!t&&t>=miAb(n)};
+function miMerge(x){const o=Object.assign({},ST.mi);for(const k in x.mi||{})o[k]=Math.max(+o[k]||0,+x.mi[k]||0);ST.mi=o}
 /* ----- Bilder ----- */
 const mSu=(a,n)=>a+(n>1?'<tspan dy="-5" font-size="10">'+n+'</tspan>':""),mSvg=(h,s,l)=>'<svg class="mis" viewBox="0 0 360 '+h+'" role="img" aria-label="'+esc(l)+'" font-size="13" fill="currentColor">'+s+'</svg>';
 const mOn='fill="var(--mat-t)" font-weight="700"',mQm='fill="var(--acc-t)" font-weight="800" font-size="16"',mMut='fill="var(--mut)"',mAr='fill="none" stroke="var(--mat)" stroke-width="1.8"';
@@ -3417,7 +3419,7 @@ MS("IRR","internal rate of return","Bei welchem Zins ist der NPV genau 0?",[
  {g:()=>miK([[6,N4(6)]],N4,20,30,900),q:"Die Bank gibt dir <b>6 %</b>. Das Projekt hat einen IRR von <b>20 %</b>. Machst du es?",f:[{k:"opt",l:"Entscheid",o:["Ja, 20 % ist mehr als 6 %","Nein, 20 % ist zu hoch"],fb:{"Nein, 20 % ist zu hoch":"Der IRR ist das, was du bekommst, nicht was du bezahlst. Je höher, desto besser."}}],h:"Wo verdient dein Geld mehr?",ok:"<b>IRR grösser als der Zins, den du sonst bekommst: machen.</b> Der NPV bei 6 % ist auch positiv. Beide sagen dasselbe."}
 ],{rt:["mirr"],rn:"Ohne Auswahl, mit Gleichung",m:"Der IRR ist der Zins, bei dem der <b>NPV = 0</b> ist.",u:()=>{const r=rP([5,8,10,12,15,20]),a=rP([500,1000,2000]),b=rP([500,1000,2000]),q=1+r/100,L=[2,5,8,10,12,15,20,25].filter(x=>x!==r&&Math.abs(x-r)>1);return {r,c:[r6(a*q),r6(b*q*q)],I:a+b,O:[r,...shuf(L).slice(0,3)]}},ub:({r,c,I,O})=>{const N=mNpv(c,I),w=x=>x+" %",fb={};O.slice(1).forEach(x=>fb[w(x)]="Mit "+x+" % ist der NPV "+(N(x)>0?"+":"")+nz(N(x),2)+". Der Zins muss "+(N(x)>0?"höher":"tiefer")+" sein.");return {g:d=>miT({Z:c.map((x,k)=>[k+1,x]),q:1+r/100,n:2,done:d?2:0,fuss:d?[["Preis heute","− "+nz(I)],["NPV","0","ok"]]:[]}),q:"Ein Projekt kostet heute <b>"+nz(I)+"</b>, bringt <b>"+nk(c[0])+"</b> nach 1 Jahr und <b>"+nk(c[1])+"</b> nach 2 Jahren. Wie hoch ist der IRR?",f:[{k:"opt",l:"IRR",o:O.map(w),fix:O.slice().sort((a,b)=>a-b).map(w),fb,ks:mKs(c,r6(1+r/100),I),kw:0}],h:"Starte mit einer mittleren Antwort. NPV über 0: höherer Zins. NPV unter 0: tieferer Zins.",ok:"Mit <b>"+r+" %</b> gibt der NPV genau 0."}}});
 /* ----- Ablauf ----- */
-const MIL={get:()=>LS.get("la-mi",{}),set(n,v){const a=MIL.get();a[n]=v;LS.set("la-mi",a)}};
+const MIL={get:()=>LS.get("la-mi",{}),set(n,v){const a=MIL.get();a[n]=Object.assign(v,{at:Date.now()});LS.set("la-mi",a)}};
 const miNext=()=>{for(let k=1;k<=MI.length;k++)if(!miDone(k))return k;return 0};
 const miKeys=tkRow;
 const miDots=a=>'<div class="mid">'+MI.map((x,k)=>'<a href="#/mitmachen/'+(k+1)+'" class="'+(k+1===a?"cur ":"")+(miDone(k+1)?"on":"")+'" aria-label="Schritt '+(k+1)+": "+x.t+'">'+(miDone(k+1)&&k+1!==a?"✓":k+1)+'</a>').join("")+'</div>';
@@ -3425,9 +3427,9 @@ const MIC={"mat-3.0":[1],"mat-3.1":[1],"mat-3.4":[2],"mat-3.5":[3,4]};
 const miChip=(c,i)=>(MIC[c+"."+i]||[]).filter(n=>MI[n-1]).map(n=>'<a class="mpc" href="#/mitmachen/'+n+'"><b aria-hidden="true">👉</b><span>Mitmachen: '+MI[n-1].t+'</span>'+(miDone(n)?'<em>✓</em>':"")+'</a>').join("");
 const miTile=ch=>Object.keys(MIC).some(k=>k.startsWith(ch+"."))?tile("#/mitmachen","👉","Mitmach-Kurs","Zins, NPV, IRR, Renten"):"";
 TABOF.mitmachen="training";
-views.mitmachen=(m,n)=>{n=+n;if(MI[n-1])return miRun(m,n);const nx=miNext();
+views.mitmachen=(m,n,ub)=>{n=+n;if(MI[n-1])return miRun(m,n,ub);const nx=miNext();
  m.innerHTML='<div style="--c:var(--mat)">'+top("👉 Vom Zins zur Rente",true)+'<p class="mut" style="margin-top:-4px">Nimm deinen Taschenrechner. Du tippst, gibst die Zahl ein und siehst sofort, ob sie stimmt. Jeder Schritt dauert etwa 5 Minuten.</p><div class="card lst">'+MI.map((x,k)=>'<a class="li" href="#/mitmachen/'+(k+1)+'"><span class="mino'+(miDone(k+1)?" on":"")+'">'+(miDone(k+1)?"✓":k+1)+'</span><span class="tx"><b>'+x.t+'</b> <span class="xs mut">'+x.en+'</span><span class="sm mut" style="display:block">'+x.sub+'</span></span><span class="go">›</span></a>').join("")+'</div><a class="btn big" style="background:var(--mat)" href="#/mitmachen/'+(nx||1)+'">'+(nx>1?"Weiter mit Schritt "+nx:nx?"Los geht’s":"Nochmals von vorne")+'</a></div>'};
-function miRun(m,n){const S=MI[n-1],R=Object.assign({i:0,u:null,c:0},MIL.get()[n]);if(R.i>=S.sc.length&&!R.u&&!R.end)R.i=0;
+function miRun(m,n,ub){const S=MI[n-1],L0=MIL.get()[n],R=Object.assign({i:0,u:null,c:0},L0&&(L0.at||0)>=miAb(n)?L0:{});if(ub&&!R.u&&miDone(n))R.u=S.u();/* #/mitmachen/2/neu: direkt mit neuen Zahlen */if(R.i>=S.sc.length&&!R.u&&!R.end)R.i=0;
  const save_=()=>MIL.set(n,{i:R.i,u:R.u,c:R.c,end:R.end});
  const draw_=()=>{const q=R.u?S.ub(R.u):S.sc[R.i],N=S.sc.length,H='<div class="rt mi" style="--c:var(--mat);--ct:var(--mat-t)">'+miDots(n);topS("👉 "+n+". "+S.t);
   if(R.end&&!R.u){const nx=MI[n];window._curRt=null;
@@ -3457,12 +3459,16 @@ function miRun(m,n){const S=MI[n-1],R=Object.assign({i:0,u:null,c:0},MIL.get()[n
  const neu=()=>{R.u=S.u();R.end=0;save_();draw_();window.scrollTo(0,0)};
  draw_()}
 /* Karte auf der Startseite, bis alle Schritte geschafft sind */
-{const _h=views.heute;views.heute=m=>{_h(m);const n=miNext(),b=$(".srbar",m);if(!n||!b)return;const S=MI[n-1],d=MI.filter((x,k)=>miDone(k+1)).length,i=(MIL.get()[n]||{}).i||0;
+{const _h=views.heute;views.heute=m=>{_h(m);const n=miNext(),b=$(".srbar",m);if(!n||!b)return;const S=MI[n-1],d=MI.filter((x,k)=>miDone(k+1)).length,l=MIL.get()[n],i=l&&(l.at||0)>=miAb(n)?l.i||0:0;
  b.insertAdjacentHTML("afterend",'<div class="card mihm" style="--c:var(--mat);--ct:var(--mat-t)"><div class="row"><b style="font-size:1.12rem">👉 Mathe: hier anfangen</b><span class="sp"></span><span class="xs mut">'+(d?d+" von "+MI.length+" geschafft":"mit deinem Taschenrechner")+'</span></div>'+miDots(n)+'<p style="margin:0 0 10px"><b>'+n+". "+S.t+'</b> <span class="mut">'+S.sub+'</span></p><a class="btn big" style="background:var(--mat)" href="#/mitmachen/'+n+'">'+(d||i?"Weiter":"Los geht’s")+'</a></div>')}}
 /* 1.1.2027: Fabio wollte an diesem Abend nur den Kurs. Offene Aufgaben vom 1.1. auf die nächsten Mathe-Tage verteilen (IDs und Häkchen bleiben). Beim nächsten Umbau von content/plan.js übernehmen und hier löschen. */
 const MIH="2027-01-01",miPlan=()=>{const P=D.plan||{},L=P[MIH];if(!L||L.mi)return;const A=L.filter(t=>t.go&&!taskDone(t)),B=["2027-01-03","2027-01-05"];if(!B.every(k=>P[k]))return;
  P[MIH]=L.filter(t=>!A.includes(t));P[MIH].mi=1;const i=Math.min(4,A.length);P[B[0]]=A.slice(0,i).concat(P[B[0]]);P[B[1]]=A.slice(i).concat(P[B[1]]);_at=null};
-{const _i=idx;idx=function(){_i();miPlan()}}
+/* 2.1.2027 (Wunsch Fabio): NPV zuerst und von vorne. BWL vom 2.1. verschoben: bwl-36 auf Do 7.1., Wiederholung auf Mo 4.1. */
+const miPlan2=()=>{const P=D.plan||{},T=P["2027-01-02"],id="2027-01-02-npv";if(!T||T.some(t=>t.id===id)||!P["2027-01-04"]||!P["2027-01-07"])return;const B=T.filter(t=>t.s==="bwl"&&!taskDone(t));
+ P["2027-01-02"]=[{id,k:"task",s:"mat",min:40,t:"NPV nochmals in Ruhe, von vorne",go:[["m","2/neu",0,"Aufwärmen: Barwert"],["m",3,0,"NPV von vorne"],["r","mnpv",0,"5 NPV-Aufgaben"],["m",4,0,"IRR, freiwillig"]]}].concat(T.filter(t=>!B.includes(t)));
+ for(const t of B)P[t.blk?"2027-01-07":"2027-01-04"].push(t);_at=null};
+{const _i=idx;idx=function(){_i();miPlan();miPlan2()}}
 {const _h=views.heute;views.heute=m=>{_h(m);const c=$(".mihm",m);if(today()!==MIH||!c)return;const n=c.nextElementSibling;if(n&&n.classList.contains("card"))n.remove();c.insertAdjacentHTML("beforeend",'<p class="sm mut" style="margin:10px 0 0;text-align:center">Nur das. Alles andere ist auf die nächsten Tage verschoben.</p>')}}
 /* Falsche Häufigkeiten in den Mathe-Texten (Zinswechsel kam nur an der MEP HS25, 3a). Beim nächsten Bau mit Passwort in content/klar/mat-3.js und content/chapters/mat-3.js übernehmen und hier löschen. */
 {const _i=idx,F=h=>typeof h==="string"?h.replace("Diese Aufgabe kam in ähnlicher Form fast jedes Jahr.","So eine Aufgabe kam an der MEP 2025.").replace("(MEP-Klassiker, in Etappen rechnen)","(wie an der MEP 2025, in Etappen rechnen)").replace("Typisch: eine Rente mit Zinsänderung in der Mitte","Renten kamen jedes Jahr, an der MEP 2025 mit Zinsänderung in der Mitte"):h;
