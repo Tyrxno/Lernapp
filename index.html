@@ -589,7 +589,9 @@ table.mkt td,table.mkt th{text-align:center;white-space:nowrap}table.mkt td.l{wh
 .tkp{margin:10px 0 0;padding:10px 12px;border-radius:var(--rs);background:var(--soft);font-size:.94rem;line-height:1.5}.tkp.pro{border-left:4px solid var(--acc)}.tkp .mikb{margin:4px 0 6px}.tkp .mikb kbd{background:var(--card)}.tks{font-size:.85rem;color:var(--mut);margin-top:4px}
 .tkd>summary{display:flex;justify-content:center;list-style:none}.tkd>summary::-webkit-details-marker{display:none}.tkt:empty{display:none}
 .mikb .q2{display:inline-flex;align-items:center;padding:0}.mikb .q2 sup{font-size:.72em;line-height:1;align-self:flex-start;margin-left:-2px;padding-right:3px;font-weight:800;color:var(--mat-t)}.mikb .q2 kbd+sup{margin-left:3px}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="f7daac0aa0";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+/* Formelblatt (formeln.js) */
+.fbl{border:1px solid var(--line);border-left:4px solid var(--c,var(--mat));border-radius:var(--rs);padding:10px 12px;margin:12px 0}.fbf{font-size:1.2rem;text-align:center;padding:8px 0}
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="d878474cf3";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3068,6 +3070,16 @@ function tkHTML(L,f,zeig,pro,sum){let a=0,ex=0;return '<div class="tk">'+(zeig?"
 function tkBtn(el,L,f,zeig,open,pro,sum){el.innerHTML='<button type="button" class="btn ghost tkb" aria-expanded="false">⌨️ So tippst du es in den '+tkM().n+'</button><div></div>';const b=el.firstChild,x=b.nextSibling;
  b.onclick=()=>{const o=!x.firstChild;b.setAttribute("aria-expanded",o);x.innerHTML=o?tkHTML(L,f,zeig,pro,sum):"";if(o){if(open)open();b.scrollIntoView({block:"nearest",behavior:"smooth"})}}}
 
+/* ---------- Formelblatt der Mathe-MEP (1.1.2027, Fabios Wunsch) ----------
+   Nur Formeln, die auf dem offiziellen Blatt stehen (Moodle, Ordner 2038574). Jede braucht einen Beleg (b). Unbelegtes nie aufnehmen.
+   FB[id] = {t Name, f Formel, z [[Zeichen, Bedeutung]], b Beleg}; FBT[Trainer-Typ] = [ids] */
+const FB={
+ rente:{t:"Rente (gleiche Zahlungen)",f:"r · "+mFr("q<sup>n</sup> − 1","q − 1"),z:[["r","die Zahlung, jedes Mal gleich"],["q","1 + Zins"],["n","Anzahl Zahlungen"]],n:"Das ist der Wert direkt nach der letzten Zahlung.",b:"content/chapters/mat-3.js, offizielle Lösungen Moodle"},
+ scheitel:{t:"Scheitelpunkt",f:"S = (− "+mFr("b","2a")+" , c − "+mFr("b²","4a")+")",z:[["a","Zahl vor x²"],["b","Zahl vor x"],["c","Zahl ohne x"]],b:"content/questions/mathe-mep.js, Midterm-Training Aufgabe 5"}
+};
+const FBT={mrente:["rente"],mrentew:["rente"],mkredit:["rente"],mraten:["rente"],msch:["scheitel"]};
+const fbHTML=id=>(FBT[id]||[]).map(k=>{const F=FB[k];return '<div class="fbl"><div class="sm"><b>📄 Im Formelblatt:</b> '+F.t+'</div><div class="fbf">'+F.f+'</div><div class="mil sm">'+F.z.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+(F.n?'<div class="sm mut">'+F.n+'</div>':"")+'</div>'}).join("");
+
 /* ---------- Rechentrainer (26.12.) ----------
    Aufgabentypen: rechnen-typen.js (BWL, Mathe) und rechnen-legal.js (Fristen und Beträge). Hier stehen Eingabe, Kontrolle, Lösungsweg, Übersicht und Taschenrechner.
    Stand pro Typ: ST.rt[id] = {n gerechnet, r ohne Lösungsweg geschafft, l fehlerfreie Aufgaben hintereinander (3 = sitzt), at}
@@ -3128,7 +3140,7 @@ function rtRun(m,s,id){const one=RTT.find(t=>t.id===id),mix=one?null:RTT.filter(
  const draw_=()=>{const T=RTT.find(t=>t.id===R.id),t=R.t,save_=()=>RTL.set(key,R);window._curRt=()=>({t:T.t,q:t.q,kv:t.kv,st:t.st});
   const leg=T.s==="leg",nb=leg?iaNb:x=>x;m.innerHTML=topS(one?(leg?"Fälle: ":"Rechnen: ")+subj(T.s).short:id==="mep"?"⭐ MEP-Aufgaben "+subj(s).short:id==="mix"?(leg?"Gemischte Fälle: ":"Gemischt rechnen: ")+subj(s).short:/\.\d+$/.test(id)?strip(chap(T.ch).sec[T.si].h):(leg?"Gemischte Fälle: ":"Gemischt rechnen: ")+rtCh(id))+'<div class="rt" style="--c:var(--'+T.s+');--ct:var(--'+T.s+'-t)"><div class="rth"><div><h1>'+T.t+'</h1><div class="xs mut">'+rtCh(T.ch)+(T.mep?' · ⭐ '+esc(T.mep):"")+'</div></div>'+rtDots(T.id)+'</div>'
    +'<div class="card"><div class="q">'+nb(t.q)+'</div>'+(t.kv.length?'<table class="kv">'+t.kv.map(x=>'<tr><td>'+x[0]+'</td><td'+(strip(x[1]).length>15?' class="wr"':"")+'>'+x[1]+'</td></tr>').join("")+'</table>':"")
-   +'<div class="rtf">'+t.f.map((f,i)=>'<div class="rtin'+(f.k?" ch":"")+'" data-i="'+i+'"><label'+(f.k?"":' for="rt'+i+'"')+'>'+f.l+'</label>'+(f.k==="opt"?'<div class="rto'+(f.o.length===3&&f.o.every(x=>strip(x).length<10)?" s3":f.o.every(x=>strip(x).length<15)?" s2":"")+'">'+f.sh.map((x,j)=>'<button type="button" data-o="'+j+'">'+nb(x)+'</button>').join("")+'</div>':f.k==="set"?'<div class="rto st">'+f.all.map(x=>'<button type="button" data-z="'+x+'">'+nk(x)+'</button>').join("")+'</div>'
+   +fbHTML(T.id)+'<div class="rtf">'+t.f.map((f,i)=>'<div class="rtin'+(f.k?" ch":"")+'" data-i="'+i+'"><label'+(f.k?"":' for="rt'+i+'"')+'>'+f.l+'</label>'+(f.k==="opt"?'<div class="rto'+(f.o.length===3&&f.o.every(x=>strip(x).length<10)?" s3":f.o.every(x=>strip(x).length<15)?" s2":"")+'">'+f.sh.map((x,j)=>'<button type="button" data-o="'+j+'">'+nb(x)+'</button>').join("")+'</div>':f.k==="set"?'<div class="rto st">'+f.all.map(x=>'<button type="button" data-z="'+x+'">'+nk(x)+'</button>').join("")+'</div>'
      :'<div class="rtx">'+(f.neg?'<button type="button" class="kx" data-x="±" aria-label="Vorzeichen wechseln">±</button>':"")+(f.fr?'<button type="button" class="kx" data-x="/" aria-label="Bruchstrich">⁄</button>':"")+'<input id="rt'+i+'" inputmode="decimal" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false">'+(f.u?'<span class="un">'+f.u+'</span>':"")+'</div>')+'<div class="rtm" role="status"></div></div>').join("")+'</div>'
    +'<div id="rtact"></div></div><div id="rtres"></div></div>';
   const box=i=>$('.rtin[data-i="'+i+'"]',m),A=$("#rtact",m),Z=$("#rtres",m);let foc=t.f.findIndex(f=>!f.k);
