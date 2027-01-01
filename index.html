@@ -556,7 +556,10 @@ figure.sfig figcaption{font-size:.82rem}figure.sfig>.figz{margin:6px 8px 0 auto}
 .sdseg button{padding:7px 4px;font-size:.8rem}.focus{padding-left:16px;padding-right:16px}.focus .txt{font-size:1.08rem}.focus .fhd{margin:0 -10px}
 .cdown{padding:12px 4px}.cdown>a{padding-left:8px;margin-left:5px}.cdown b{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="60fe307f13";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+
+/* Lernschritt mit direkten Links (Plan, t.go) */
+.task.hasgo{flex-wrap:wrap}.task.hasgo .tb{flex:1 1 calc(100% - 60px)}.tgo{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;padding-left:42px}.tgo .btn{min-height:44px}.task.done .tgo{display:none}
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="83e1ddfea6";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -702,13 +705,16 @@ const bDone=id=>bSteps(id).every(Boolean);
 function bCheck(id){const r=bRec(id);if(bDone(id)&&!r.done){r.done=Date.now();if(!ST.chap[id])ST.chap[id]=Date.now();save();xpOnce("blk:"+id,50);setTimeout(()=>toast("🧩 Themenblock geschafft: <b>"+esc(chap(id).t)+"</b>",3500),600)}save()}
 const dots=id=>{const st=bSteps(id);return '<span class="bdots">'+["🎬","📖","❓"].map((e,k)=>'<i class="'+(st[k]?"on":"")+'">'+(st[k]?"✓":e)+'</i>').join("")+'</span>'};
 const taskDone=t=>t.blk?(bDone(t.ch)||!!ST.task[t.id]):!!ST.task[t.id];
-function taskHref(t){if(t.blk)return "#/block/"+t.ch;if(t.ch)return "#/kap/"+t.ch;if(t.v)return "#/videos/"+t.v;if(t.quiz)return "#/quiz/"+encodeURIComponent(JSON.stringify(t.quiz));if(t.exam)return "#/pruefung/"+t.exam;if(t.pod)return "#/medien/pod";if(t.url)return t.url;return ""}
+/* Lernschritt mit direkten Links (t.go): Video, Abschnitt, Rechentrainer */
+const goHref=([k,a,i])=>k==="v"?"#/videos/"+a:k==="s"?"#/kap/"+a+"/"+i:"#/rechnen/mat/"+a;
+const goRow=t=>'<div class="tgo">'+t.go.map(g=>{const [k,a,,l]=g,v=k==="v"&&VI[a];return '<a class="btn soft" href="'+goHref(g)+'">'+(k==="v"?"🎬 Video"+(v?" "+fmtSec(v.y||v.x?ytLen(v):v.sec):""):k==="s"?"📖 "+(l||"Lesen"):"🧮 3 bis 5 Aufgaben")+'</a>'}).join("")+'</div>';
+function taskHref(t){if(t.go)return goHref(t.go[0]);if(t.blk)return "#/block/"+t.ch;if(t.ch)return "#/kap/"+t.ch;if(t.v)return "#/videos/"+t.v;if(t.quiz)return "#/quiz/"+encodeURIComponent(JSON.stringify(t.quiz));if(t.exam)return "#/pruefung/"+t.exam;if(t.pod)return "#/medien/pod";if(t.url)return t.url;return ""}
 /* Symbol vor dem Aufgabentitel, ausser der Titel bringt schon eines mit (🔁 Wiederholung …) */
 const tIcon=t=>/^\p{Extended_Pictographic}/u.test(t.t)?"":(t.blk?"🧩":ICON[t.k]||"•")+" ";
 /* nx = nächste offene Aufgabe: hervorgehoben mit grossem Startknopf, sonst ist die ganze Zeile antippbar */
 function taskRow(t,nx){const s=t.s?subj(t.s):null,h=taskHref(t),dn=taskDone(t),ext=/^http/.test(h)?' target="_blank" rel="noopener"':"",part=t.blk&&!dn&&bSteps(t.ch).some(Boolean);
  const bd='<div class="tt">'+tIcon(t)+esc(t.t)+'</div><div class="mt xs mut">'+(s?'<span class="pill '+s.id+'">'+s.short+'</span>':"")+(t.blk?dots(t.ch):"")+(t.min?"<span>"+fmtMin(t.min)+"</span>":"")+(t.note?"<span>"+esc(t.note)+"</span>":"")+'</div>';
- return '<div class="task'+(dn?" done":"")+(nx?" nx":"")+'" data-t="'+t.id+'"'+(s?' style="--c:var(--'+s.id+')"':"")+'><button class="chk" data-tk="'+t.id+'" aria-label="'+(dn?"Nicht erledigt":"Erledigt")+'">'+(dn?"✓":"")+'</button>'+(h?'<a class="tb" href="'+h+'"'+ext+'>'+bd+'</a>':'<div class="tb">'+bd+'</div>')+(h?(nx?'<a class="btn go" style="background:var(--c,var(--acc))" href="'+h+'"'+ext+'>'+(part?"Weiter":"Start")+'</a>':'<a class="arr" href="'+h+'"'+ext+' aria-label="Öffnen">›</a>'):"")+'</div>'}
+ return '<div class="task'+(t.go?" hasgo":"")+(dn?" done":"")+(nx?" nx":"")+'" data-t="'+t.id+'"'+(s?' style="--c:var(--'+s.id+')"':"")+'><button class="chk" data-tk="'+t.id+'" aria-label="'+(dn?"Nicht erledigt":"Erledigt")+'">'+(dn?"✓":"")+'</button>'+(h?'<a class="tb" href="'+h+'"'+ext+'>'+bd+'</a>'+(t.go?goRow(t):""):'<div class="tb">'+bd+'</div>')+(h&&!t.go?(nx?'<a class="btn go" style="background:var(--c,var(--acc))" href="'+h+'"'+ext+'>'+(part?"Weiter":"Start")+'</a>':'<a class="arr" href="'+h+'"'+ext+' aria-label="Öffnen">›</a>'):"")+'</div>'}
 function bindTasks(root){$$("[data-tk]",root).forEach(b=>b.onclick=e=>{e.preventDefault();const id=b.dataset.tk;const was=ST.task[id];if(was)untick("task",id);else{ST.task[id]=Date.now();save();const t=allTasks().find(x=>x.id===id);xpOnce("t:"+id,10+Math.round((t?.min||0)/6))}rerender()})}
 /* Häkchen entfernen: Zeitpunkt merken, sonst käme das Häkchen beim Geräte-Abgleich vom anderen Gerät zurück */
 function untick(k,id,f){const o=f?ST[k][id]:ST[k];if(o)delete o[f||id];(ST.del=ST.del||{})[k+":"+id+(f?":"+f:"")]=Date.now();save()}
@@ -718,7 +724,7 @@ const qh=a=>"#/quiz/"+encodeURIComponent(JSON.stringify(a));
 const tile=(h,e,t,s)=>'<a class="tl" href="'+h+'"><span class="e" aria-hidden="true">'+e+'</span><b>'+t+'</b>'+(s?'<span class="xs mut">'+s+'</span>':"")+'</a>';
 const lrow=(h,e,t,s)=>'<a class="li" href="'+h+'"><span class="e" aria-hidden="true">'+e+'</span><span class="tx"><b>'+t+'</b><span class="xs mut">'+s+'</span></span><span class="go">›</span></a>';
 /* Offene Aufgaben aus vergangenen Tagen (ohne Wiederholungen und Geschäfts-Fragen, die gelten nur für ihren Tag) */
-const openOld=()=>Object.keys(D.plan||{}).filter(k=>k<today()).sort().flatMap(k=>D.plan[k].filter(t=>!taskDone(t)&&(t.blk||t.exam||t.v||t.ch)).map(t=>Object.assign({day:k},t)));
+const openOld=()=>Object.keys(D.plan||{}).filter(k=>k<today()).sort().flatMap(k=>D.plan[k].filter(t=>!taskDone(t)&&(t.blk||t.exam||t.v||t.ch||t.go)).map(t=>Object.assign({day:k},t)));
 views.heute=m=>{const k=today(),tasks=planFor(k),dr=dayRec(k),L=lvlOf(ST.xp),sk=streak(),n=new Date();
  const pct=Math.min(1,dr.xp/ST.goal),C=2*Math.PI*46,h=n.getHours(),hi=h<11?"Guten Morgen":h<17?"Hallo":"Guten Abend",ex=exDays();
  const open=tasks.filter(t=>!taskDone(t)),nx=open[0],left=open.reduce((a,t)=>a+(t.min||0),0),nb=nextBlock(),old=openOld();
