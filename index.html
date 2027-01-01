@@ -590,8 +590,8 @@ table.mkt td,table.mkt th{text-align:center;white-space:nowrap}table.mkt td.l{wh
 .tkd>summary{display:flex;justify-content:center;list-style:none}.tkd>summary::-webkit-details-marker{display:none}.tkt:empty{display:none}
 .mikb .q2{display:inline-flex;align-items:center;padding:0}.mikb .q2 sup{font-size:.72em;line-height:1;align-self:flex-start;margin-left:-2px;padding-right:3px;font-weight:800;color:var(--mat-t)}.mikb .q2 kbd+sup{margin-left:3px}
 /* Formelblatt (formeln.js) */
-.fbl{border:1px solid var(--line);border-left:4px solid var(--c,var(--mat));border-radius:var(--rs);padding:10px 12px;margin:12px 0}.fbf{font-size:1.2rem;text-align:center;padding:8px 0}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="d878474cf3";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+.fbl{border:1px solid var(--line);border-left:4px solid var(--c,var(--mat));border-radius:var(--rs);padding:10px 12px;margin:12px 0}.fbf{font-size:1.15rem;text-align:center;padding:6px 0;line-height:1.7;overflow-wrap:anywhere}.fbn{font-size:.85rem;font-weight:600;margin-top:8px}.fbk{border-style:dashed;border-left-style:solid;border-left-color:var(--warn,var(--mut))}.fbe{line-height:1.9}.fbd{margin-top:6px}.fbd summary::before{content:"▸";margin-right:7px}.fbd[open] summary::before{content:"▾"}.fbd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--mut)}.expl .fbl{background:var(--card)}
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="178fb29220";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -953,13 +953,13 @@ const qWhy=(q,a)=>{if(!q.w)return "";const z=i=>'<p><b>'+q.o[i].replace(/\.$/,""
 const qBox=(q,h)=>'<div class="q'+(/<p>|<ul|<ol|class="case"/.test(h)||h.replace(/<details[\s\S]*?<\/details>|<svg[\s\S]*?<\/svg>/g,"").replace(/<[^>]+>/g,"").length>230?" lang":"")+'">'+h+'</div>';
 function qCard(box,q,cb){window._curQ=q;const s=subj(q.s);const c=q.ch?chap(q.ch):null;let answered=false;
  let h='<div class="qmeta">'+(s?'<span class="pill '+s.id+'">'+s.short+'</span>':"")+(q.orig?'<span class="orig">⭐ Original</span>':"")+(c?'<span>'+esc(c.t)+'</span>':"")+'</div>';
- h+=qBox(q,q.q);let unsure=false;const US=q.t==="sc"||q.t==="mc"||q.t==="kp"?'<button class="unsure" id="qu" aria-pressed="false">🤷 <span>Weiss ich nicht, ich rate nur</span></button>':"";
+ h+=qBox(q,q.q)+fbQ(q,0,cur==="pruefung");let unsure=false;const US=q.t==="sc"||q.t==="mc"||q.t==="kp"?'<button class="unsure" id="qu" aria-pressed="false">🤷 <span>Weiss ich nicht, ich rate nur</span></button>':"";
  if(q.t==="sc"||q.t==="mc"){q._o=shuf(q.o.map((t,k)=>({t,i:k,ok:q.t==="sc"?k===0:q.a.includes(k)})));if(q.t==="mc")h+='<div class="xs mut">Mehrere Antworten möglich.</div>';h+=q._o.map((o,k)=>'<button class="opt" data-k="'+k+'"><span class="ok1">'+"ABCDEFGH"[k]+'</span><span>'+o.t+'</span></button>').join("")+US;if(q.t==="mc")h+='<button class="btn big" id="qc" style="margin-top:10px">Prüfen</button>'}
  else if(q.t==="kp"){h+='<div class="xs mut">Für jede Aussage: richtig (R) oder falsch (F)?</div>'+q.st.map((x,k)=>'<div class="kp" data-k="'+k+'"><div>'+x[0]+'</div><div class="rf"><button data-v="1" aria-label="Richtig">R</button><button data-v="0" aria-label="Falsch">F</button></div></div>').join("")+US+'<button class="btn big" id="qc" style="margin-top:10px">Prüfen</button>'}
  else{h+='<button class="btn soft" id="qs">Lösung anzeigen</button>'}
  h+='<div id="qx"></div>';box.innerHTML=h;runFigs(box);if(cur!=="pruefung")glWrap([$(".q",box),...$$(".kp>div:first-child",box)],glPre(q));
  const fin=(ok,partial,a)=>{if(answered)return;answered=true;const u=unsure;$("#qu",box)?.remove();$("#qc",box)?.remove();const prev=ST.q[q.id]?JSON.stringify(ST.q[q.id]):"";box._guess=null;grade(q,ok,u);xp(ok&&!u?(q.orig?15:10):2);
-  $("#qx",box).innerHTML='<div class="expl"><b>'+(u?(ok?"🤷 Richtig geraten!":"🤷 Geraten, leider falsch"):ok?"✅ Richtig!":partial?"🟡 Teilweise richtig":"❌ Leider falsch")+'</b>'+(u||!ok?'<div class="xs mut" style="margin-top:3px">'+(u?"Zählt als nicht gewusst. ":"")+'Kommt in deine <a href="#/schwach">Schwachstellen</a>.</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>'+tkQ(q):"")+qWhy(q,a)+'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref||q.src||"")+'</div>'+lkHTML(q,u||!ok)+'</div>';runFigs($("#qx",box));lkBind($("#qx",box),q);glWrap([$(".expl",box),$(".q",box),...$$(".opt>span:last-child,.kp>div:first-child",box)],q.g);
+  $("#qx",box).innerHTML='<div class="expl"><b>'+(u?(ok?"🤷 Richtig geraten!":"🤷 Geraten, leider falsch"):ok?"✅ Richtig!":partial?"🟡 Teilweise richtig":"❌ Leider falsch")+'</b>'+(u||!ok?'<div class="xs mut" style="margin-top:3px">'+(u?"Zählt als nicht gewusst. ":"")+'Kommt in deine <a href="#/schwach">Schwachstellen</a>.</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>'+fbQ(q,1,cur==="pruefung")+tkQ(q):"")+qWhy(q,a)+'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref||q.src||"")+'</div>'+lkHTML(q,u||!ok)+'</div>';runFigs($("#qx",box));lkBind($("#qx",box),q);glWrap([$(".expl",box),$(".q",box),...$$(".opt>span:last-child,.kp>div:first-child",box)],q.g);
   /* Richtig, aber eigentlich geraten: nachträglich als nicht gewusst zählen */
   if(ok&&!u&&US){const g=document.createElement("button");g.className="mini gss";g.textContent="🤷 War geraten";$(".expl",box).firstElementChild.insertAdjacentElement("afterend",g);g.onclick=()=>{ST.q[q.id]=prev?JSON.parse(prev):undefined;if(!prev)delete ST.q[q.id];const dr=dayRec(today());dr.q--;dr.ok--;grade(q,true,true);g.outerHTML='<div class="xs mut" style="margin-top:3px">🤷 Zählt als nicht gewusst und kommt in deine Schwachstellen.</div>';box._guess&&box._guess()}}
   cb&&cb(ok,u,a,partial);qShow(box)};
@@ -968,7 +968,7 @@ function qCard(box,q,cb){window._curQ=q;const s=subj(q.s);const c=q.ch?chap(q.ch
  if(q.t==="mc"){$$(".opt",box).forEach(b=>b.onclick=()=>{if(!answered)b.classList.toggle("sel")});$("#qc",box).onclick=()=>{if(answered)return;let all=true;$$(".opt",box).forEach((x,k)=>{const sel=x.classList.contains("sel"),ok=q._o[k].ok;if(ok){x.classList.add("ok");$(".ok1",x).textContent=sel?"✓":"!"}else if(sel){x.classList.add("no");$(".ok1",x).textContent="✗"}if(sel!==ok)all=false});fin(all,false,$$(".opt.sel",box).map(x=>q._o[x.dataset.k].i))}}
  if(q.t==="kp"){$$(".kp",box).forEach(r=>$$(".rf button",r).forEach(b=>b.onclick=()=>{if(answered)return;$$(".rf button",r).forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}));
   $("#qc",box).onclick=()=>{const rows=$$(".kp",box);const miss=rows.find(r=>!$(".sel",r));if(miss){toast("Bitte alle 4 Aussagen beantworten.");miss.scrollIntoView({block:"center",behavior:"smooth"});return}let n=0;rows.forEach((r,k)=>{const v=$(".sel",r).dataset.v==="1";const ok=v===q.st[k][1];if(ok)n++;r.classList.add(ok?"ok":"no");if(!ok)$('.rf button[data-v="'+(q.st[k][1]?1:0)+'"]',r).classList.add("sol")});fin(n===4,n===3,rows.map(r=>$(".sel",r).dataset.v).join(""))}}
- if(q.t==="op")$("#qs",box).onclick=()=>{$("#qs",box).remove();$("#qx",box).insertAdjacentHTML("beforebegin",'<div class="expl txt">'+q.a+tkQ(q)+lkHTML(q,false)+'</div><div class="row" id="qk" style="margin-top:12px"><b>Gewusst?</b><button class="btn soft" id="y">👍 Ja</button><button class="btn ghost" id="hy">Teilweise</button><button class="btn ghost" id="n">👎 Nein</button></div>');runFigs(box);lkBind(box,q);glWrap([$(".expl",box),$(".q",box)],q.g);const kn=(id,...a)=>$(id,box).onclick=()=>{$("#qk",box).remove();fin(...a)};kn("#y",true);kn("#hy",false,true);kn("#n",false)}}
+ if(q.t==="op")$("#qs",box).onclick=()=>{$("#qs",box).remove();$("#qx",box).insertAdjacentHTML("beforebegin",'<div class="expl txt">'+q.a+fbQ(q,1,cur==="pruefung")+tkQ(q)+lkHTML(q,false)+'</div><div class="row" id="qk" style="margin-top:12px"><b>Gewusst?</b><button class="btn soft" id="y">👍 Ja</button><button class="btn ghost" id="hy">Teilweise</button><button class="btn ghost" id="n">👎 Nein</button></div>');runFigs(box);lkBind(box,q);glWrap([$(".expl",box),$(".q",box)],q.g);const kn=(id,...a)=>$(id,box).onclick=()=>{$("#qk",box).remove();fin(...a)};kn("#y",true);kn("#hy",false,true);kn("#n",false)}}
 /* Tastatur am PC: 1–5 oder A–E wählt eine Antwort, Enter prüft oder geht weiter, 0 = weiss ich nicht */
 document.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||""))return;
  if(e.key==="Escape"&&OVS.length){OVS[OVS.length-1].close();return}
@@ -1698,8 +1698,8 @@ function awSol(t){const q=t.q,a=t.a;let h="";
  else if(q.t==="kp")h=q.st.map((y,i)=>{const v=a&&a[i]!=="-"&&a[i]!=null?a[i]==="1":null,ok=v===y[1];return '<div class="kp '+(ok?"ok":"no")+'"><div>'+y[0]+'</div><div class="rf">'+[true,false].map(b=>'<button tabindex="-1" aria-disabled="true" class="'+(v===b?"sel":"")+(!ok&&y[1]===b?" sol":"")+'" aria-label="'+(b?"Richtig":"Falsch")+(v===b?", deine Antwort":"")+(y[1]===b?", stimmt":"")+'">'+(b?"R":"F")+'</button>').join("")+'</div></div>'}).join("");
  const st=awSt(t),sc=t.pt===false?"":": "+sdP(t.g)+" von "+xmPn(t.p);
  const urteil=t.alt?"Vor dem Update beantwortet"+sc:t.u?(t.g>=t.p?"🤷 Richtig geraten":"🤷 Geraten, leider falsch")+sc:{ok:"✅ Richtig",gu:"",h:"🟡 Teilweise richtig",no:"❌ Leider falsch",le:"⬜ Nicht beantwortet"}[st]+sc;
- if(q.t==="op")return (t.x?'<div class="sdown"><span class="xs mut">Deine Antwort</span><div>'+esc(t.x).replace(/\n/g,"<br>")+'</div></div>':t.offen&&t.leer?'<p class="sm mut">Diese Aufgabe hast du nicht gelöst. Falls doch, wähle unten die Punkte.</p>':"")+'<div class="expl txt"><b>Lösung</b><div style="margin-top:4px">'+q.a+'</div>'+tkQ(q)+'</div>'+(t.alt?'<p class="sm"><b>'+urteil+'</b></p>':t.pt===false?'<p class="sm"><b>'+urteil+'</b></p>':xmRate(q,t.p,t.s))+'<div class="xs mut" style="margin-top:8px">Quelle: '+esc(q.ref||q.src||"")+'</div>'+awLk(q,!t.offen&&t.g<t.p);
- return h+'<div class="expl"><b>'+urteil+'</b>'+(t.l?'<div class="xs mut">⏰ nach Ablauf der Zeit</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>'+tkQ(q):"")+qWhy(q,a)+'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref||q.src||"")+'</div>'+lkHTML(q,t.g<t.p||t.u)+'</div>'}
+ if(q.t==="op")return (t.x?'<div class="sdown"><span class="xs mut">Deine Antwort</span><div>'+esc(t.x).replace(/\n/g,"<br>")+'</div></div>':t.offen&&t.leer?'<p class="sm mut">Diese Aufgabe hast du nicht gelöst. Falls doch, wähle unten die Punkte.</p>':"")+'<div class="expl txt"><b>Lösung</b><div style="margin-top:4px">'+q.a+'</div>'+fbQ(q,1,1)+tkQ(q)+'</div>'+(t.alt?'<p class="sm"><b>'+urteil+'</b></p>':t.pt===false?'<p class="sm"><b>'+urteil+'</b></p>':xmRate(q,t.p,t.s))+'<div class="xs mut" style="margin-top:8px">Quelle: '+esc(q.ref||q.src||"")+'</div>'+awLk(q,!t.offen&&t.g<t.p);
+ return h+'<div class="expl"><b>'+urteil+'</b>'+(t.l?'<div class="xs mut">⏰ nach Ablauf der Zeit</div>':"")+(q.e?'<div style="margin-top:6px">'+q.e+'</div>'+fbQ(q,1,1)+tkQ(q):"")+qWhy(q,a)+'<div class="xs mut" style="margin-top:6px">Quelle: '+esc(q.ref||q.src||"")+'</div>'+lkHTML(q,t.g<t.p||t.u)+'</div>'}
 /* Blatt mit einer Aufgabe, mit ‹ › zur nächsten; neu(t) = Punkte einer offenen Aufgabe geändert */
 function awOpen(I,i,neu){const ov=document.createElement("div");ov.className="lkov";let ch=false;ov.innerHTML='<div class="lksheet awsh"><div class="row lkhd"><button class="btn ghost" data-d="-1" aria-label="Vorherige Aufgabe">‹</button><b class="awsn"></b><button class="btn ghost" data-d="1" aria-label="Nächste Aufgabe">›</button><span class="sp"></span><button class="btn" id="awx">Schliessen</button></div><div class="lkbody"></div></div>';
  const X=ovOpen(ov,{onShut:()=>{if(ch)rerender()}}),B=$(".lkbody",ov);$("#awx",ov).onclick=()=>X.close();
@@ -3071,14 +3071,190 @@ function tkBtn(el,L,f,zeig,open,pro,sum){el.innerHTML='<button type="button" cla
  b.onclick=()=>{const o=!x.firstChild;b.setAttribute("aria-expanded",o);x.innerHTML=o?tkHTML(L,f,zeig,pro,sum):"";if(o){if(open)open();b.scrollIntoView({block:"nearest",behavior:"smooth"})}}}
 
 /* ---------- Formelblatt der Mathe-MEP (1.1.2027, Fabios Wunsch) ----------
-   Nur Formeln, die auf dem offiziellen Blatt stehen (Moodle, Ordner 2038574). Jede braucht einen Beleg (b). Unbelegtes nie aufnehmen.
-   FB[id] = {t Name, f Formel, z [[Zeichen, Bedeutung]], b Beleg}; FBT[Trainer-Typ] = [ids] */
+   Nur Formeln, die auf dem offiziellen Blatt stehen: /mnt/project-files/mathe/Formelsammlung-ABM1-HS26.pdf (4 Seiten, Moodle 2026HS_ABM1_00_formula_sheet).
+   Schreibweise wie auf dem Blatt. Was dort fehlt (NPV, IRR, q = 1 + i, Umkehrfunktion, Marktgleichgewicht, Gewinn, Mengen, Grenzwertregeln), bekommt keinen Kasten.
+   FB[id] = {s Seite, t Name wie auf dem Blatt, f Formel, z [[Zeichen, Bedeutung]], n Hinweis}
+   FBT[Trainer-Typ] = [ids] oder (p => [ids]); FBQ[Anfang der Frage-ID ohne «mat-»] = "id id", mit "!" erst bei der Lösung (die Formel wäre sonst die Antwort) */
+const fbA=mDn("a","n"),fbA1=mDn("a","1"),fbX0=mDn("x","0"),fbRF=mFr("q<sup>n</sup> − 1","q − 1"),fbL=x=>mDn("log","a")+"("+x+")",
+ fbN=["n","Platznummer oder Anzahl Zahlen"],fbQ1=["q","damit wird jedes Mal malgenommen"],fbK=[["K<sub>0</sub>","Geld am Anfang"],["K<sub>n</sub>","Geld nach n Jahren"],["i","Zins als Kommazahl, 2 % = 0.02"],["n","Anzahl Jahre"]],
+ fbR=[["r","die Zahlung, jedes Mal gleich"],["q","1 + Zins als Kommazahl, 2 % gibt 1.02"],["n","Anzahl Zahlungen"]],fbP=[["a, b","irgendwelche Zahlen"],["m, n","die Hochzahlen"]],fbLg=[["log<sub>a</sub>(c)","fragt: a hoch was gibt c?"],["ln","Logarithmus zur Zahl e, Taste ln"]],fbAb=[["f′","die Ableitung, also die Steigung der Kurve"]];
 const FB={
- rente:{t:"Rente (gleiche Zahlungen)",f:"r · "+mFr("q<sup>n</sup> − 1","q − 1"),z:[["r","die Zahlung, jedes Mal gleich"],["q","1 + Zins"],["n","Anzahl Zahlungen"]],n:"Das ist der Wert direkt nach der letzten Zahlung.",b:"content/chapters/mat-3.js, offizielle Lösungen Moodle"},
- scheitel:{t:"Scheitelpunkt",f:"S = (− "+mFr("b","2a")+" , c − "+mFr("b²","4a")+")",z:[["a","Zahl vor x²"],["b","Zahl vor x"],["c","Zahl ohne x"]],b:"content/questions/mathe-mep.js, Midterm-Training Aufgabe 5"}
+ binom:{s:1,t:"Binomische Formeln",f:"(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²<br>a² − b² = (a + b)(a − b)",z:[["a, b","irgendwelche Zahlen oder Teile wie 2x"]]},
+ potm:{s:1,t:"Potenzen mit gleicher Basis",f:"a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup><br>"+mFr("a<sup>m</sup>","a<sup>n</sup>")+" = a<sup>m−n</sup><br>(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup>",z:fbP},
+ potw:{s:1,t:"Wurzel und Bruch als Potenz",f:"a<sup>−n</sup> = "+mFr("1","a<sup>n</sup>")+"<br>a<sup>m/n</sup> = <sup>n</sup>√(a<sup>m</sup>)",z:[["n","bei der Wurzel: die kleine Zahl vorne (ohne Zahl ist es 2)"],["m","die Hochzahl unter der Wurzel"]]},
+ logd:{s:1,t:"Logarithmus",f:fbL("c")+" = x ⇔ a<sup>x</sup> = c",z:fbLg.slice(0,1)},
+ logu:{s:1,t:"Logarithmus einer Potenz",f:fbL("u<sup>v</sup>")+" = v · "+fbL("u"),z:[["v","die gesuchte Hochzahl, sie kommt nach vorne"],["u","die Zahl, die hoch v genommen wird"]],n:"Gilt für jeden Logarithmus, auch für ln."},
+ logr:{s:1,t:"Logarithmus von Mal und Durch",f:fbL("u · v")+" = "+fbL("u")+" + "+fbL("v")+"<br>"+mDn("log","a")+"("+mFr("u","v")+") = "+fbL("u")+" − "+fbL("v"),z:[["u, v","irgendwelche Zahlen grösser als 0"]],n:"Gilt für jeden Logarithmus, auch für ln."},
+ logw:{s:1,t:"Basiswechsel",f:fbL("c")+" = "+mFr("ln(c)","ln(a)"),z:fbLg},
+ logn:{s:1,t:"Logarithmus und Potenz heben sich auf",f:fbL("a<sup>n</sup>")+" = n<br>a<sup>log<sub>a</sub>(c)</sup> = c",z:fbLg.slice(0,1),n:"Mit ln und e genau gleich: ln(e<sup>n</sup>) = n."},
+ quad:{s:1,t:"Quadratische Gleichung (Mitternachtsformel)",f:"ax² + bx + c = 0<br>x<sub>1</sub>, x<sub>2</sub> = "+mFr("−b ± √(b² − 4ac)","2a"),z:[["a","Zahl vor x²"],["b","Zahl vor x"],["c","Zahl ohne x"],["±","einmal mit +, einmal mit −: gibt zwei Lösungen"]]},
+ ari:{s:1,t:"Arithmetische Folge",f:fbA+" = "+fbA1+" + (n − 1)d",z:[[fbA,"Zahl auf Platz n"],[fbA1,"erste Zahl"],["d","so viel kommt jedes Mal dazu"]]},
+ aris:{s:1,t:"Summe einer arithmetischen Folge",f:fbA1+" + … + "+fbA+" = "+mFr("n","2")+"("+fbA1+" + "+fbA+")",z:[[fbA1,"erste Zahl"],[fbA,"letzte Zahl"],["n","wie viele Zahlen es sind"]]},
+ geo:{s:1,t:"Geometrische Folge",f:fbA+" = "+fbA1+" · q<sup>n−1</sup>",z:[[fbA,"Zahl auf Platz n"],[fbA1,"erste Zahl"],fbQ1]},
+ georek:{s:1,t:"Folgen rekursiv (jede Zahl aus der vorherigen)",f:"arithmetisch: "+mDn("a","n+1")+" = "+fbA+" + d<br>geometrisch: "+mDn("a","n+1")+" = "+fbA+" · q",z:[[mDn("a","n+1"),"die nächste Zahl"],["d","so viel kommt dazu"],fbQ1]},
+ geos:{s:1,t:"Summe einer geometrischen Folge",f:"a + aq + … + aq<sup>n−1</sup> = a · "+fbRF,z:[["a","erste Zahl"],fbQ1,["n","wie viele Zahlen es sind"]]},
+ geor:{s:1,t:"Geometrische Reihe (hört nie auf)",f:"a + aq + aq² + … = a · "+mFr("1","1 − q"),z:[["a","erste Zahl"],fbQ1],n:"Gilt nur für q zwischen −1 und 1."},
+ einf:{s:2,t:"Einfache Verzinsung",f:"K<sub>n</sub> = K<sub>0</sub> · (1 + n · i)",z:fbK},
+ zins:{s:2,t:"Zinseszins",f:"K<sub>n</sub> = K<sub>0</sub> · (1 + i)<sup>n</sup>",z:fbK},
+ stet:{s:2,t:"Stetige Verzinsung",f:"K<sub>n</sub> = K<sub>0</sub> · e<sup>i·n</sup>",z:fbK.concat([["e","feste Zahl, etwa 2.718, Taste e<sup>x</sup>"]])},
+ zeit:{s:2,t:"Zeitwert einer Zahlung z",f:"z · q<sup>T−t</sup>",z:[["z","die Zahlung"],["q","1 + Zins als Kommazahl, 2 % gibt 1.02"],["T","Jahr, auf das du rechnest (heute = 0)"],["t","Jahr, in dem gezahlt wird"]],n:"Für den Wert heute ist T = 0. Die Hochzahl wird dann minus, das heisst: durch q<sup>t</sup> teilen."},
+ rg:{s:2,t:"Rente, Grundformel",f:"r · "+fbRF,z:fbR,n:"Das ist der Wert direkt nach der letzten Zahlung."},
+ rn:{s:2,t:"Rentenendwert nachschüssig",f:"R<sub>n</sub> = r · "+fbRF,z:fbR.concat([["R<sub>n</sub>","Geld direkt nach der letzten Zahlung"]])},
+ rb:{s:2,t:"Rentenbarwert nachschüssig",f:"R<sub>0</sub> = r · "+fbRF+" · q<sup>−n</sup>",z:fbR.concat([["R<sub>0</sub>","Wert heute, ein Jahr vor der ersten Zahlung"]])},
+ vn:{s:2,t:"Rentenendwert vorschüssig",f:"R<sub>n</sub> = r · "+fbRF+" · q",z:fbR.concat([["R<sub>n</sub>","Geld ein Jahr nach der letzten Zahlung"]])},
+ vb:{s:2,t:"Rentenbarwert vorschüssig",f:"R<sub>0</sub> = r · "+fbRF+" · q<sup>−(n−1)</sup>",z:fbR.concat([["R<sub>0</sub>","Wert heute, die erste Zahlung ist sofort"]])},
+ en:{s:2,t:"Ewige Rente nachschüssig",f:"R<sub>0</sub> = r · "+mFr("1","q − 1"),z:fbR.slice(0,2).concat([["R<sub>0</sub>","so viel Kapital braucht es heute"]]),n:"q − 1 ist einfach der Zins als Kommazahl."},
+ ev:{s:2,t:"Ewige Rente vorschüssig",f:"R<sub>0</sub> = r · "+mFr("1","q − 1")+" · q",z:fbR.slice(0,2).concat([["R<sub>0</sub>","so viel Kapital braucht es heute"]]),n:"q − 1 ist einfach der Zins als Kommazahl."},
+ euler:{s:2,t:"Euler’sche Zahl",f:"e = lim<sub>n→∞</sub> (1 + "+mFr("1","n")+")<sup>n</sup>",z:[["e","feste Zahl, etwa 2.718"]],n:"Auf dem Blatt steht nur der Fall mit 1/n."},
+ lin:{s:2,t:"Lineare Funktion",f:"f(x) = mx + b",z:[["m","Steigung: so viel geht es pro Schritt nach rechts hinauf"],["b","Höhe bei x = 0"]],n:"In der App heisst die Steigung oft a statt m."},
+ pkt:{s:2,t:"Punkt-Steigungsform",f:"f(x) = y<sub>0</sub> + m(x − "+fbX0+")",z:[["m","Steigung"],[fbX0+", y<sub>0</sub>","ein Punkt auf der Geraden"]]},
+ tan:{s:2,t:"Punkt-Steigungsform (damit baust du die Tangente)",f:"f(x) = y<sub>0</sub> + m(x − "+fbX0+")",z:[["m","Steigung, bei der Tangente ist das f′("+fbX0+")"],[fbX0,"die Stelle aus der Aufgabe"],["y<sub>0</sub>","die Höhe dort, also f("+fbX0+")"]]},
+ sch:{s:2,t:"Scheitelpunkt",f:"S = (u, v) = (−"+mFr("b","2a")+" , c − "+mFr("b²","4a")+")",z:[["a","Zahl vor x²"],["b","Zahl vor x"],["c","Zahl ohne x"]]},
+ spf:{s:2,t:"Scheitelpunktform",f:"f(x) = a(x − u)² + v",z:[["u, v","der Scheitelpunkt, also der höchste oder tiefste Punkt"],["a","Zahl vor der Klammer, plus = Tal, minus = Hügel"]]},
+ nsf:{s:2,t:"Nullstellenform",f:"f(x) = a(x − x<sub>1</sub>)(x − x<sub>2</sub>)",z:[["x<sub>1</sub>, x<sub>2</sub>","die Nullstellen"],["a","Zahl vor x²"]]},
+ nsk:{s:2,t:"Nullstellenform",f:"f(x) = a(x − x<sub>1</sub>)(x − x<sub>2</sub>)",z:[["x<sub>1</sub>, x<sub>2</sub>","die Nullstellen"],["a","eine Zahl, die du mit einem Punkt ausrechnest"]],n:"Auf dem Blatt steht sie für quadratische Funktionen. Bei einer kubischen Funktion kommt eine dritte Klammer dazu."},
+ wach:{s:2,t:"Exponentielles Wachstum",f:"f(t) = a · b<sup>t</sup>",z:[["a","Startwert"],["b","damit wird pro Zeitschritt malgenommen, plus 3 % gibt 1.03"],["t","Zeit"]]},
+ logi:{s:2,t:"Logistische Funktion",f:"f(x) = "+mFr("a","1 + b · e<sup>−c·x</sup>"),z:[["a","Sättigungswert, die Grenze nach oben"],[mFr("a","1 + b"),"Startwert bei x = 0"],["c","wie schnell es wächst"]]},
+ dq:{s:3,t:"Differenzenquotient",f:"m = "+mFr("Δf","Δx")+" = "+mFr("f(x<sub>2</sub>) − f(x<sub>1</sub>)","x<sub>2</sub> − x<sub>1</sub>"),z:[["m","Steigung der Geraden durch zwei Punkte"],["Δ","Unterschied"]]},
+ dl:{s:3,t:"Differentialquotient",f:"f′(x) = lim<sub>Δx→0</sub> "+mFr("f(x + Δx) − f(x)","Δx"),z:[["f′(x)","Steigung genau an der Stelle x"],["Δx","Abstand zum zweiten Punkt, wird immer kleiner"]]},
+ apot:{s:3,t:"Potenzregel",f:"f(x) = x<sup>r</sup> → f′(x) = r · x<sup>r−1</sup>",z:fbAb.concat([["r","die Hochzahl, auch minus oder ein Bruch"]])},
+ afak:{s:3,t:"Faktorregel und Summenregel",f:"f(x) = c · g(x) → f′(x) = c · g′(x)<br>f(x) = u(x) ± v(x) → f′(x) = u′(x) ± v′(x)",z:[["c","eine Zahl davor, sie bleibt stehen"],["u, v","die einzelnen Teile, jeder wird für sich abgeleitet"]]},
+ aprod:{s:3,t:"Produktregel",f:"f(x) = u(x) · v(x)<br>f′(x) = u′(x) · v(x) + u(x) · v′(x)",z:[["u, v","die beiden Klammern"],["u′, v′","ihre Ableitungen"]]},
+ ext:{s:3,t:"Extremstelle",f:"f′("+fbX0+") = 0 und f″("+fbX0+") ≠ 0",z:[[fbX0,"die Stelle mit dem höchsten oder tiefsten Punkt"],["f″","die Ableitung nochmals abgeleitet: minus = Maximum, plus = Minimum"]]},
+ kru:{s:3,t:"Krümmungsverhalten",f:"konkav: f″(x) ≤ 0<br>konvex: f″(x) ≥ 0",z:[["f″","die Ableitung nochmals abgeleitet"],["konkav","gebogen wie ein Hügel"],["konvex","gebogen wie ein Tal"]]},
+ bo:{s:4,t:"Betriebsoptimum",f:"k(x) = "+mFr("K(x)","x")+" = K′(x)",z:[["k(x)","Stückkosten"],["K(x)","Gesamtkosten"],["K′(x)","die Ableitung der Gesamtkosten"]]},
+ bok:{s:4,t:"Stückkosten",f:"k(x) = "+mFr("K(x)","x"),z:[["k(x)","Kosten pro Stück"],["K(x)","Gesamtkosten"],["x","Anzahl Stück"]]},
+ /* s:0 = steht NICHT auf dem Blatt, eigener Kasten «musst du können» */
+ npv:{s:0,t:"NPV (Kapitalwert)",f:"NPV = −I + "+mFr("z<sub>1</sub>","q")+" + "+mFr("z<sub>2</sub>","q²")+" + …",z:[["I","Investition heute, darum mit Minus"],["z<sub>1</sub>, z<sub>2</sub>","Rückfluss nach 1 Jahr, nach 2 Jahren"],["q","1 + Zins als Kommazahl, 2 % gibt 1.02"]],n:"Jeder Teil ist ein Zeitwert vom Formelblatt, auf heute gerechnet. Grösser als 0 heisst: lohnt sich."},
+ irr:{s:0,t:"IRR: der Zins, bei dem der NPV genau 0 ist",f:"−I + "+mFr("z<sub>1</sub>","q")+" + "+mFr("z<sub>2</sub>","q²")+" + … = 0<br>IRR = q − 1",z:[["I","Investition heute, darum mit Minus"],["z<sub>1</sub>, z<sub>2</sub>","Rückfluss nach 1 Jahr, nach 2 Jahren"],["q","1 + Zins, hier gesucht"]]},
+ irx:{s:0,t:"Der Trick mit x = 1/q",f:"z<sub>2</sub> · x² + z<sub>1</sub> · x − I = 0<br>q = "+mFr("1","x")+" , IRR = q − 1",z:[["x","1 geteilt durch q"]],e:"Durch q teilen ist dasselbe wie mal "+mFr("1","q")+". Diesen Bruch nennt man kurz x. Aus "+mFr("z<sub>1</sub>","q")+" wird so z<sub>1</sub> · x, und aus "+mFr("z<sub>2</sub>","q²")+" wird z<sub>2</sub> · x². Jetzt ist es eine quadratische Gleichung, und die Lösungsformel vom Blatt passt: a ist z<sub>2</sub>, b ist z<sub>1</sub>, c ist −I. Nimm die positive Lösung."}
 };
-const FBT={mrente:["rente"],mrentew:["rente"],mkredit:["rente"],mraten:["rente"],msch:["scheitel"]};
-const fbHTML=id=>(FBT[id]||[]).map(k=>{const F=FB[k];return '<div class="fbl"><div class="sm"><b>📄 Im Formelblatt:</b> '+F.t+'</div><div class="fbf">'+F.f+'</div><div class="mil sm">'+F.z.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+(F.n?'<div class="sm mut">'+F.n+'</div>':"")+'</div>'}).join("");
+const FBT={
+ marith:["ari"],mgeo:["geo"],msum:["ari","aris"],mgsum:["geos"],mreihe:["geor"],
+ mzins:p=>p.v===3?["zins","logu"]:["zins"],mbar:["zeit"],mnpv:["zeit","npv"],mirr:["zeit","quad","irr","irx"],mrente:p=>p.v?["vn","vb"]:["rn","rb"],mrentew:["rg","zeit"],mewig:p=>[p.v?"ev":"en"],mkredit:["rb"],mraten:p=>[p.v?"rb":"rn","logu"],
+ mger:["lin","dq"],msch:["sch","spf"],mnull:["quad"],mspk:["spf"],mkub:["nsk"],mexp:["logn"],mpot:["potm","potw"],
+ mgew:["quad","sch"],mstk:["bo"],mlogi:["logi","logn"],mdiff:["dq"],mabl:["apot","afak"],mablw:["potw","apot"],mtan:["apot","tan"],mwaag:["apot","quad"]};
+const FBQ=(t=>{const o={};t.trim().split("\n").forEach(l=>{const[a,b]=l.split("=");a.trim().split(/\s+/).forEach(k=>o[k]=b.trim())});return o})(`
+8f23 7dd3 4098=ari aris
+6d6d d121=ari
+580f=geo
+09ef=ari geo geos geor
+136861=ari aris geo geor
+704e=aris
+5f36 50ca cb2d=geo
+bdda c4cb=! geor
+2b53 4197 1783 6464 6b4b=geor
+eb5f 8f0e bdcf=geo ari
+3178 c4d7 e70c=georek geo
+3245 aa3998=geo
+5b8d ca5450=ari aris
+db91=georek geos geor
+0717=geos ari aris
+c650=geo geos
+66df=ari
+2bf6=euler
+dc60=geos
+522f=aris geo geos geor
+2d79=geor
+a99b=zins rn zeit npv
+8279=zins vn logu
+123c 43fd=zins
+d17e=! zins
+04b1 d8c6=rg zeit
+b65d a9a2 f158 b36d 380c 69a6=zeit
+28d9=zeit npv
+d127=zeit irr
+ce90=zeit quad
+9542=zeit npv
+dee8=rb irr
+f2a2=rb logu
+4cec=rn rb
+8dd6=ev en
+6518=vb
+69ca=rn
+f2de 2b1d=zins einf
+f601=zins rb logu
+3474=zeit rn logu
+8765=rg zeit
+3faf=zins logu
+3f53=stet zins logu
+d689b7=zins
+f46c=zeit quad npv irr irx
+cb83=zeit npv
+7124 486b=! rn vn
+7f5a 47ed=en
+d36c=rn rb
+265f=en ev
+c0bd=rn logu
+770a=rb logu
+2188=sch spf quad logn
+1c12=lin dq quad wach
+7bd5 20e4=sch spf
+1dca=! logr
+b8cf 2d4e 6df7 4365=potm potw
+c505=potm potw logn
+c008=logd
+14ae 734b fcbf=spf
+912d=dq lin spf
+f980=logn
+ec98=nsk
+3f95=nsk
+50da 3c7f=lin pkt
+f4ed 7313=sch
+6b21=sch spf nsf
+fe04=logn
+7201=logr logw
+45da=quad
+b46c=lin
+916e=dq pkt
+e1fd=sch spf nsf quad
+0ea7=quad
+2831 88bb=binom
+118b=logn potm
+801a=wach stet logn
+b850=logd
+f46d=spf
+eba8=sch logi
+506e=quad sch bo
+4f5d=! logi
+b662=wach logu
+f7d8 d0f2=nsf
+1b09 79e4 6cee a9c6 02f4 342a=logi logn
+7508 7f98=bok
+ecb6 84f6 20d2=quad
+e016 7fd4=bok sch
+605b=apot afak aprod tan
+b171=potw apot afak tan
+053f=apot
+9c80 1d9e e8eb d63b 35db b50f cce0 a64d 453c=potw apot afak
+4fb2=! dl
+dd81 f16d 6926 4c5f 0277=apot afak tan
+e4f5=potw apot tan
+e9d0 3b5e=dq
+aada=apot quad tan
+c348=potw apot afak aprod
+44e2=dq apot
+80a8 9402=dq binom
+3905=dl potw
+e3a8=potw apot ext
+bb62=kru
+35cf=sch
+3220 be32=apot
+256e=logn
+a400=binom
+b684=quad
+3e20=spf
+cce8=lin
+`);
+const fbTeil=(L,kopf,kl,zu)=>{const m=L.length>1,leg=L.map(F=>(m?'<div class="fbn">'+F.t+'</div>':"")+'<div class="mil sm">'+F.z.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+(F.n?'<div class="sm mut">'+F.n+'</div>':"")).join("");
+ return '<div class="fbl'+kl+'"><div class="sm">'+kopf+'</div>'+L.map(F=>'<div class="fbn">'+F.t+'</div><div class="fbf">'+F.f+'</div>'+(F.e?'<div class="sm fbe">'+F.e+'</div>':"")).join("")+(zu||m?'<details class="sm fbd"><summary>Was heissen die Buchstaben?</summary>'+leg+'</details>':leg)+'</div>'};
+const fbBox=(ids,zu)=>{const L=ids.map(k=>FB[k]),A=L.filter(F=>F.s),B=L.filter(F=>!F.s);return (A.length?fbTeil(A,'<b>📄 Steht auf dem Formelblatt</b> <span class="mut">(Seite '+[...new Set(A.map(F=>F.s))].sort().join(", ").replace(/, (\d)$/," und $1")+')</span>',"",zu):"")+(B.length?fbTeil(B,'<b>🧠 Nicht auf dem Blatt: musst du können</b>'," fbk",zu):"")};
+/* Rechentrainer: neu() löscht t.p, darum werden die passenden Formeln dort gewählt und in t.fb behalten. Aufgaben von vor dem Update haben kein t.fb. */
+const fbWahl=(id,p)=>{const x=FBT[id];return x?typeof x==="function"?x(p):x:[]};
+const fbHTML=(id,fb)=>fbBox(fb||(typeof FBT[id]==="function"?[]:FBT[id]||[]));
+/* Fragen: wo 0 = bei der Frage, 1 = bei der Lösung. In einer Prüfung steht der Kasten erst bei der Lösung, sonst wäre er ein Tipp. */
+const fbIds=q=>{if(!/^mat-/.test(q.id))return null;const h=q.id.slice(4),k=FBQ[h.slice(0,4)]!==undefined?h.slice(0,4):h.slice(0,6),v=FBQ[k];return v?{spaet:v[0]==="!",ids:v.replace("!","").trim().split(" ")}:null};
+const fbQ=(q,wo,pr)=>{const x=fbIds(q);return x&&(x.spaet||!!pr?1:0)===wo?fbBox(x.ids,1):""};
 
 /* ---------- Rechentrainer (26.12.) ----------
    Aufgabentypen: rechnen-typen.js (BWL, Mathe) und rechnen-legal.js (Fristen und Beträge). Hier stehen Eingabe, Kontrolle, Lösungsweg, Übersicht und Taschenrechner.
@@ -3135,12 +3311,12 @@ const rtCh=c=>esc(chap(c).t.split(": ")[0]);
 function rtPick(L,last){const P=L.filter(t=>!last.includes(t.id));const W=(P.length?P:L).map(t=>{const r=rtSt(t.id);return [t,(t.mep?1.6:1)*(r.l>=3?.2:r.n&&!r.l?1.8:r.n?.9:1.2)]});let x=Math.random()*W.reduce((a,w)=>a+w[1],0);for(const [t,w] of W)if((x-=w)<=0)return t;return W[0][0]}
 function rtRun(m,s,id){const one=RTT.find(t=>t.id===id),mix=one?null:RTT.filter(t=>t.s===s&&(id==="mix"||(id==="mep"?t.mep:t.ch===id||t.ch+"."+t.si===id)));if(!one&&!mix.length)return go("#/rechnen");
  const key=s+"/"+id;let R=RTL.get()[key];
- const neu=(T,last)=>{const t=T.gen();t.tk=tkMake(T.id,t.p,t.f);t.tp=tkPro(T.id,t.p);delete t.p;t.f.forEach(f=>{if(f.k==="opt")f.sh=f.fix?f.fix.slice():shuf(f.o)});R={id:T.id,t,v:t.f.map(f=>f.k==="set"?[]:""),s:t.f.map(()=>0),m:t.f.map(()=>""),w:0,tip:0,end:0,last:[T.id,...(last||[])].slice(0,Math.min(4,mix?mix.length-1:1)),c:R?R.c||0:0};RTL.set(key,R)};
+ const neu=(T,last)=>{const t=T.gen();t.tk=tkMake(T.id,t.p,t.f);t.tp=tkPro(T.id,t.p);t.fb=fbWahl(T.id,t.p);delete t.p;t.f.forEach(f=>{if(f.k==="opt")f.sh=f.fix?f.fix.slice():shuf(f.o)});R={id:T.id,t,v:t.f.map(f=>f.k==="set"?[]:""),s:t.f.map(()=>0),m:t.f.map(()=>""),w:0,tip:0,end:0,last:[T.id,...(last||[])].slice(0,Math.min(4,mix?mix.length-1:1)),c:R?R.c||0:0};RTL.set(key,R)};
  if(!R||!RTT.some(t=>t.id===R.id))neu(one||rtPick(mix,[]));
  const draw_=()=>{const T=RTT.find(t=>t.id===R.id),t=R.t,save_=()=>RTL.set(key,R);window._curRt=()=>({t:T.t,q:t.q,kv:t.kv,st:t.st});
   const leg=T.s==="leg",nb=leg?iaNb:x=>x;m.innerHTML=topS(one?(leg?"Fälle: ":"Rechnen: ")+subj(T.s).short:id==="mep"?"⭐ MEP-Aufgaben "+subj(s).short:id==="mix"?(leg?"Gemischte Fälle: ":"Gemischt rechnen: ")+subj(s).short:/\.\d+$/.test(id)?strip(chap(T.ch).sec[T.si].h):(leg?"Gemischte Fälle: ":"Gemischt rechnen: ")+rtCh(id))+'<div class="rt" style="--c:var(--'+T.s+');--ct:var(--'+T.s+'-t)"><div class="rth"><div><h1>'+T.t+'</h1><div class="xs mut">'+rtCh(T.ch)+(T.mep?' · ⭐ '+esc(T.mep):"")+'</div></div>'+rtDots(T.id)+'</div>'
    +'<div class="card"><div class="q">'+nb(t.q)+'</div>'+(t.kv.length?'<table class="kv">'+t.kv.map(x=>'<tr><td>'+x[0]+'</td><td'+(strip(x[1]).length>15?' class="wr"':"")+'>'+x[1]+'</td></tr>').join("")+'</table>':"")
-   +fbHTML(T.id)+'<div class="rtf">'+t.f.map((f,i)=>'<div class="rtin'+(f.k?" ch":"")+'" data-i="'+i+'"><label'+(f.k?"":' for="rt'+i+'"')+'>'+f.l+'</label>'+(f.k==="opt"?'<div class="rto'+(f.o.length===3&&f.o.every(x=>strip(x).length<10)?" s3":f.o.every(x=>strip(x).length<15)?" s2":"")+'">'+f.sh.map((x,j)=>'<button type="button" data-o="'+j+'">'+nb(x)+'</button>').join("")+'</div>':f.k==="set"?'<div class="rto st">'+f.all.map(x=>'<button type="button" data-z="'+x+'">'+nk(x)+'</button>').join("")+'</div>'
+   +fbHTML(T.id,t.fb)+'<div class="rtf">'+t.f.map((f,i)=>'<div class="rtin'+(f.k?" ch":"")+'" data-i="'+i+'"><label'+(f.k?"":' for="rt'+i+'"')+'>'+f.l+'</label>'+(f.k==="opt"?'<div class="rto'+(f.o.length===3&&f.o.every(x=>strip(x).length<10)?" s3":f.o.every(x=>strip(x).length<15)?" s2":"")+'">'+f.sh.map((x,j)=>'<button type="button" data-o="'+j+'">'+nb(x)+'</button>').join("")+'</div>':f.k==="set"?'<div class="rto st">'+f.all.map(x=>'<button type="button" data-z="'+x+'">'+nk(x)+'</button>').join("")+'</div>'
      :'<div class="rtx">'+(f.neg?'<button type="button" class="kx" data-x="±" aria-label="Vorzeichen wechseln">±</button>':"")+(f.fr?'<button type="button" class="kx" data-x="/" aria-label="Bruchstrich">⁄</button>':"")+'<input id="rt'+i+'" inputmode="decimal" enterkeyhint="next" autocomplete="off" autocorrect="off" spellcheck="false">'+(f.u?'<span class="un">'+f.u+'</span>':"")+'</div>')+'<div class="rtm" role="status"></div></div>').join("")+'</div>'
    +'<div id="rtact"></div></div><div id="rtres"></div></div>';
   const box=i=>$('.rtin[data-i="'+i+'"]',m),A=$("#rtact",m),Z=$("#rtres",m);let foc=t.f.findIndex(f=>!f.k);
