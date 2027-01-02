@@ -591,8 +591,8 @@ table.mkt td,table.mkt th{text-align:center;white-space:nowrap}table.mkt td.l{wh
 .tkd>summary{display:flex;justify-content:center;list-style:none}.tkd>summary::-webkit-details-marker{display:none}.tkt:empty{display:none}
 .mikb .q2{display:inline-flex;align-items:center;padding:0}.mikb .q2 sup{font-size:.72em;line-height:1;align-self:flex-start;margin-left:-2px;padding-right:3px;font-weight:800;color:var(--mat-t)}.mikb .q2 kbd+sup{margin-left:3px}
 /* Formelblatt (formeln.js) */
-.fbl{border:1px solid var(--line);border-left:4px solid var(--c,var(--mat));border-radius:var(--rs);padding:10px 12px;margin:12px 0}.fbf{font-size:1.15rem;text-align:center;padding:6px 0;line-height:1.7;overflow-wrap:anywhere}.fbn{font-size:.85rem;font-weight:600;margin-top:8px}.fbk{border-style:dashed;border-left-style:solid;border-left-color:var(--warn,var(--mut))}.fbe{line-height:1.9}.fbd{margin-top:6px}.fbd summary::before{content:"▸";margin-right:7px}.fbd[open] summary::before{content:"▾"}.fbd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--mut)}.expl .fbl{background:var(--card)}
-</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="fdcd5f5a5e";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
+.fbl{border:1px solid var(--line);border-left:4px solid var(--c,var(--mat));border-radius:var(--rs);padding:10px 12px;margin:12px 0}.fbf{font-size:1.15rem;text-align:center;padding:6px 0;line-height:1.7;overflow-wrap:anywhere}.fbn{font-size:.85rem;font-weight:600;margin-top:8px}.fbk{border-width:2px;border-left-width:6px;border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--card))}.expl .fbk{background:color-mix(in srgb,var(--warn) 9%,var(--card))}.fbh{font-weight:750}.fbh span{font-weight:500;font-size:.85rem;color:var(--mut);margin-left:4px}.fbs{margin-top:18px}.fbs .fbn{margin-top:0}.fbr{padding:8px 0;border-top:1px solid var(--line)}.fbr:first-of-type{border-top:0}.fbr .fbf{text-align:left;padding:2px 0 0}.fbal{display:inline-flex;min-height:36px;align-items:center}.fbx{border-top:1px solid var(--line)}.fbx>summary{cursor:pointer;padding:8px 0;min-height:46px;display:flex;align-items:center;font-weight:600;list-style:none;gap:10px}.fbx>summary::-webkit-details-marker{display:none}.fbx>summary::after{content:"▸";margin-left:auto;color:var(--mut)}.fbx[open]>summary::after{content:"▾"}.fbx[open]{padding-bottom:10px}.fbk0{border:2px solid var(--warn)}.fbk0 h3,.fbk0+.card h3{margin:20px 0 4px}.fbkt{display:flex;gap:12px;align-items:center;border:2px solid var(--warn);border-radius:var(--rs);background:var(--card);padding:10px 14px;margin:0 0 14px;color:inherit;text-decoration:none}.fbkt .tx{flex:1}@media(min-width:700px){.fbr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:center}.fbr .fbe{grid-column:1/-1}}.fbe{line-height:1.9}.fbd{margin-top:6px}.fbd summary::before{content:"▸";margin-right:7px}.fbd[open] summary::before{content:"▾"}.fbd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--mut)}.expl .fbl{background:var(--card)}
+</style></head><body><main><div class="splash"><img class="logo" src="icon-192.png?t3" alt="" width="104" height="104"><span>lade Lernstoff<i></i></span></div></main><script>window.APPV="d6b1aa485f";/* Lern-App Engine (Claude, Dez 2026). DATA wird entschlüsselt geladen, Fortschritt in localStorage. */
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -822,7 +822,7 @@ views.fach=(m,id)=>{const s=subj(id);if(!s)return go("#/faecher");WK=weakBy();
  let o=top(s.name,true)+'<div class="sm mut" style="margin:-6px 0 12px">'+esc(s.full)+' · <b>'+(dd>1?"Prüfung in "+dd+" Tagen":dd===1?"Prüfung morgen":dd===0?"Prüfung heute":"Prüfung vorbei")+'</b></div>';
  const t4=(h,e,t,d)=>'<a class="tl" href="'+h+'"><span class="e" aria-hidden="true">'+e+'</span><b>'+t+'</b>'+(d?'<i class="nd" aria-label="'+d+'"></i>':"")+'</a>';
  o+='<div class="tl4">'+t4("#/inhalt/"+s.id,"🗺️","Überblick")+t4("#/lernen/"+encodeURIComponent(JSON.stringify({s:s.id})),"🧠","Lernmodus")+t4(qh({mode:"orig",s:s.id}),"❓","Fragen")+(s.exams?.length?t4("#/pruefung/"+s.id,"🏁","Probe"):"")
-  +(s.sheet?t4("#/spick/"+s.id,"🗒️","Spickzettel"):"")+(D.glossar?t4("#/glossar/"+s.id,"📔","Begriffe"):"")+(s.id==="mat"||s.id==="bwl"?t4("#/rechnen/"+s.id,"🧮","Rechnen"):s.id==="leg"?t4("#/rechnen/leg","📅","Fristen"):D.glossar?t4("#/karten/"+s.id,"🃏","Karten"):"")+(sdEx(s.id)?t4("#/standort/"+s.id,"🧭","Standort",sdState(s.id)===1?"angefangen":""):"")+'</div>';
+  +(s.sheet?(s.id==="mat"?t4("#/formeln","📐","Formeln"):t4("#/spick/"+s.id,"🗒️","Spickzettel")):"")+(D.glossar?t4("#/glossar/"+s.id,"📔","Begriffe"):"")+(s.id==="mat"||s.id==="bwl"?t4("#/rechnen/"+s.id,"🧮","Rechnen"):s.id==="leg"?t4("#/rechnen/leg","📅","Fristen"):D.glossar?t4("#/karten/"+s.id,"🃏","Karten"):"")+(sdEx(s.id)?t4("#/standort/"+s.id,"🧭","Standort",sdState(s.id)===1?"angefangen":""):"")+'</div>';
  o+=mpCard(s)+'<details class="card fold"><summary>So läuft die Prüfung</summary><div class="sm txt">'+s.info+'</div></details>';
  o+='<div class="row" style="margin:16px 2px 8px"><h2 style="margin:0">Themen</h2><span class="sp"></span><span class="sm mut">'+d0+' von '+s.chapters.length+' erledigt</span></div>';
  o+='<div class="card">'+s.chapters.map((c,i)=>chapRow(chap(c),i+1)).join("")+'</div>';
@@ -924,7 +924,7 @@ function startFocus(c,bk,pushed){const secs=(c.sec||[]).filter(x=>x.b);if(!secs.
 const LK_STOP=new Set("aber alle allem allen aller alles also andere anderen auch auf aus bei beim beide beiden bereits bzw dabei damit dann darf dass dem den denen der des die dies diese diesem diesen dieser dieses doch dort durch eher eine einem einen einer eines einige etwa falsch richtig frage fragen folgende folgenden gibt hat haben hier ihre immer innerhalb ist jede jeder jedes kann keine kein können man mehr mit muss nach nicht nicht nur oder ohne sein seine sich sie sind so sowie über um und uns unter vom von vor wann war was weil welche welcher welches wenn werden wird wie wird wir zum zur zwei drei aussage aussagen stimmt trifft gilt sondern sowohl beispiel immer".split(" "));
 const lkTok=h=>String(h||"").replace(/<svg[\s\S]*?<\/svg>/g," ").replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").toLowerCase().match(/[a-zäöüß0-9]{4,}/g)?.filter(w=>!LK_STOP.has(w)).map(w=>w.slice(0,7))||[];
 const LKC={};
-function lkIndex(c){if(LKC[c.id])return LKC[c.id];const S=(c.sec||[]).map((x,i)=>{const set=new Set(lkTok((x.h||"")+" "+(x.h||"")+" "+(x.b||"")));return {i,set,hs:new Set(lkTok(x.h))}});
+function lkIndex(c){if(LKC[c.id])return LKC[c.id];const S=(c.sec||[]).map((x,i)=>{const set=new Set(lkTok((x.h||"")+" "+(x.h||"")+" "+(x.b||"").replace(/<div class="fbs">[\s\S]*$/,"")));return {i,set,hs:new Set(lkTok(x.h))}});
  const df={};S.forEach(s=>s.set.forEach(t=>df[t]=(df[t]||0)+1));const N=S.length||1;const idf=t=>Math.log(1+N/(df[t]||N));return LKC[c.id]={S,idf}}
 function lkFind(q){const c=q.ch&&chap(q.ch);if(!c||!(c.sec||[]).length)return null;if(q.si!=null)return {c,i:q.si,sure:1};
  const ex=(c.sec||[]).findIndex(x=>(x.q||[]).includes(q.id));if(ex>=0)return {c,i:ex,sure:1};
@@ -2550,7 +2550,7 @@ const mE=(r,q,n)=>r*(q**n-1)/(q-1);
 RT("mrente","mat-3",6,"Rente: Endwert und Barwert","Nachschüssig oder vorschüssig?",()=>{
  const r=rP([500,1000,1200,2000,2400,3000,5000]),n=rI(5,20),i=rP([1,1.5,2,2.5,3,4,5]),q=1+i/100,v=rI(0,1),E=mE(r,q,n)*(v?q:1),B=E/q**n;
  return {p:{r,n,i,v,E,B},q:"Du zahlst "+n+" Jahre lang jeweils am <b>"+(v?"Anfang":"Ende")+"</b> des Jahres "+nz(r)+" ein. Wie hoch sind Endwert und Barwert (auf zwei Stellen)?",kv:[["Zins",nk(i)+" %"],["Art",v?"vorschüssig":"nachschüssig"]],f:[{l:"Endwert nach "+n+" Jahren",a:E,d:2,tr:[[v?E/q:E*q,v?"Vorschüssig: Jede Rate liegt ein Jahr länger auf dem Konto, also noch mal q.":"Nachschüssig: Das zusätzliche q gehört nur zur vorschüssigen Rente."],[r*n,"Das sind nur die Einzahlungen ohne Zins."],[mE(r,q,n-1)*(v?q:1),"Im Exponenten steht die Anzahl Raten n = "+n+"."]]},{l:"Barwert heute",a:B,d:2}],
-  h:"Die Formel zählt alle Raten samt Zins zusammen: Rate · ("+mUp("q","n")+" − 1) / (q − 1). Hier ist q = "+nk(q,4)+" und n = "+n+" (Anzahl Raten). "+(v?"Du zahlst am Jahres<b>anfang</b>, also liegt alles ein Jahr länger: am Schluss noch einmal mal q. ":"")+"Barwert heisst Wert heute: den Endwert "+n+" Jahre zurückrechnen, also teilen.",st:[["Alle "+n+" Raten samt Zins zusammengezählt (Formel, Stand direkt nach der letzten Rate)",nz(r)+" · "+mFr(mUp(nk(q,4),n)+" − 1",nk(q-1,4))+" = "+(v?"":"<b>")+nz(mE(r,q,n),2)+(v?"":"</b>")]].concat(v?[["Am Jahresanfang bezahlt: Jede Rate liegt ein Jahr länger, also noch einmal mal "+nk(q,4),nz(mE(r,q,n),2)+" · "+nk(q,4)+" = <b>"+nz(E,2)+"</b>"]]:[],[["Wert heute: "+n+" Jahre zurück, also "+n+"-mal durch "+nk(q,4)+" teilen",nz(E,2)+" / "+mUp(nk(q,4),n)+" = <b>"+nz(B,2)+"</b>"]])}},{mep:"jede MEP"});
+  h:"Die Formel zählt alle Raten samt Zins zusammen: Rate · ("+mUp("q","n")+" − 1) / (q − 1). Hier ist q = "+nk(q,4)+" und n = "+n+" (Anzahl Raten). "+(v?"Du zahlst am Jahres<b>anfang</b>, also liegt alles ein Jahr länger: am Schluss noch einmal mal q. ":"")+"Barwert heisst Wert heute: den Endwert "+n+" Jahre zurückrechnen, also teilen.",st:[["Alle "+n+" Raten samt Zins zusammengezählt (Formel, Stand direkt nach der letzten Rate)",nz(r)+" · "+mFr(mUp(nk(q,4),n)+" − 1",nk(q-1,4))+" = "+(v?"":"<b>")+nz(mE(r,q,n),2)+(v?"":"</b>")]].concat(v?[["Am Jahresanfang bezahlt: Jede Rate liegt ein Jahr länger, also noch einmal mal "+nk(q,4),nz(mE(r,q,n),2)+" · "+nk(q,4)+" = <b>"+nz(E,2)+"</b>"]]:[],[["Wert heute: "+n+" Jahre zurück, also "+n+"-mal durch "+nk(q,4)+" teilen. In der Formelsammlung steht dafür "+(v?"in einem Schritt mal "+mUp("q","−(n−1)")+" (statt zuerst mal q)":"mal "+mUp("q","−n")+", das ist dasselbe"),nz(E,2)+" / "+mUp(nk(q,4),n)+" = <b>"+nz(B,2)+"</b>"]])}},{mep:"jede MEP"});
 
 RT("mrentew","mat-3",6,"Rente mit Zinsänderung","In vier Schritten, wie an der MEP 2025",()=>{
  const r=rP([2000,3000,4000,5000,6000]),n=rP([10,12,15,20]),k=rI(4,n-4),i=rP([2,2.5,3,4]),j=i-rP([.5,1]),q=1+i/100,u=1+j/100,a=mE(r,q,n),b=mE(r,q,k),c=b*u**(n-k)+mE(r,u,n-k);
@@ -2565,12 +2565,12 @@ RT("mewig","mat-3",6,"Ewige Rente","Vom Zins leben, ohne das Kapital anzutasten"
 
 RT("mkredit","mat-3",6,"Rate für einen Kredit","Rentenformel nach r umstellen",()=>{
  const K=rP([10000,20000,30000,50000,200000]),n=rI(4,15),i=rP([1.5,2,3,4,5]),q=1+i/100,r=K*q**n*(q-1)/(q**n-1);
- return {p:{K,n,i,r},q:"Du zahlst einen Kredit in "+n+" gleichen Raten zurück, jeweils am Jahresende. Wie hoch ist die Rate (auf zwei Stellen)?",kv:[["Kredit",nz(K)],["Zins",nk(i)+" %"]],f:[{l:"Rate pro Jahr",a:r,d:2,tr:[[K/n,"Das wäre ohne Zins."],[K*(q-1)/(q**n-1),"Der Kredit muss zuerst "+n+" Jahre aufgezinst werden: mal "+mUp("q","n")+"."]]}],h:"Rechne beides auf denselben Tag, nämlich das Ende. 1. Was würde aus dem Kredit in "+n+" Jahren? 2. Was geben "+n+" Raten zu je <b>1 Franken</b> mit Zins zusammen? 3. Teil das erste durch das zweite.",st:[["So gross würde die Schuld in "+n+" Jahren ohne Rückzahlung",nz(K)+" · "+mUp(nk(q,4),n)+" = "+nz(K*q**n,2)],["So viel geben "+n+" Raten zu 1 Franken samt Zins (Faktor). Schuld durch Faktor = Rate","Faktor = "+mFr(mUp(nk(q,4),n)+" − 1",nk(q-1,4))+" = "+nk((q**n-1)/(q-1),5)+"<br>r = <b>"+nz(r,2)+"</b>"]]}},{mep:"MEP 2024"});
+ return {p:{K,n,i,r},q:"Du zahlst einen Kredit in "+n+" gleichen Raten zurück, jeweils am Jahresende. Wie hoch ist die Rate (auf zwei Stellen)?",kv:[["Kredit",nz(K)],["Zins",nk(i)+" %"]],f:[{l:"Rate pro Jahr",a:r,d:2,tr:[[K/n,"Das wäre ohne Zins."],[K*(q-1)/(q**n-1),"In der Formel fehlt noch mal "+mUp("q","−n")+", damit der Wert von heute herauskommt."]]}],h:"Der Kredit ist der Wert von heute, also R<sub>0</sub>. In der Formelsammlung steht dafür der Rentenbarwert nachschüssig (Seite 2). 1. Zahlen einsetzen, nur r bleibt stehen. 2. Alles ausrechnen, was nach dem r kommt. 3. Den Kredit durch diese Zahl teilen.",st:[["Formel aus der Formelsammlung: Rentenbarwert nachschüssig","R<sub>0</sub> = r · "+mFr(mUp("q","n")+" − 1","q − 1")+" · "+mUp("q","−n")],["Zahlen einsetzen. Gesucht ist nur noch r",nz(K)+" = r · "+mFr(mUp(nk(q,4),n)+" − 1",nk(q-1,4))+" · "+mUp(nk(q,4),"−"+n)],["Alles ausrechnen, was nach dem r steht",mFr(mUp(nk(q,4),n)+" − 1",nk(q-1,4))+" · "+mUp(nk(q,4),"−"+n)+" = "+nk((q**n-1)/(q-1)/q**n,5)],["Den Kredit durch diese Zahl teilen","r = "+nz(K)+" / "+nk((q**n-1)/(q-1)/q**n,5)+" = <b>"+nz(r,2)+"</b>"]]}},{mep:"MEP 2024"});
 
 RT("mger","mat-4",1,"Gerade durch zwei Punkte","Steigung und Achsenabschnitt",()=>{
  const a=rP([-3,-2,-1.5,-1,-.5,.5,1,1.5,2,3]),b=rI(-8,8),x=rI(-4,2),z=x+rP([2,4,6]),f=t=>a*t+b;
- return {p:{a,b,x,z},q:"Eine Gerade f(x) = ax + b geht durch P("+nk(x)+" | "+nk(f(x))+") und Q("+nk(z)+" | "+nk(f(z))+"). Bestimme a, b und die Nullstelle (Brüche erlaubt).",kv:[],f:[{l:"Steigung a",a:a,neg:1,fr:1,tr:[[1/a,"Umgekehrt: y-Unterschied oben, x-Unterschied unten."],[-a,"Vorzeichen: oben und unten in der gleichen Reihenfolge abziehen."]]},{l:"Achsenabschnitt b",a:b,neg:1,fr:1},{l:"Nullstelle x",a:-b/a,neg:1,fr:1,d:3,tr:[[b/a,"Vorzeichen: x = −b/a."],[-a/b,"x = −b/a, nicht −a/b."]].filter(()=>b)}],
-  h:"1. Steigung: Wie viel geht es von P nach Q hinauf, geteilt durch wie weit nach rechts? 2. Setz P in y = ax + b ein, dann bleibt nur b übrig. 3. Nullstelle: Wo ist die Höhe 0?",st:[["Steigung: Höhenunterschied geteilt durch Breite","a = ("+nk(f(z))+" − "+mP(f(x))+") / ("+nk(z)+" − "+mP(x)+") = <b>"+nk(a)+"</b>"],["Punkt P einsetzen, um den Start b zu finden",nk(f(x))+" = "+nk(a)+" · "+mP(x)+" + b, also b = <b>"+nk(b)+"</b>"],["Funktion","f(x) = "+mPoly([a,b])],["Nullstelle: Die Höhe soll 0 sein. b auf die andere Seite, durch a teilen","x = −b/a = <b>"+nk(-b/a,3)+"</b>"]]}},{mep:"MEP 2021, 2022, 2024"});
+ return {p:{a,b,x,z},q:"Eine Gerade f(x) = mx + b geht durch P("+nk(x)+" | "+nk(f(x))+") und Q("+nk(z)+" | "+nk(f(z))+"). Bestimme m, b und die Nullstelle (Brüche erlaubt).",kv:[],f:[{l:"Steigung m",a:a,neg:1,fr:1,tr:[[1/a,"Umgekehrt: y-Unterschied oben, x-Unterschied unten."],[-a,"Vorzeichen: oben und unten in der gleichen Reihenfolge abziehen."]]},{l:"Achsenabschnitt b",a:b,neg:1,fr:1},{l:"Nullstelle x",a:-b/a,neg:1,fr:1,d:3,tr:[[b/a,"Vorzeichen: x = −b/m."],[-a/b,"x = −b/m, nicht −m/b."]].filter(()=>b)}],
+  h:"1. Steigung: Wie viel geht es von P nach Q hinauf, geteilt durch wie weit nach rechts? 2. Setz P in f(x) = mx + b ein, dann bleibt nur b übrig. 3. Nullstelle: Wo ist die Höhe 0?",st:[["Steigung: Höhenunterschied geteilt durch Breite","m = ("+nk(f(z))+" − "+mP(f(x))+") / ("+nk(z)+" − "+mP(x)+") = <b>"+nk(a)+"</b>"],["Punkt P einsetzen, um den Start b zu finden",nk(f(x))+" = "+nk(a)+" · "+mP(x)+" + b, also b = <b>"+nk(b)+"</b>"],["Funktion","f(x) = "+mPoly([a,b])],["Nullstelle: Die Höhe soll 0 sein. b auf die andere Seite, durch m teilen","x = −b/m = <b>"+nk(-b/a,3)+"</b>"]]}},{mep:"MEP 2021, 2022, 2024"});
 
 RT("msch","mat-4",2,"Scheitelpunktform","Höchster oder tiefster Punkt der Parabel",()=>{
  const a=rP([1,2,3,-1,-2,-3,.5]),u=rP([-4,-3,-2,-1,1,2,3,4,5,1.5,2.5]),v=rI(-9,9),b=r6(-2*a*u),c=r6(a*u*u+v);
@@ -2649,7 +2649,7 @@ RT("mablw","mat-7",4,"Ableitung mit Wurzel und Bruch","Zuerst als Potenz schreib
 
 RT("mtan","mat-7",5,"Tangente aufstellen","Steigung und Achsenabschnitt der Tangente",()=>{
  const a=rP([1,2,3,-1,-2]),b=rI(-6,6),c=rI(-5,8),x=rP([-2,-1,1,2,3,4]),y=a*x*x+b*x+c,m=2*a*x+b;
- return {p:{a,b,c,x,y,m},q:"Bestimme die Tangente t(x) = mx + q an f(x) = "+mPoly([a,b,c])+" an der Stelle x = "+nk(x)+".",kv:[],f:[{l:"Steigung m",a:m,neg:1,tr:[[y,"Das ist der Funktionswert. Die Steigung ist f′("+nk(x)+")."]].filter(t=>t[0]!==m)},{l:"Achsenabschnitt q",a:y-m*x,neg:1,tr:[[y,"Noch m · x abziehen: q = f("+nk(x)+") − m · "+mP(x)+"."],[y+m*x,"Vorzeichen: q = f("+nk(x)+") − m · "+mP(x)+"."]].filter(t=>t[0]!==y-m*x)}],
+ return {p:{a,b,c,x,y,m},q:"Bestimme die Tangente t(x) = mx + b an f(x) = "+mPoly([a,b,c])+" an der Stelle x = "+nk(x)+".",kv:[],f:[{l:"Steigung m",a:m,neg:1,tr:[[y,"Das ist der Funktionswert. Die Steigung ist f′("+nk(x)+")."]].filter(t=>t[0]!==m)},{l:"Achsenabschnitt b",a:y-m*x,neg:1,tr:[[y,"Noch m · x abziehen: b = f("+nk(x)+") − m · "+mP(x)+"."],[y+m*x,"Vorzeichen: b = f("+nk(x)+") − m · "+mP(x)+"."]].filter(t=>t[0]!==y-m*x)}],
   h:"Du brauchst zwei Dinge: 1. Wie hoch ist die Kurve an der Stelle? Zahl in f einsetzen. 2. Wie steil ist sie dort? Zahl in die Ableitung f′ einsetzen. Dann: t(x) = Steigung · (x − Stelle) + Höhe, und ausmultiplizieren.",st:[["Wie hoch ist die Kurve dort?","f("+nk(x)+") = <b>"+nk(y)+"</b>"],["Wie steil ist sie dort? Ableiten und die Stelle einsetzen","f′(x) = "+mPoly([2*a,b])+", also m = <b>"+nk(m)+"</b>"],["Steigung · (x − Stelle) + Höhe","t(x) = "+nk(m)+"(x "+mS(-x)+") "+mS(y)],["Ausmultiplizieren","t(x) = <b>"+mPoly([m,y-m*x])+"</b>"]]}},{mep:"jede MEP"});
 
 RT("mwaag","mat-7",5,"Waagrechte Tangenten","Wo ist die Steigung 0?",()=>{
@@ -2701,7 +2701,7 @@ RT("mraten","mat-3",6,"Wie viele Raten?","n steht in der Hochzahl: Logarithmus",
   return {p:{v,i,r,K,n,g},q:v?"Auf einem Konto liegen "+nz(K)+". Am Ende jedes Jahres werden "+nz(r)+" bezogen. Wie oft geht das ganz?":"Du zahlst am Ende jedes Jahres "+nz(r)+" ein. Nach wie vielen Einzahlungen hast du zum ersten Mal mehr als "+nz(K)+"?",kv:[["Zins",nk(i)+" %"]],
    f:[{l:"n (auf zwei Stellen)",a:n,d:2,tr:[[K/r,"Das ist die Rechnung ohne Zins."]]},{l:v?"volle Bezüge":"Anzahl Einzahlungen",a:g,tr:[[v?g+1:g-1,v?"Für die letzte volle Rate reicht das Geld nicht mehr: abrunden.":"Mit "+(g-1)+" Einzahlungen bist du noch unter dem Ziel: aufrunden."]]}],
    h:"Gesucht ist die Anzahl n. Sie steht oben in der Hochzahl. Räum zuerst alles andere weg: "+(v?"Kapital mal Zins, durch die Rate, das Ganze von 1 abziehen":"Ziel mal Zins, durch die Rate, plus 1")+". Dann holst du n mit der Taste ln herunter. "+(v?"Am Schluss abrunden, weil der letzte Bezug nicht mehr ganz geht.":"Am Schluss aufrunden, weil das Ziel vorher noch nicht erreicht ist."),
-   st:[["Rentenformel mit den Zahlen. Gesucht ist das n oben",v?nz(r)+" · "+mFr("1 − "+mUp(nk(q,4),"−n"),nk(q-1,4))+" = "+nz(K):nz(r)+" · "+mFr(mUp(nk(q,4),"n")+" − 1",nk(q-1,4))+" = "+nz(K)],["Alles wegräumen, bis nur noch die Hochzahl-Seite allein steht",(v?mUp(nk(q,4),"−n")+" = 1 − ":mUp(nk(q,4),"n")+" = 1 + ")+mFr(nz(K)+" · "+nk(q-1,4),nz(r))+" = "+nk(z,4)],["Mit ln kommt das n von oben herunter","n = "+(v?"−":"")+"ln("+nk(z,4)+") / ln("+nk(q,4)+") = <b>"+nk(n,2)+"</b>"],[v?"Abrunden: Der letzte Bezug wäre kleiner":"Aufrunden: Vorher ist das Ziel noch nicht erreicht","<b>"+g+"</b>"]]}}},{mep:"MEP 2021, 2024"});
+   st:[["Formel aus der Formelsammlung: "+(v?"Rentenbarwert":"Rentenendwert")+" nachschüssig. Gesucht ist das n oben",v?nz(r)+" · "+mFr(mUp(nk(q,4),"n")+" − 1",nk(q-1,4))+" · "+mUp(nk(q,4),"−n")+" = "+nz(K)+"<br>"+mUp(nk(q,4),"−n")+" in die Klammer nehmen: "+nz(r)+" · "+mFr("1 − "+mUp(nk(q,4),"−n"),nk(q-1,4))+" = "+nz(K):nz(r)+" · "+mFr(mUp(nk(q,4),"n")+" − 1",nk(q-1,4))+" = "+nz(K)],["Alles wegräumen, bis nur noch die Hochzahl-Seite allein steht",(v?mUp(nk(q,4),"−n")+" = 1 − ":mUp(nk(q,4),"n")+" = 1 + ")+mFr(nz(K)+" · "+nk(q-1,4),nz(r))+" = "+nk(z,4)],["Mit ln kommt das n von oben herunter","n = "+(v?"−":"")+"ln("+nk(z,4)+") / ln("+nk(q,4)+") = <b>"+nk(n,2)+"</b>"],[v?"Abrunden: Der letzte Bezug wäre kleiner":"Aufrunden: Vorher ist das Ziel noch nicht erreicht","<b>"+g+"</b>"]]}}},{mep:"MEP 2021, 2024"});
 
 RT("mpot","mat-4",5,"Potenzen und Wurzeln","Hochzahlen zusammenfassen",()=>{
  const b=rI(2,5),w=b>3?2:rI(2,3),m=rP([1,2,3,-1,-2]),B=b**w,W=b**m,a=rI(2,7),c=rI(2,6),d=rI(2,3),x=rI(2,4),E=a+c-d*x,wz=w===2?"√":"∛",hz=(m<0?"−":"")+Math.abs(m)+"/"+w;
@@ -2903,7 +2903,7 @@ mrentew:"Du sparst jedes Jahr gleich viel, und unterwegs ändert sich der Zins. 
 mewig:"Eine <b>ewige Rente</b> hört nie auf. Das geht, wenn jedes Jahr nur der Zins ausbezahlt wird und das Kapital liegen bleibt.",
 mkredit:"Du leihst dir Geld und zahlst jedes Jahr gleich viel zurück. Auf der Restschuld läuft Zins, darum zahlst du insgesamt mehr zurück, als du bekommen hast.",
 mraten:"Jedes Jahr der gleiche Betrag, und gefragt ist: wie oft? Die Anzahl n steht in der Formel oben als Hochzahl. Um sie herunterzuholen, braucht es die Taste ln.",
-mger:"Eine Gerade ist y = ax + b. <b>a</b> ist die Steigung: wie viel es pro Schritt nach rechts hinaufgeht. <b>b</b> ist die Höhe bei x = 0. Die <b>Nullstelle</b> ist dort, wo die Gerade die waagrechte Achse trifft.",
+mger:"Eine Gerade ist f(x) = mx + b. <b>m</b> ist die Steigung: wie viel es pro Schritt nach rechts hinaufgeht. <b>b</b> ist die Höhe bei x = 0. Die <b>Nullstelle</b> ist dort, wo die Gerade die waagrechte Achse trifft.",
 msch:"Mit x² entsteht eine Parabel, also ein Tal oder ein Hügel. Der <b>Scheitel</b> ist der tiefste Punkt im Tal oder der höchste auf dem Hügel.",
 mnull:"Gesucht sind die x, bei denen genau 0 herauskommt. Im Bild trifft die Parabel dort die waagrechte Achse. Das kann zweimal passieren.",
 mspk:"Der <b>Scheitel</b> ist der tiefste oder höchste Punkt einer Parabel. In der Form a(x − u)² + v steht er direkt drin. <b>a</b> sagt, wie steil die Parabel ist und ob sie ein Tal (+) oder ein Hügel (−) ist.",
@@ -2974,7 +2974,7 @@ const TK={
  mrente:p=>[[kF+"Das gibt den Endwert"+(p.v?", noch ohne das zusätzliche Jahr":""),kR(p.r,p.i,p.n),p.v?null:0]].concat(p.v?[["Am Jahresanfang bezahlt: noch einmal mal q","× "+kQ(p.i),0]]:[],[[p.n+" Jahre zurück auf heute","÷ "+kQ(p.i)+" ^ "+p.n,1]]),
  mrentew:p=>[["Plan: alle "+p.n+" Raten mit dem alten Zins",kR(p.r,p.i,p.n),0],["Stand nach "+p.k+" Raten",kR(p.r,p.i,p.k),1],["Dieses Geld liegt noch "+(p.n-p.k)+" Jahre, jetzt mit dem neuen Zins","× "+kQ(p.j)+" ^ "+(p.n-p.k)],["Die "+(p.n-p.k)+" neuen Raten gleich dazuzählen","+ "+kR(p.r,p.j,p.n-p.k),2],["Fehlbetrag: den Plan nochmals tippen und das letzte Resultat abziehen",kR(p.r,p.i,p.n)+" − ans",3]],
  mewig:p=>p.w?[["Zahlung geteilt durch den Zins als Kommazahl",p.r+" ÷ "+kA(p.i/100),p.v?null:0]].concat(p.v?[["Erste Zahlung sofort: noch mal q","× "+kQ(p.i),0]]:[]):[["Kapital mal Zins als Kommazahl",p.K+" × "+kA(p.i/100),p.v?null:0]].concat(p.v?[["Erste Zahlung sofort: noch durch q","÷ "+kQ(p.i),0]]:[]),
- mkredit:p=>[["Zuerst der Faktor: So viel geben "+p.n+" Raten zu 1 Franken",kR(1,p.i,p.n)],["Dann die Schuld am Ende, geteilt durch diesen Faktor (ans)",p.K+" × "+kQ(p.i)+" ^ "+p.n+" ▶ ÷ ans",0]],
+ mkredit:p=>[["Alles, was in der Formel nach dem r steht: ( q hoch Anzahl − 1 ) ÷ Zins × q hoch minus Anzahl",kR(1,p.i,p.n)+" × "+kQ(p.i)+" ^ (−) "+p.n],["Kredit geteilt durch diese Zahl (ans)",p.K+" ÷ ans",0]],
  mraten:p=>[["Alles wegräumen, bis die Hochzahl allein steht",(p.v?"1 − ":"1 + ")+p.K+" × "+kA(p.i/100)+" ÷ "+p.r],["ln davon, geteilt durch ln von q"+(p.v?". Vorne steht ein Vorzeichen-Minus":""),(p.v?"(−) ":"")+"ln ans ) ÷ ln "+kQ(p.i)+" )",0]]
 };
 /* ----- Übrige Mathe-Typen ----- */
@@ -3022,7 +3022,7 @@ const TKP={
  mwaag:p=>({po:[1,2*p.b,p.c],n:"Das sind die beiden Stellen. Ableiten musst du vorher selber."}),
  mexp:p=>({nu:[p.c+" × e^ "+kN(p.k)+" × x",kA(p.y)],s:"1",a:p.x,n:""}),
  mlogi:p=>({nu:[p.S+" ÷ ( 1 + "+p.b+" × e^ (−) "+kA(p.c)+" × x ▶ )",kA(p.y)],s:"5",a:p.t,n:"x ist der Zeitpunkt t."}),
- mger:p=>{const f=t=>r6(p.a*t+p.b);return {sy:[[p.x,1,f(p.x)],[p.z,1,f(p.z)]],a:[p.a,p.b],n:"x ist die Steigung a, y der Achsenabschnitt b."}},
+ mger:p=>{const f=t=>r6(p.a*t+p.b);return {sy:[[p.x,1,f(p.x)],[p.z,1,f(p.z)]],a:[p.a,p.b],n:"x ist die Steigung m, y der Achsenabschnitt b."}},
  mabl:p=>({nd:kPol(p.c,"x"),x:p.x,a:p.d1.reduce((s,z)=>s*p.x+z,0),n:"Das gibt f′, als Kontrolle. Die 2. Ableitung kann er so nicht direkt."}),
  mablw:p=>({nd:kN(p.a)+" × √ x ▶ "+kP(p.b)+" ÷ "+kH("x",p.n),x:p.x,a:p.D,n:"Gut als Kontrolle."}),
  mtan:p=>({nd:kPol([p.a,p.b,p.c],"x"),x:p.x,a:p.m,n:"Das gibt die Steigung m, auch ohne selber abzuleiten."})
@@ -3247,14 +3247,15 @@ b684=quad
 3e20=spf
 cce8=lin
 `);
-const fbTeil=(L,kopf,kl,zu)=>{const m=L.length>1,leg=L.map(F=>(m?'<div class="fbn">'+F.t+'</div>':"")+'<div class="mil sm">'+F.z.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>'+(F.n?'<div class="sm mut">'+F.n+'</div>':"")).join("");
- return '<div class="fbl'+kl+'"><div class="sm">'+kopf+'</div>'+L.map(F=>'<div class="fbn">'+F.t+'</div><div class="fbf">'+F.f+'</div>'+(F.e?'<div class="sm fbe">'+F.e+'</div>':"")).join("")+(zu||m?'<details class="sm fbd"><summary>Was heissen die Buchstaben?</summary>'+leg+'</details>':leg)+'</div>'};
-const fbBox=(ids,zu)=>{const L=ids.map(k=>FB[k]),A=L.filter(F=>F.s),B=L.filter(F=>!F.s);return (A.length?fbTeil(A,'<b>📄 Steht auf dem Formelblatt</b> <span class="mut">(Seite '+[...new Set(A.map(F=>F.s))].sort().join(", ").replace(/, (\d)$/," und $1")+')</span>',"",zu):"")+(B.length?fbTeil(B,'<b>🧠 Nicht auf dem Blatt: musst du können</b>'," fbk",zu):"")};
+/* zu: 1 = bei einer Frage. Dort bleibt die auswendige Regel zugeklappt (nur der Name), damit man sich zuerst selber abfragt. */
+const fbTeil=(L,kopf,kl,zu)=>{const m=L.length>1,leg=L.filter(F=>F.z.length||F.n).map(F=>(m?'<div class="fbn">'+F.t+'</div>':"")+(F.z.length?'<div class="mil sm">'+F.z.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>':"")+(F.n?'<div class="sm mut">'+F.n+'</div>':"")).join(""),f=L.map(F=>'<div class="fbn">'+F.t+'</div><div class="fbf">'+F.f+'</div>'+(F.e?'<div class="sm fbe">'+F.e+'</div>':"")).join("");
+ return '<div class="fbl'+kl+'"><div class="fbh">'+kopf+'</div>'+(kl&&zu?'<div>'+L.map(F=>F.t).join("<br>")+'</div><details class="sm fbd"><summary>Regel zeigen</summary>'+f+leg+'</details>':f+(leg?zu||m?'<details class="sm fbd"><summary>Was heissen die Buchstaben?</summary>'+leg+'</details>':leg:""))+'</div>'};
+const fbBox=(ids,zu)=>{const L=ids.map(k=>FB[k]),A=L.filter(F=>F.s),B=L.filter(F=>!F.s);return (A.length?fbTeil(A,'📄 Steht in der Formelsammlung <span>Seite '+[...new Set(A.map(F=>F.s))].sort().join(", ").replace(/, (\d)$/," und $1")+'</span>',"",zu):"")+(B.length?fbTeil(B,'🧠 Auswendig lernen <span>nicht in der Formelsammlung</span>'," fbk",zu):"")};
 /* Rechentrainer: neu() löscht t.p, darum werden die passenden Formeln dort gewählt und in t.fb behalten. Aufgaben von vor dem Update haben kein t.fb. */
 const fbWahl=(id,p)=>{const x=FBT[id];return x?typeof x==="function"?x(p):x:[]};
 const fbHTML=(id,fb)=>fbBox(fb||(typeof FBT[id]==="function"?[]:FBT[id]||[]));
 /* Fragen: wo 0 = bei der Frage, 1 = bei der Lösung. In einer Prüfung steht der Kasten erst bei der Lösung, sonst wäre er ein Tipp. */
-const fbIds=q=>{if(!/^mat-/.test(q.id))return null;const h=q.id.slice(4),k=FBQ[h.slice(0,4)]!==undefined?h.slice(0,4):h.slice(0,6),v=FBQ[k];return v?{spaet:v[0]==="!",ids:v.replace("!","").trim().split(" ")}:null};
+const fbIds=q=>{if(!/^mat-/.test(q.id))return null;const h=q.id.slice(4),g=M=>M[h.slice(0,4)]??M[h.slice(0,6)]??"",v=g(FBQ)+" "+g(FBQ2);return v.trim()?{spaet:v.includes("!"),ids:[...new Set(v.replace(/!/g," ").trim().split(/\s+/))]}:null};
 const fbQ=(q,wo,pr)=>{const x=fbIds(q);return x&&(x.spaet||!!pr?1:0)===wo?fbBox(x.ids,1):""};
 
 /* ---------- Rechentrainer (26.12.) ----------
@@ -3395,7 +3396,7 @@ MS("Zinseszins","compound interest","Geld wächst: jedes Jahr mal 1.05",[
  {g:d=>miZ([[0,"100"],[1,d?"105":null]],["× 1.05"]),z:1,q:"Du legst <b>100 Franken</b> an und bekommst <b>5 %</b> Zins. Wie viel hast du nach einem Jahr?",f:[{l:"Nach 1 Jahr",u:"CHF",a:105,d:2,ks:"100 × 1.05 =",tr:[[5,"5 ist nur der Zins. Deine 100 hast du ja auch noch: darum mal 1.05."],[150,"1.5 wären 50 %. 5 % sind 0.05, also mal 1.05."],[100.05,"Nicht plus 0.05, sondern mal 1.05."]]}],h:"Tipp genau die Tasten oben. 1.05 heisst: dein ganzes Geld (1) und dazu 5 % davon (0.05).",ok:"In <b>1.05</b> steckt beides: die <b>1</b> ist dein Geld, die <b>0.05</b> sind 5 % Zins. An der Prüfung heisst diese Zahl <b>q</b>."},
  {g:d=>miZ([[0,"100"],[1,"105"],[2,d?"110.25":null]],["× 1.05","× 1.05"]),z:1,q:"Lass es noch <b>ein Jahr</b> liegen. Rechne mit dem Resultat weiter: einfach nochmals mal 1.05.",f:[{l:"Nach 2 Jahren",u:"CHF",a:110.25,d:2,ks:"× 1.05 =",tr:[[110,"Fast. Im 2. Jahr gibt es auch Zins auf die 5 Franken Zins vom ersten Jahr. Darum 105 mal 1.05."]]}],h:"Dein Rechner merkt sich das letzte Resultat (105). Drückst du zuerst ×, rechnet er damit weiter.",ok:"Die 25 Rappen extra sind der <b>Zins auf den Zins</b>. Das ist der ganze Zinseszins."},
  {g:d=>miZ([[0,"100"],[10,d?"162.89":null]],["10-mal × 1.05"]),z:1,q:"Und nach <b>10 Jahren</b>? 10-mal tippen dauert zu lang. Dafür gibt es die Hoch-Taste <b>^</b>: Sie heisst «so oft mal».",f:[{l:"Nach 10 Jahren",u:"CHF",a:100*1.05**10,d:2,ks:"100 × 1.05 ^ 10 =",tr:[[150,"Das wären 10-mal 5 Franken, ohne Zins auf den Zins. Nimm die Hoch-Taste."],[1050,"Du hast mal 10 gerechnet. Die 10 gehört in die Hochzahl: 1.05 hoch 10."],[100*1.05**9,"Das sind nur 9 Jahre. Die Hochzahl ist die Anzahl Jahre."]]}],h:"Die Hoch-Taste ist auf dem TI mit ^ oder mit einem x und kleinem Kästchen oben beschriftet. Danach 10 tippen.",ok:"1.05<sup>10</sup> heisst: 10-mal nacheinander mal 1.05. Die <b>Hochzahl ist die Anzahl Jahre</b>."},
- {g:d=>miZ([[0,"2'000"],[4,d?"2'251.02":null]],["4 Jahre, 3 %"]),q:"Jetzt du, ohne Tastenfolge: <b>2000 Franken</b>, <b>3 %</b> Zins, <b>4 Jahre</b>.",f:[{l:"Nach 4 Jahren",u:"CHF",a:2000*1.03**4,d:2,ks:"2000 × 1.03 ^ 4 =",tr:[[2240,"Das ist ohne Zins auf den Zins. Rechne 2000 mal 1.03 hoch 4."],[2000*1.3**4,"1.3 wären 30 %. 3 % sind 0.03, also 1.03."],[2000*1.05**4,"Das waren 5 %. Hier sind es 3 %, also 1.03."],[2000*1.03**3,"Das sind nur 3 Jahre. Es sind 4."]]}],h:"Drei Zahlen: Startgeld, dann 1 plus Zins, dann die Jahre als Hochzahl.",ok:"Genau so steht es an der Prüfung, nur mit Buchstaben:"+mForm("K<sub>n</sub> = K<sub>0</sub> · q<sup>n</sup>",[["K<sub>0</sub>","Geld am Anfang (2000)"],["q","1 + Zins (1.03)"],["n","Anzahl Jahre (4)"],["K<sub>n</sub>","Geld am Ende"]])}
+ {g:d=>miZ([[0,"2'000"],[4,d?"2'251.02":null]],["4 Jahre, 3 %"]),q:"Jetzt du, ohne Tastenfolge: <b>2000 Franken</b>, <b>3 %</b> Zins, <b>4 Jahre</b>.",f:[{l:"Nach 4 Jahren",u:"CHF",a:2000*1.03**4,d:2,ks:"2000 × 1.03 ^ 4 =",tr:[[2240,"Das ist ohne Zins auf den Zins. Rechne 2000 mal 1.03 hoch 4."],[2000*1.3**4,"1.3 wären 30 %. 3 % sind 0.03, also 1.03."],[2000*1.05**4,"Das waren 5 %. Hier sind es 3 %, also 1.03."],[2000*1.03**3,"Das sind nur 3 Jahre. Es sind 4."]]}],h:"Drei Zahlen: Startgeld, dann 1 plus Zins, dann die Jahre als Hochzahl.",ok:"Genau so steht es an der Prüfung, nur mit Buchstaben:"+mForm("K<sub>n</sub> = K<sub>0</sub> · (1 + i)<sup>n</sup>",[["K<sub>0</sub>","Geld am Anfang (2000)"],["i","Zins als Kommazahl (0.03)"],["1 + i","heisst kurz q (1.03)"],["n","Anzahl Jahre (4)"],["K<sub>n</sub>","Geld am Ende"]])}
 ],{rt:["mzins"],m:"Ein Jahr <b>vorwärts</b> heisst: <b>mal q</b>.",u:()=>({K:rP([500,1000,3000,5000,8000]),i:rP([2,2.5,4,6]),n:rI(3,12)}),ub:({K,i,n})=>{const q=r6(1+i/100),E=K*q**n;return {g:d=>miZ([[0,nz(K)],[n,d?nz(E,2):null]],[n+" Jahre, "+i+" %"]),q:"<b>"+nz(K)+" Franken</b>, <b>"+i+" %</b> Zins, <b>"+n+" Jahre</b>. Wie viel hast du am Ende?",f:[{l:"Nach "+n+" Jahren",u:"CHF",a:E,d:2,ks:K+" × "+q+" ^ "+n+" =",tr:[[K*(1+n*i/100),"Das ist ohne Zins auf den Zins. Nimm die Hoch-Taste."],[K/q**n,"Du hast geteilt. Vorwärts in der Zeit heisst mal."]]}],h:"Startgeld mal "+q+" hoch "+n+".",ok:nz(K)+" · "+mUp(q,n)+" = <b>"+nz(E,2)+"</b>"}}});
 MS("Barwert","present value","Dasselbe rückwärts: teilen",[
  {g:d=>miZ([[0,d?"200":null],[1,"210"]],["÷ 1.05"],1),z:1,q:"Jemand gibt dir <b>in einem Jahr 210 Franken</b>. Wie viel ist das <b>heute</b> wert, wenn du sonst 5 % Zins bekommst?",f:[{l:"Wert heute",u:"CHF",a:200,d:2,ks:"210 ÷ 1.05 =",tr:[[220.5,"Du bist vorwärts gegangen. Zurück in der Zeit heisst teilen."],[199.5,"5 % abziehen ist nicht dasselbe. Kontrolle: 199.5 mal 1.05 gibt nicht 210. Teile durch 1.05."]]}],h:"Vorwärts war mal 1.05. Rückwärts ist das Gegenteil: geteilt durch 1.05.",ok:"Kontrolle: 200 · 1.05 = 210. Stimmt. Der Wert heute heisst <b>Barwert</b> (present value). Zurückrechnen heisst <b>abzinsen</b>."},
@@ -3434,13 +3435,13 @@ function miRun(m,n,ub){const S=MI[n-1],L0=MIL.get()[n],R=Object.assign({i:0,u:nu
  const save_=()=>MIL.set(n,{i:R.i,u:R.u,c:R.c,end:R.end});
  const draw_=()=>{const q=R.u?S.ub(R.u):S.sc[R.i],N=S.sc.length,H='<div class="rt mi" style="--c:var(--mat);--ct:var(--mat-t)">'+miDots(n);topS("👉 "+n+". "+S.t);
   if(R.end&&!R.u){const nx=MI[n];window._curRt=null;
-   m.innerHTML=H+'<div class="card" style="text-align:center"><div style="font-size:2.4rem">🎉</div><h2 style="margin:4px 0 8px">'+S.t+': geschafft</h2><p style="font-size:1.1rem">'+S.m+'</p></div><div class="mia">'+(nx?'<a class="btn big" style="background:var(--mat)" href="#/mitmachen/'+(n+1)+'">Weiter: '+(n+1)+". "+nx.t+'</a>':"")+'<button class="btn ghost" id="miu">🔁 Dasselbe mit neuen Zahlen</button>'+(S.rt||[]).map(id=>{const t=RTT.find(x=>x.id===id);return t?'<a class="btn ghost" href="#/rechnen/mat/'+id+'">⭐ Wie an der Prüfung: '+t.t+'</a>':""}).join("")+'<button class="btn ghost" id="mi0">Schritt wiederholen</button></div></div>';
+   m.innerHTML=H+'<div class="card" style="text-align:center"><div style="font-size:2.4rem">🎉</div><h2 style="margin:4px 0 8px">'+S.t+': geschafft</h2><p style="font-size:1.1rem">'+S.m+'</p></div>'+fbKurs(n)+'<div class="mia">'+(nx?'<a class="btn big" style="background:var(--mat)" href="#/mitmachen/'+(n+1)+'">Weiter: '+(n+1)+". "+nx.t+'</a>':"")+'<button class="btn ghost" id="miu">🔁 Dasselbe mit neuen Zahlen</button>'+(S.rt||[]).map(id=>{const t=RTT.find(x=>x.id===id);return t?'<a class="btn ghost" href="#/rechnen/mat/'+id+'">⭐ Wie an der Prüfung: '+t.t+'</a>':""}).join("")+'<button class="btn ghost" id="mi0">Schritt wiederholen</button></div></div>';
    $("#miu",m).onclick=neu;$("#mi0",m).onclick=()=>{R.i=0;R.end=0;save_();draw_();window.scrollTo(0,0)};return}
   const V=q.f.map(()=>""),G=q.f.map(()=>0);let fin=0,bad=0,foc=0;
   const keys=q.f.filter(f=>f.ks&&!f.k).map(f=>f.ks),KB=keys.length?'<div class="mikh">So tippst du es in den '+tkM().n+':</div>'+keys.map(miKeys).join("")+tkLeg(keys):"";
   window._curRt=()=>({t:"Mitmach-Kurs: "+S.t,q:q.q,kv:[],st:q.f.map(f=>[f.l,f.k?f.o[0]:rtShow(f)]).concat([["Erklärung",q.ok]])});
   m.innerHTML=H+'<div class="row mih"><b>'+(R.u?"Neue Zahlen"+(R.c?" · "+R.c+" gelöst":""):(R.i+1)+" von "+N)+'</b><div class="bar" style="flex:1"><i style="width:'+(R.u?100:100*R.i/N)+'%;background:var(--mat)"></i></div></div><div class="card"><div class="mig"></div>'+(q.nr?'<div class="minr">👀 Hier rechnest du nichts. Nur anschauen und entscheiden.</div>':"")+'<div class="q miq">'+iaNb(q.q)+'</div>'+(q.z?KB:"")
-   +'<div class="rtf">'+q.f.map((f,i)=>'<div class="rtin" data-i="'+i+'"><label'+(f.k?"":' for="mi'+i+'"')+'>'+f.l+'</label>'+(f.k?'<div class="rto'+(f.o.every(x=>x.length<12)?" s2":"")+'">'+(f.sh||(f.sh=f.fix||shuf(f.o))).map((x,j)=>'<button type="button" data-o="'+j+'">'+x+'</button>').join("")+'</div>':'<div class="rtx">'+(f.neg?'<button type="button" class="kx" aria-label="Vorzeichen wechseln">±</button>':"")+'<input id="mi'+i+'" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="deine Zahl"><span class="un">'+(f.u||"")+'</span></div>')+'<div class="rtm" role="status"></div></div>').join("")+'</div><div id="mia"></div></div></div>';
+   +'<div class="rtf">'+q.f.map((f,i)=>'<div class="rtin" data-i="'+i+'"><label'+(f.k?"":' for="mi'+i+'"')+'>'+f.l+'</label>'+(f.k?'<div class="rto'+(f.o.every(x=>x.length<12)?" s2":"")+'">'+(f.sh||(f.sh=f.fix||shuf(f.o))).map((x,j)=>'<button type="button" data-o="'+j+'">'+x+'</button>').join("")+'</div>':'<div class="rtx">'+(f.neg?'<button type="button" class="kx" aria-label="Vorzeichen wechseln">±</button>':"")+'<input id="mi'+i+'" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="deine Zahl"><span class="un">'+(f.u||"")+'</span></div>')+'<div class="rtm" role="status"></div></div>').join("")+'</div><div id="mia"></div></div>'+fbKurs(n,1)+'</div>';
   const pic=d=>{$(".mig",m).innerHTML=q.g?q.g(d):""},box=i=>$('.rtin[data-i="'+i+'"]',m),A=$("#mia",m);pic(0);
   A.innerHTML='<button class="btn big" id="migo" style="background:var(--mat)">Prüfen</button><div class="rtb n3"'+(q.nr?' style="grid-template-columns:1fr 1fr"':"")+'><button type="button" data-b="t"><span>💡</span>Tipp</button>'+(q.nr?"":'<button type="button" data-b="c"><span>🔢</span>Rechner</button>')+'<button type="button" data-b="s"><span>👀</span>Lösung</button></div><div id="mit"></div><div id="mic"></div>';
   const tip=()=>{$("#mit",A).innerHTML='<div class="fbox">'+iaNb(q.h)+(q.z?"":KB)+'</div>'};
@@ -3518,6 +3519,234 @@ if(today()>="2027-01-03")MS("Das Zeichen Σ","sum","Nur eine Abkürzung für das
  {q:"Welche Schreibweise gibt <b>auch</b> 1 + 3 + 5 + … + 21? Setz unten und oben ein.",f:[{k:"opt",l:"Auch richtig ist",o:[mSig(11,"m=1","(2m − 1)"),mSig(11,"n=1","(2n + 1)"),mSig(10,"i=0","(2i − 1)")],fh:"Setz die unterste Zahl ein. Kommt 1 heraus? Dann die oberste. Kommt 21 heraus?"}],h:"Unterste Zahl einsetzen muss 1 geben, oberste 21.",ok:"m = 1 gibt 1, m = 11 gibt 21. Der Buchstabe ist egal. Die beiden anderen beginnen bei 3 und bei −1."}
 ],{sig:1,rt:["msum"],m:"Σ heisst: <b>einsetzen und zusammenzählen</b>. Unten ist der Start, oben das Ende.",u:()=>({a:rI(0,3),l:rI(3,8),c:rI(2,5),e:rP([-1,1,2,3])}),ub:({a,l,c,e})=>{const b=a+l,t=c+"k "+(e<0?"− ":"+ ")+Math.abs(e),s=e<0?" − ":" + ";let S=0;for(let k=a;k<=b;k++)S+=c*k+e;return {q:mForm(mSig(b,"k="+a,"("+t+")"))+"Erstes Stück, letztes Stück und Anzahl?",f:[{l:"Erstes Stück",a:c*a+e,neg:1,ks:c+" × "+a+s+Math.abs(e)+" ="},{l:"Letztes Stück",a:c*b+e,ks:c+" × "+b+s+Math.abs(e)+" ="},{l:"Anzahl Stücke",a:b-a+1,ks:b+" − "+a+" + 1 =",tr:[[b-a,"Der Start zählt auch mit: plus 1."]]}],h:"Für k zuerst "+a+" einsetzen, dann "+b+". Anzahl = oben − unten + 1.",ok:"Alles zusammengezählt gibt <b>"+nz(S)+"</b>. Abkürzung: (erstes + letztes) mal Anzahl, geteilt durch 2."}}});
 Object.assign(MIC,{"mat-3.6":[5,6,7],"mat-2.4":[8],"mat-2.5":[5]});
+
+/* ---------- Formelsammlung, Teil 2 (2.1.2027, Fabios Wunsch) ----------
+   Überall in Mathe zeigen: steht es in der Formelsammlung, oder muss ich es auswendig können?
+   s:0 in FB = steht NICHT im PDF. Erst aufnehmen, wenn im PDF nachgeschaut. Seite #/formeln (statt Spickzettel Mathe), Kästen in Lesetexten (FBS), Fragen (FBQ2), Trainer (FBT), Mitmach-Kurs (FBM).
+   Am Schluss: Schreibweise der Lesetexte an das Blatt angepasst (beim Laden, weil content/ verschlüsselt ist). */
+Object.assign(FB,{
+ /* steht im PDF */
+ nst:{s:3,t:"Nullstelle",f:"f("+fbX0+") = 0",z:[[fbX0,"die Stelle, an der die Höhe 0 ist"]]},
+ mon:{s:3,t:"Monotonie",f:"wachsend: f′(x) ≥ 0<br>fallend: f′(x) ≤ 0",z:[["f′","die Ableitung, also die Steigung der Kurve"]]},
+ wen:{s:3,t:"Wendestelle",f:"f″("+fbX0+") = 0 und f‴("+fbX0+") ≠ 0",z:[["f″, f‴","zweimal und dreimal abgeleitet"]]},
+ potg:{s:1,t:"Potenzen mit gleicher Hochzahl",f:"a<sup>n</sup> · b<sup>n</sup> = (ab)<sup>n</sup><br>"+mFr("a<sup>n</sup>","b<sup>n</sup>")+" = ("+mFr("a","b")+")<sup>n</sup>",z:fbP},
+ rv:{s:2,t:"Rente, verallgemeinerte Grundformel",f:"r · "+fbRF+" · q<sup>T−t</sup>",z:fbR.concat([["T","Jahr, auf das du rechnest"],["t","Jahr der letzten Zahlung"]]),n:"Damit gehen alle Aufgaben mit Datum."},
+ aquo:{s:3,t:"Quotientenregel",f:"f(x) = "+mFr("u(x)","v(x)")+"<br>f′(x) = "+mFr("u′(x) · v(x) − u(x) · v′(x)","v(x)²"),z:[["u, v","oben und unten im Bruch"]]},
+ aket:{s:3,t:"Kettenregel",f:"f(x) = u(v(x))<br>f′(x) = u′(v(x)) · v′(x)",z:[["u","die äussere Funktion"],["v","die innere Funktion"]]},
+ aele:{s:3,t:"Ableitungen einzelner Funktionen",f:"c → 0<br>x → 1<br>e<sup>x</sup> → e<sup>x</sup><br>ln(x) → "+mFr("1","x"),z:[["c","eine Zahl ohne x, sie fällt weg"]]},
+ /* steht nicht im PDF: auswendig */
+ mng:{s:0,t:"Zeichen bei Mengen",f:"A ∩ B: in beiden<br>A ∪ B: in mindestens einer<br>A \\ B: in A, aber nicht in B<br>∧ heisst und, ∨ heisst oder",z:[["∈","ist drin"],["⊆","steckt ganz drin"],["∅","leere Menge"],["A<sup>c</sup>","alles, was nicht in A ist"]]},
+ zah:{s:0,t:"Zahlenmengen",f:"ℕ: 1, 2, 3, …<br>ℤ: dazu 0 und die Minuszahlen<br>ℚ: dazu alle Brüche<br>ℝ: alle Zahlen",z:[["ℕ<sub>0</sub>","ℕ zusammen mit der 0"]]},
+ ivl:{s:0,t:"Klammern bei Intervallen",f:"[a, b] mit beiden Rändern<br>(a, b) ohne die Ränder<br>[a, ∞) bei ∞ immer rund",z:[["eckig","Rand gehört dazu, ≤ oder ≥"],["rund","Rand gehört nicht dazu, &lt; oder &gt;"]]},
+ sqr:{s:0,t:"Quadrat und Betrag haben zwei Lösungen",f:"x² = c gibt x = √c oder x = −√c<br>|x| = c gibt x = c oder x = −c",z:[["c","eine Zahl grösser als 0"],["|x|","die Zahl ohne Vorzeichen"]]},
+ fkt:{s:0,t:"Was ist eine Funktion?",f:"zu jedem x gehört genau ein y",z:[],n:"Zwei verschiedene x dürfen dasselbe y haben."},
+ defb:{s:0,t:"Definitionsbereich",f:"Nenner ≠ 0<br>unter der √ : ≥ 0<br>im ln oder log: &gt; 0",z:[],n:"Alles andere darfst du einsetzen. Bei ∛ geht auch Minus."},
+ bild:{s:0,t:"Definitionsbereich und Bild",f:"D: alle erlaubten x<br>Bild: alle Höhen f(x), die vorkommen",z:[],n:"An der Prüfung heisst das Bild auch Wertebereich."},
+ zwg:{s:0,t:"Folge aus zwei Gliedern",f:"arithmetisch: d = "+mFr("a<sub>m</sub> − a<sub>k</sub>","m − k")+"<br>geometrisch: q<sup>m−k</sup> = "+mFr("a<sub>m</sub>","a<sub>k</sub>"),z:[["m, k","die zwei Platznummern, m ist die grössere"],["a<sub>m</sub>, a<sub>k</sub>","die zwei Zahlen dort"]]},
+ sgm:{s:0,t:"Summenzeichen lesen",f:'<span class="sg"><span>n</span><b>Σ</b><span>k=1</span></span> a<sub>k</sub> = a<sub>1</sub> + a<sub>2</sub> + … + a<sub>n</sub>',z:[["k","läuft in Einerschritten von unten nach oben"]],n:"Zwei Σ hintereinander: zuerst das innere ausrechnen."},
+ sig:{s:0,t:"Rechenregeln für Σ",f:"Anzahl = oben − unten + 1<br>Σ c = Anzahl · c<br>Σ (c · a<sub>k</sub>) = c · Σ a<sub>k</sub><br>Σ (a<sub>k</sub> + b<sub>k</sub>) = Σ a<sub>k</sub> + Σ b<sub>k</sub>",z:[["c","eine Zahl ohne k"]]},
+ tel:{s:0,t:"Teleskopsumme",f:'<span class="sg"><span>n</span><b>Σ</b><span>k=1</span></span> (b<sub>k</sub> − b<sub>k+1</sub>) = b<sub>1</sub> − b<sub>n+1</sub>',z:[["b<sub>1</sub>","das erste Stück"],["b<sub>n+1</sub>","das letzte Stück"]],n:"Steht k + 1 vorne, dreht sich das Vorzeichen."},
+ grw:{s:0,t:"Grenzwert eines Bruchs für n → ∞ (oder x → ∞)",f:"höchste Hochzahl oben und unten vergleichen<br>gleich: die Zahlen davor teilen<br>unten höher: 0<br>oben höher: ∞ oder −∞",z:[]},
+ grq:{s:0,t:"Wer wächst schneller?",f:"q<sup>n</sup> → 0 für q zwischen −1 und 1<br>2<sup>n</sup> gewinnt gegen n², n³, …",z:[],n:"Steht n in der Hochzahl (mit einer Zahl über 1), gewinnt dieser Teil."},
+ grn:{s:0,t:"Grenzwert für n → 0",f:"einfach 0 einsetzen",z:[],n:"Die Regel mit der höchsten Hochzahl gilt hier nicht. Gibt es dabei unten 0, geht es so nicht."},
+ grh:{s:0,t:"Wurzel oder Hochzahl um den Grenzwert",f:"zuerst innen den Grenzwert, dann aussen<br>(−n)² = n² , (−n)³ = −n³",z:[]},
+ gre:{s:0,t:"Grenzwert mit e",f:"(1 + "+mFr("x","n")+")<sup>n</sup> → e<sup>x</sup>",z:[["x","die Zahl oben im Bruch, auch mit Minus"]],n:"In der Formelsammlung steht nur der Fall x = 1."},
+ kon:{s:0,t:"Konvergent oder divergent",f:"konvergent: nähert sich einer festen Zahl<br>divergent: tut es nicht",z:[],n:"Springt die Folge hin und her, heisst das unbestimmt divergent."},
+ q1:{s:0,t:"Aufzinsungsfaktor q",f:"q = 1 + i",z:[["i","Zins als Kommazahl, 2 % = 0.02, also q = 1.02"]],n:"In der Formelsammlung kommt q vor, aber ohne Erklärung."},
+ umz:{s:0,t:"Zinseszins umgestellt",f:"Zins: q = <sup>n</sup>√("+mFr("K<sub>n</sub>","K<sub>0</sub>")+")<br>Jahre: n = "+mFr("ln(K<sub>n</sub> / K<sub>0</sub>)","ln(q)"),z:[["q","1 + Zins"]],n:"Du kannst es auch jedes Mal selber aus der Zinseszins-Formel umstellen."},
+ unt:{s:0,t:"Zins mehrmals pro Jahr",f:"K<sub>n</sub> = K<sub>0</sub> · (1 + "+mFr("i","m")+")<sup>m·n</sup><br>Effektivzins = (1 + "+mFr("i","m")+")<sup>m</sup> − 1",z:[["m","so oft pro Jahr, Monat = 12, Quartal = 4"]]},
+ dat:{s:0,t:"Zins mit Datum",f:"angebrochenes Jahr: 1 + "+mFr("Monate","12")+" · i<br>ganze Jahre: (1 + i)<sup>n</sup>",z:[],n:"Am 31. Dezember trennen, dann alles malnehmen."},
+ ent:{s:0,t:"Lohnt sich die Investition?",f:"ja, wenn NPV &gt; 0<br>ja, wenn IRR &gt; Kalkulationszins",z:[],n:"Höherer Zins macht den NPV kleiner (bei Kosten heute und Rückflüssen später)."},
+ nac:{s:0,t:"Nachschüssig oder vorschüssig?",f:"nachschüssig: Zahlung am Jahresende<br>vorschüssig: Zahlung am Jahresanfang",z:[],n:"Die Formeln für beide stehen auf Seite 2. Erkennen musst du es selber."},
+ run:{s:0,t:"Anzahl Raten runden",f:"Sparen bis zum Ziel: aufrunden<br>Geld aufbrauchen: abrunden",z:[]},
+ par:{s:0,t:"Parallel und senkrecht",f:"parallel: gleiche Steigung m<br>senkrecht: m<sub>1</sub> · m<sub>2</sub> = −1",z:[["m","Steigung"]]},
+ sps:{s:0,t:"Schnittpunkt",f:"f(x) = g(x) setzen, x ausrechnen<br>x einsetzen gibt die Höhe",z:[]},
+ disk:{s:0,t:"Wie viele Nullstellen hat die Parabel?",f:"D = b² − 4ac<br>D &gt; 0: zwei, D = 0: eine, D &lt; 0: keine",z:[["D","das Stück unter der Wurzel in der Lösungsformel"]]},
+ pol:{s:0,t:"Was ist ein Polynom?",f:"nur Teile wie 5x³, 2x oder 7<br>Grad = höchste Hochzahl",z:[],n:"Kein x unter der Wurzel, im Nenner oder in der Hochzahl."},
+ glo:{s:0,t:"Kurve ganz weit aussen (x → ∞ oder −∞)",f:"nur der Teil mit der höchsten Hochzahl zählt",z:[],n:"Gerade Hochzahl: beide Seiten gleich. Ungerade: verschieden."},
+ luk:{s:0,t:"Polstelle oder Lücke",f:"nur unten 0: Polstelle<br>Faktor lässt sich wegkürzen: Lücke",z:[]},
+ iso:{s:0,t:"Gleichung mit x in der Hochzahl",f:"1. Zahl davor wegteilen<br>2. ln auf beiden Seiten<br>3. nach x auflösen",z:[]},
+ vk:{s:0,t:"Verkettung",f:"(f ∘ g)(x) = f(g(x))",z:[["g","rechnet zuerst"],["f","rechnet danach mit dem Resultat"]]},
+ umk:{s:0,t:"Umkehrfunktion",f:"y = f(x) nach x auflösen<br>dann x und y tauschen",z:[]},
+ uht:{s:0,t:"Ist die Funktion umkehrbar?",f:"ja, wenn jede waagrechte Linie die Kurve höchstens einmal trifft",z:[],n:"Streng monoton (immer hinauf oder immer hinunter) heisst umkehrbar."},
+ ste:{s:0,t:"Stetig an der Nahtstelle",f:"linkes Stück = rechtes Stück<br>an der Übergangsstelle",z:[]},
+ bes:{s:0,t:"Beschränkt",f:"nach oben: es gibt eine Decke<br>nach unten: es gibt einen Boden<br>beschränkt: beides",z:[],n:"Stetig auf [a, b] heisst immer beschränkt, mit Maximum und Minimum."},
+ erl:{s:0,t:"Erlös, Kosten, Gewinn",f:"E(x) = p · x<br>K(x) = K<sub>var</sub>(x) + K<sub>fix</sub><br>G(x) = E(x) − K(x)",z:[["p","Preis pro Stück"],["x","Menge"],["K<sub>fix</sub>","Kosten, die auch bei 0 Stück anfallen"]]},
+ gsw:{s:0,t:"Gewinnschwelle und Gewinnzone",f:"Gewinnschwelle: G(x) = 0<br>Gewinnzone: G(x) &gt; 0",z:[],n:"Bei x = 0 ist der Gewinn −K<sub>fix</sub>."},
+ gmx:{s:0,t:"Gewinnmaximum",f:"G′(x) = 0",z:[],n:"Bei einer Parabel liegt es genau in der Mitte zwischen den zwei Gewinnschwellen."},
+ mg:{s:0,t:"Marktgleichgewicht",f:"Nachfrage = Angebot<br>x<sub>N</sub>(p) = x<sub>A</sub>(p)",z:[["p","Preis"]]},
+ pro:{s:0,t:"Prohibitivpreis und Sättigungsmenge",f:"Prohibitivpreis: Nachfrage bei x = 0<br>Sättigungsmenge: Nachfrage bei p = 0<br>Mindestpreis: Angebot bei x = 0",z:[["x","Menge"],["p","Preis"]]},
+ spa:{s:0,t:"Sparen",f:"S(Y) = Y − C(Y)",z:[["Y","Einkommen"],["C","Konsum"]]},
+ abb:{s:0,t:"f oder f′ ?",f:"f(x): wie hoch<br>f′(x): wie steil",z:[]},
+ tgm:{s:0,t:"Tangente: was kommt wo hinein?",f:"m = f′("+fbX0+")<br>y<sub>0</sub> = f("+fbX0+")",z:[[fbX0,"die Stelle aus der Aufgabe"]],n:"Dann beides in die Punkt-Steigungsform aus der Formelsammlung."},
+ waa:{s:0,t:"Waagrechte Tangente",f:"f′("+fbX0+") = 0",z:[[fbX0,"die Stelle, an der die Kurve flach ist"]]},
+ dif:{s:0,t:"Differenzierbar und stetig",f:"differenzierbar ⇒ stetig<br>umgekehrt gilt es nicht",z:[],n:"Bei einem Knick, wie bei |x|, ist eine Funktion stetig, aber nicht differenzierbar."},
+ zyl:{s:0,t:"Dose (Zylinder)",f:"Volumen = π · r² · h<br>Oberfläche = 2 · π · r² + 2 · π · r · h",z:[["r","Radius"],["h","Höhe"]]}
+});
+/* Rechentrainer: dazu, was auswendig sein muss */
+Object.assign(FBT,{
+ mset:["mng","ivl"],mint:["mng","ivl"],mmenge:["mng"],mdef:["defb"],
+ marith:["ari","zwg"],mgeo:["geo","zwg"],msum:["ari","aris","sig"],mlim:["grw"],mlimf:p=>[["grn"],["grw","grh"],["grh","grw"],["grh","grw"],["grw","grq"]][p.v]||["grw","grh"],mdsum:["sgm"],mgls:["sgm","sig"],mtele:["tel"],
+ mzins:p=>p.v===3?["zins","logu","umz"]:p.v===2?["zins","umz"]:["zins","q1"],mnpv:["zeit","npv","ent"],mrente:p=>(p.v?["vn","vb"]:["rn","rb"]).concat("nac"),mewig:p=>[p.v?"ev":"en","nac"],mraten:p=>[p.v?"rb":"rn","logu","run"],
+ mger:["lin","dq","nst"],mnull:["quad","disk"],mexp:["logn","iso"],mverk:["vk"],mumk:["umk"],mstet:["ste"],
+ mmarkt:["mg","pro"],mgew:["quad","erl","gsw","gmx"],mlogi:["logi","logn","iso"],mtan:["apot","pkt","tgm"],mwaag:["apot","quad","waa"]});
+/* Fragen: kommt zu FBQ dazu. Ein «!» in einer der beiden Listen zeigt den ganzen Kasten erst bei der Lösung. */
+const FBQ2=(t=>{const o={};t.trim().split("\n").forEach(l=>{const[a,b]=l.split("=");a.trim().split(/\s+/).forEach(k=>o[k]=b.trim())});return o})(`
+8f23 580f=mng ivl sig
+1c54 59eb 4da5 3766 c1be 40fd 3712 542d=mng ivl
+e07b 0cdb 37c9 1e4a 23e5=defb
+b8e7 787d e8fe 3b58=mng
+725f 0d4c=ivl
+0bbe 0340=mng sqr
+c05f 932e 6a87 145a=mng zah
+4779=mng zah ivl
+3e95=zah
+3e20 1905=defb bild
+2660 f4ed 7313=bild
+aa3918=! fkt
+cce8=erl bild
+09ef=zwg grw
+136861=zwg grw gre
+c1df d68993 37c2 edee 7dd3=sig
+7997 0348 ddc2 32a8 7b40 21c6=sgm
+c72a 0ef1=sgm sig
+de77 8561 a11a=tel
+7783 b074=tel grw
+bf9b 031e c218 c4ed f1dc 2d79 1ba8 503d=grw
+508e=grw grq
+9bc1 f6f0 9513 09d2 7d82=grw grh
+d107=grw grh grq
+ed5c=! grq
+cb37 57e5=grn
+e70c 5e10=kon
+2bf6=gre
+eb5f 66df 5b8d 0717 3245 aa3998 522f=zwg
+ca5450=zwg gre grw
+a99b=ent umz
+8279=unt nac umz
+d689b7=unt
+f2de 2b1d=dat
+54e6=! nac
+486b 7124=nac
+4cec 8dd6 6518 265f=nac
+d55a 4f64 cb83 f46c=ent
+3fa6=! ent
+c0bd 770a f2a2=run
+f601 3faf=umz
+43fd 123c=q1
+2188=defb grw iso
+1c12=defb luk iso
+3bc3 4a7e b165=! uht
+94cf 36b2 2674 55d3=vk
+f319 d168 256e=vk umk
+136809=defb bild umk
+55bd=sps
+f50f=spf sps
+fcbf=sps
+2577 b4f8=umk
+636c=umk uht
+14ae=uht
+88bb=defb luk
+2831=luk binom
+734b=bild grw
+a400 b684=defb grw
+d1a8=bild
+4fe3=! pol
+fffd=bild pol
+50da 3c7f 916e=par
+c66f=! gmx
+45da=disk
+15e7=glo
+f980 79e4 6cee 342a b662=iso
+ad5c=defb vk umk ste
+f46d=defb umk bes
+a34c=kru bes
+109e fe72 9457 b826=bes
+ee29 20d7 e9ea 3012=ste
+542a=defb grw ste
+8f67 0d50=mon
+394e c7b2=kru
+eba8=mg erl gmx
+506e=mg erl gsw gmx
+5194=! mg
+3e06=! gmx
+2a0a 7fb8=gsw
+e016 7fd4=erl gmx
+8a49=erl gsw
+b635 20d2=mg pro
+56bf=erl sps
+7f98 35cf b46c=erl
+a357=bok
+ecb6 77ed=mg
+84f6=mg erl
+bb2f=spa
+70cd=! pro
+283c=! gsw
+e1fd f7d8 d0f2=gsw gmx
+605b dd81 f16d 6926 4c5f 0277 e4f5=tgm
+b171 aada=tgm waa
+e7e4=zyl
+e3a8=waa zyl
+b1fb=! abb
+4383=! dif
+be32 3220=dif
+`);
+/* Lesetexte: Kapitel -> Formeln je Abschnitt */
+const FBS={
+ "mat-1":["mng sqr","zah","ivl","mng","fkt defb bild"],
+ "mat-2":["georek","ari zwg","geo zwg","euler gre grw grq grn grh kon","sgm sig","aris geos tel","geor"],
+ "mat-3":["zeit q1","einf zins logu q1 umz","stet unt","einf zins dat","zeit q1","zeit quad npv irr irx ent","rg rv rn rb vn vb en ev nac run"],
+ "mat-4":["pol fkt","lin pkt dq nst par sps","quad sch spf nsf disk","nsk glo","bok defb luk grw binom","wach logd logn logr logu logw potm potw potg iso","vk","umk uht"],
+ "mat-5":["ste","bes","mon uht","kru wen"],
+ "mat-6":["bok erl spa","mg pro","bok bo erl","quad sch gsw gmx erl","wach logi logn iso"],
+ "mat-7":["waa zyl","dq","dl abb","dif","apot afak aprod aquo aket aele","pkt ext tgm waa"]};
+/* Mitmach-Kurs: Schritt -> Formeln */
+const FBM=["zins q1","zins zeit q1","zeit npv ent","zeit irr ent","rn vn nac","rb vb nac","rg zeit q1","sgm sig"];
+const fbKurs=(n,zu)=>{const L=FBM[n-1];if(!L)return "";const h=fbListe(L.split(" "),1);return zu?'<details class="card fold fbkd"><summary>Formelsammlung oder auswendig?</summary>'+h+'</details>':'<div class="card">'+h+'</div>'};
+/* Übersicht nach Themen */
+const FBO=[["Mengen und Funktionen","mng zah ivl sqr fkt defb bild"],["Summen, Folgen, Grenzwerte","sgm sig zwg tel grw grq grn grh gre kon"],["Zins, NPV, IRR, Renten","q1 umz unt dat npv irr irx ent nac run"],["Geraden, Parabeln, Kurven","par sps disk pol glo luk iso vk umk uht ste bes"],["Markt, Kosten, Gewinn","erl gsw gmx mg pro spa"],["Ableitung und Tangente","abb tgm waa dif zyl"]];
+/* Kurze Liste ohne Zeichenerklärung (die steht im Text darüber): zuerst was auswendig sein muss */
+const fbListe=(ids,o)=>{const B=ids.filter(k=>!FB[k].s),A=ids.filter(k=>FB[k].s),R=k=>'<div class="fbr"><div class="fbn">'+FB[k].t+(FB[k].s?' <span class="mut">Seite '+FB[k].s+'</span>':"")+'</div><div class="fbf">'+FB[k].f+'</div>'+(FB[k].e?'<div class="sm fbe">'+FB[k].e+'</div>':"")+'</div>';
+ return '<div class="fbs">'+(o?"":'<p class="mkh">Muss ich das auswendig können?</p>')+(B.length?'<div class="fbl fbk"><div class="fbh">🧠 Auswendig lernen <span>nicht in der Formelsammlung</span></div>'+B.map(R).join("")+'</div>':"")+(A.length?'<div class="fbl"><div class="fbh">📄 Steht in der Formelsammlung</div>'+A.map(R).join("")+'</div>':"")+(B.length||o?"":'<p class="sm">🧠 Hier musst du keine Formel auswendig lernen.</p>')+'<a class="sm fbal" href="#/formeln">Alle Formeln im Überblick ›</a></div>'};
+/* Seite #/formeln */
+views.formeln=m=>{const det=k=>{const F=FB[k];return '<details class="fbx"><summary>'+F.t+'</summary><div class="fbf">'+F.f+'</div>'+(F.e?'<div class="sm fbe">'+F.e+'</div>':"")+(F.z.length?'<div class="mil sm">'+F.z.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>':"")+(F.n?'<div class="sm mut">'+F.n+'</div>':"")+'</details>'},N=Object.keys(FB).filter(k=>!FB[k].s).length,SK=new Set(["tan","nsk"]);
+ m.innerHTML='<div style="--c:var(--mat)">'+top("Formeln: auswendig oder nicht?",true)+'<div class="card fbk0"><h2>🧠 Auswendig lernen</h2><p class="mut">Diese '+N+' Regeln stehen <b>nicht</b> in der Formelsammlung. Frag dich zuerst selber ab, dann tippe auf die Zeile.</p><button class="btn ghost" id="fball">Alle aufklappen</button>'
+  +FBO.map(([t,l])=>'<h3>'+t+'</h3>'+l.split(" ").map(det).join("")).join("")+'</div><div class="card"><h2>📄 Steht in der Formelsammlung</h2><p class="mut">Das hast du an der Prüfung auf Papier. Du musst es nur finden und anwenden können.</p>'
+  +[1,2,3,4].map(s=>'<h3>Seite '+s+'</h3>'+Object.keys(FB).filter(k=>FB[k].s===s&&!SK.has(k)).map(det).join("")).join("")+'<p class="xs mut">Quelle: Formelsammlung Applied Business Mathematics 1 &amp; 2 (HS26, Moodle). Der Stoff von ABM 2 auf Seite 4 fehlt hier.</p></div></div>';
+ $("#fball",m).onclick=e=>{const L=$$(".fbk0 details",m),z=L.every(d=>d.open);L.forEach(d=>d.open=!z);e.target.textContent=z?"Alle aufklappen":"Alle zuklappen"}};
+TABOF.formeln="faecher";
+{const _s=views.spick;views.spick=(m,id)=>id==="mat"?views.formeln(m):_s(m,id)}
+/* Einstieg auch im Rechentrainer Mathe */
+{const _r=views.rechnen;views.rechnen=(m,s,id)=>{_r(m,s,id);if(id||LS.get("la-rtf","bwl")!=="mat")return;const t=$(".top",m);if(t)t.insertAdjacentHTML("afterend",fbKarte())}}
+const fbKarte=()=>'<a class="li fbkt" href="#/formeln"><span class="e" aria-hidden="true">🧠</span><span class="tx"><b>Formeln: auswendig oder nicht?</b><span class="sm mut" style="display:block">Was nicht in der Formelsammlung steht</span></span><span class="go">›</span></a>';
+/* ---------- Schreibweise wie in der Formelsammlung ----------
+   FBP[Ort] = [[alt, neu], …], jeder alte Text muss genau so vorkommen (tools/formeln-test.js prüft das). Beim nächsten Bau mit Passwort in content/ übernehmen und hier löschen. */
+const fbTxt=(h,f)=>h.replace(/(<[^>]*>)|([^<]+)/g,(x,t,s)=>t||f(s)),fbM=h=>fbTxt(h,s=>s.replace(/\bax\b/g,"mx").replace(/(^|[^\wäöüÄÖÜß.])a(₁|₂)?(?![\wäöüß])/g,"$1m$2"));
+const FBP={
+ "mat-3§1":[["K<sub>n</sub> = K<sub>0</sub> · q<sup>n</sup> mit q = 1 + i","K<sub>n</sub> = K<sub>0</sub> · (1 + i)<sup>n</sup>, kurz K<sub>0</sub> · q<sup>n</sup> mit q = 1 + i"]],
+ "mat-3§4":[["CF<sub>","z<sub>"],["PV = Σ","Σ"],["<p>PV <","<p>Barwert <"]],
+ "mat-3§5":[["CF<sub>","z<sub>"],["I<sub>0</sub>","I"]],
+ "mat-3§6":[["R′<sub>n</sub> = R<sub>n</sub> · q","R<sub>n</sub> = r · "+fbRF+" · q"],["R′<sub>0</sub>","R<sub>0</sub>"],['Formel nach r umstellen. Kredit CHF 50\'000, 5 Jahre, 4 %, nachschüssig: r = 50\'000 <span class="nw">· <span class="fr"><span>1.04<sup>5</sup> · 0.04</span><span>1.04<sup>5</sup> − 1</span></span></span>','Nimm den Rentenbarwert nachschüssig genau so, wie er in der Formelsammlung steht. Der Kredit ist R<sub>0</sub>. Kredit CHF 50\'000, 5 Jahre, 4 %: 50\'000 = r · '+mFr("1.04<sup>5</sup> − 1","0.04")+' · 1.04<sup>−5</sup>. Alles nach dem r gibt 4.45182. Also r = 50\'000 / 4.45182']],
+ "mat-4§2":[["− x<sub>0</sub>","− u"],["Achsenabschnitt q = 1","Achsenabschnitt b = 1"],["y<sub>0</sub>","v"],["x<sub>0</sub>","u"]],
+ "mat-4§5":[["f(t) = a<sup>t</sup>, a &gt; 0, a ≠ 1 (Wachstumsfaktor pro Zeitabschnitt)","f(x) = a<sup>x</sup>, a &gt; 0, a ≠ 1"],["f(t) = c · a<sup>t</sup>, c = f(0) Anfangswert. a &gt; 1 Wachstum, 0 &lt; a &lt; 1 Zerfall","f(t) = a · b<sup>t</sup>, a = f(0) Anfangswert. b &gt; 1 Wachstum, 0 &lt; b &lt; 1 Zerfall"],["f(t) = c · e<sup>kt</sup>","f(t) = a · e<sup>kt</sup>"],[">c = 2<",">a = 2<"],[">c = 8<",">a = 8<"],["Wachstum: a &gt; 1","Wachstum: b &gt; 1"],["Zerfall: 0 &lt; a &lt; 1","Zerfall: 0 &lt; b &lt; 1"],["f(t) = c · aᵗ","f(t) = a · bᵗ"],["Graph startet bei c","Graph startet bei a"]],
+ "4f5d24 q":[["S / (1 + a·e<sup>−kt</sup>) ist S","a / (1 + b · e<sup>−ct</sup>) ist a"]],
+ "4f5d24 e":[["e<sup>−kt</sup> winzig","e<sup>−ct</sup> winzig"],["zu S geteilt durch 1, also S","zu a geteilt durch 1, also a"],["S ist darum","a ist darum"]],
+ "4f5d24 w":[["S / (1 + a), also kleiner als S","a / (1 + b), also kleiner als a"],["<b>k</b> oben","<b>c</b> oben"]],
+ "265fe0 a":[["R′<sub>0</sub>","R<sub>0</sub>"]],
+ "f2a215 a":[["Die Barwertformel Kapital = Rate · (1 − q<sup>−n</sup>) / (q − 1) wird damit zu","In der Formelsammlung steht R<sub>0</sub> = r · "+fbRF+" · q<sup>−n</sup>. Nimmst du q<sup>−n</sup> in die Klammer, steht oben 1 − q<sup>−n</sup>. Mit den Zahlen wird das zu"]],
+ "770a93 e":[["Die Formel für den Barwert einer Rente lautet: Kapital = Rate · (1 − q<sup>−n</sup>) / (q − 1).","In der Formelsammlung steht: R<sub>0</sub> = r · "+fbRF+" · q<sup>−n</sup>. Nimmst du q<sup>−n</sup> in die Klammer, steht oben 1 − q<sup>−n</sup>."]]};
+/* Geraden: auf dem Blatt f(x) = mx + b */
+const FBG=["1c1287","3bc322","912ddc","55bde4","50dad5","3c7f7c","b46c8f","916e26"];
+const fbGer=h=>h.replace(/y = a · x \+ b\. <b>a ist/,"f(x) = m · x + b. <b>m ist").replace("gleiches a","gleiches m").replace(/Steigung a\b/,"Steigung m").replace("(3a) a =","(3a) m =").replace("2x + q, 5 = −2 + q","2x + b, 5 = −2 + b");
+/* Der Bau setzt geschützte Leerzeichen: beim Suchen ist jedes Leerzeichen recht, der neue Text bekommt sie nach =, ·, + und − */
+const fbRe=a=>new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"[ \u00a0]"),"g"),fbNb=b=>b.replace(/([=·+−]) /g,"$1\u00a0");
+const fbPatch=D=>{if(D._fb)return [];D._fb=1;const bad=[],P=(w,h)=>{for(const [a,b] of FBP[w]){const n=h.replace(fbRe(a),()=>fbNb(b));if(n===h)bad.push(w+": "+a.slice(0,50));h=n}return h};
+ for(const w in FBP){const s=w.split("§");if(s[1]){const x=D.chapters[s[0]].sec[+s[1]];x.b=P(w,x.b)}else{const [i,f]=w.split(" "),q=D.questions.find(q=>q.id.startsWith("mat-"+i));if(q)q[f]=f==="w"?JSON.parse(P(w,JSON.stringify(q.w))):P(w,q[f]);else bad.push(w)}}
+ const g=D.chapters["mat-4"].sec[1];g.b=fbM(g.b);
+ for(const i of FBG){const q=D.questions.find(q=>q.id.startsWith("mat-"+i)),f=q&&(q.t==="op"?"a":"e");const o=q&&q[f];if(q)q[f]=fbGer(o.replace(/\u00a0/g," ")).replace(/([=·+−]) /g,"$1\u00a0");if(!q||q[f].replace(/\u00a0/g," ")===o.replace(/\u00a0/g," "))bad.push("Gerade "+i)}
+ for(const c in FBS)FBS[c].forEach((l,i)=>{const x=D.chapters[c]?.sec[i];if(x&&l)x.b+=fbListe(l.split(" "));else bad.push(c+"§"+i)});
+ return bad};
+{const _i=idx;idx=function(){_i();try{fbPatch(D)}catch(e){console.error(e)}}}
 
 /* ---------- Was kam an alten MEPs? ----------
    Quelle: content/mep.js. build.js prüft die Zuordnung und macht daraus D.mep[fach] = {cols, extra, quelle, hinweis, aufbau, t:[Themen], sec:{"mat-2/3":[Kürzel]}, base:{…}}.
